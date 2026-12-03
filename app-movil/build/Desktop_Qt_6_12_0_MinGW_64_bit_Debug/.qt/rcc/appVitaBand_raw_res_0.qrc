@@ -1,0 +1,34 @@
+<RCC>
+  <qresource prefix="/qt/qml/VitaBand/">
+    <file alias="assets/img/logo.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/logo.svg</file>
+    <file alias="assets/img/band.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/band.svg</file>
+    <file alias="assets/img/waves.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/waves.svg</file>
+    <file alias="assets/img/empty.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/empty.svg</file>
+    <file alias="assets/icons/heart.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/heart.svg</file>
+    <file alias="assets/icons/lungs.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/lungs.svg</file>
+    <file alias="assets/icons/thermo.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/thermo.svg</file>
+    <file alias="assets/icons/bolt.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/bolt.svg</file>
+    <file alias="assets/icons/ecg.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/ecg.svg</file>
+    <file alias="assets/icons/bluetooth.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/bluetooth.svg</file>
+    <file alias="assets/icons/history.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/history.svg</file>
+    <file alias="assets/icons/timer.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/timer.svg</file>
+    <file alias="assets/icons/menu.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/menu.svg</file>
+    <file alias="assets/icons/chart.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/chart.svg</file>
+    <file alias="assets/icons/sync.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/sync.svg</file>
+    <file alias="assets/icons/settings.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/settings.svg</file>
+    <file alias="assets/icons/back.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/back.svg</file>
+    <file alias="assets/icons/user.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/user.svg</file>
+    <file alias="assets/icons/lock.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/lock.svg</file>
+    <file alias="assets/icons/trash.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/trash.svg</file>
+    <file alias="assets/icons/check.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/check.svg</file>
+    <file alias="assets/icons/warning.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/warning.svg</file>
+    <file alias="assets/icons/home.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/home.svg</file>
+    <file alias="assets/icons/plus.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/plus.svg</file>
+    <file alias="assets/icons/chevron.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/chevron.svg</file>
+    <file alias="assets/icons/mail.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/mail.svg</file>
+    <file alias="assets/icons/play.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/play.svg</file>
+    <file alias="assets/icons/stop.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/stop.svg</file>
+    <file alias="assets/icons/logout.svg">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/logout.svg</file>
+  </qresource>
+</RCC>
+

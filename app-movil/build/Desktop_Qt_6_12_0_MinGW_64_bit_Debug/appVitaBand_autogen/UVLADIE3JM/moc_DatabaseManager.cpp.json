@@ -1,0 +1,500 @@
+{
+    "classes": [
+        {
+            "className": "DatabaseManager",
+            "lineNumber": 16,
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "name",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "surname",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "username",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "email",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "password",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "confirm",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 5,
+                    "lineNumber": 41,
+                    "name": "registerUser",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "username",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "password",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 6,
+                    "lineNumber": 43,
+                    "name": "login",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 7,
+                    "lineNumber": 44,
+                    "name": "logout",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 8,
+                    "lineNumber": 45,
+                    "name": "deleteAccount",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "type",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 9,
+                    "lineNumber": 48,
+                    "name": "startActivity",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 10,
+                    "lineNumber": 49,
+                    "name": "finishActivity",
+                    "returnType": "QVariantMap"
+                },
+                {
+                    "access": "public",
+                    "index": 11,
+                    "lineNumber": 50,
+                    "name": "activities",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "kind",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 12,
+                    "lineNumber": 53,
+                    "name": "history",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "kind",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 13,
+                    "isCloned": true,
+                    "lineNumber": 53,
+                    "name": "history",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "field",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "maxPoints",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 14,
+                    "lineNumber": 54,
+                    "name": "series",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "field",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 15,
+                    "isCloned": true,
+                    "lineNumber": 54,
+                    "name": "series",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "activityId",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "field",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 16,
+                    "lineNumber": 55,
+                    "name": "activitySeries",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 17,
+                    "lineNumber": 56,
+                    "name": "stats",
+                    "returnType": "QVariantMap"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 18,
+                    "lineNumber": 57,
+                    "name": "observations",
+                    "returnType": "QStringList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        }
+                    ],
+                    "index": 19,
+                    "lineNumber": 58,
+                    "name": "activityDistribution",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "index": 20,
+                    "lineNumber": 61,
+                    "name": "exportPending",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "index": 21,
+                    "lineNumber": 62,
+                    "name": "markSynced",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 22,
+                    "lineNumber": 65,
+                    "name": "deleteMeasurements",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 23,
+                    "lineNumber": 66,
+                    "name": "deleteEverything",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "days",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 24,
+                    "lineNumber": 67,
+                    "name": "purgeOld",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 25,
+                    "isCloned": true,
+                    "lineNumber": 67,
+                    "name": "purgeOld",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "lineNumber": 19,
+                    "name": "loggedIn",
+                    "notify": "sessionChanged",
+                    "override": false,
+                    "read": "loggedIn",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "lineNumber": 20,
+                    "name": "userName",
+                    "notify": "sessionChanged",
+                    "override": false,
+                    "read": "userName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "lineNumber": 21,
+                    "name": "activityActive",
+                    "notify": "activityChanged",
+                    "override": false,
+                    "read": "activityActive",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "lineNumber": 22,
+                    "name": "activityType",
+                    "notify": "activityChanged",
+                    "override": false,
+                    "read": "activityType",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 4,
+                    "lineNumber": 23,
+                    "name": "activitySeconds",
+                    "notify": "activityTick",
+                    "override": false,
+                    "read": "activitySeconds",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 5,
+                    "lineNumber": 24,
+                    "name": "pendingCount",
+                    "notify": "dataChanged",
+                    "override": false,
+                    "read": "pendingCount",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 6,
+                    "lineNumber": 25,
+                    "name": "lastSync",
+                    "notify": "dataChanged",
+                    "override": false,
+                    "read": "lastSync",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "qint64",
+                    "user": false,
+                    "virtual": false
+                }
+            ],
+            "qualifiedClassName": "DatabaseManager",
+            "signals": [
+                {
+                    "access": "public",
+                    "index": 0,
+                    "lineNumber": 73,
+                    "name": "sessionChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 1,
+                    "lineNumber": 74,
+                    "name": "activityChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 2,
+                    "lineNumber": 75,
+                    "name": "activityTick",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 3,
+                    "lineNumber": 76,
+                    "name": "dataChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "hr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "rr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "temp",
+                            "type": "double"
+                        },
+                        {
+                            "name": "activity",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 4,
+                    "lineNumber": 70,
+                    "name": "onSnapshot",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "DatabaseManager.h",
+    "outputRevision": 69
+}

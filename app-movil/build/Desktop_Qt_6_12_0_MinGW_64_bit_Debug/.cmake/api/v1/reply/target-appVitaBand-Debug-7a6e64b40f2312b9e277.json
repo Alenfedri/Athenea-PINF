@@ -1,0 +1,2601 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "appVitaBand.exe"
+		},
+		{
+			"path" : "appVitaBand.pdb"
+		}
+	],
+	"backtrace" : 4,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_executable",
+			"_qt_internal_create_executable",
+			"qt6_add_executable",
+			"qt_add_executable",
+			"target_link_libraries",
+			"set_target_properties",
+			"include",
+			"find_package",
+			"qt6_add_qml_module",
+			"qt_add_qml_module",
+			"find_dependency",
+			"_qt_internal_find_qt_dependencies",
+			"add_dependencies",
+			"_qt_internal_qml_copy_files_to_build_dir",
+			"_qt_internal_write_deferred_qmlls_build_ini_file",
+			"_qt_internal_scan_qml_imports",
+			"_qt_internal_generate_deploy_qml_imports_script",
+			"cmake_language",
+			"_qt_internal_finalize_executable",
+			"qt6_finalize_target",
+			"_qt_internal_write_qmldir_part",
+			"add_compile_definitions",
+			"project",
+			"target_include_directories",
+			"_qt_internal_qml_type_registration",
+			"target_sources",
+			"qt6_extract_metatypes",
+			"set_source_files_properties",
+			"__qt_propagate_generated_resource",
+			"_qt_internal_process_resource",
+			"qt6_add_resources",
+			"qt6_target_qml_sources",
+			"_qt_internal_target_enable_qmlcachegen",
+			"_qt_internal_expose_deferred_files_to_ide",
+			"_qt_internal_finalize_windows_app"
+		],
+		"files" : 
+		[
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake",
+			"CMakeLists.txt",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Quick/Qt6QuickTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Quick/Qt6QuickConfig.cmake",
+			"build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/maintenance_tool_provider.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlConfig.cmake",
+			"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Quick/Qt6QuickDependencies.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlDependencies.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreConfig.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Gui/Qt6GuiTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:1189:EVAL",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:881:EVAL",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:1246:EVAL",
+			"build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6/QtPublicWindowsHelpers.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 16,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 1115,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 687,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 780,
+				"parent" : 3
+			},
+			{
+				"command" : 4,
+				"file" : 1,
+				"line" : 44,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 1,
+				"line" : 13,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 4,
+				"line" : 235,
+				"parent" : 6
+			},
+			{
+				"file" : 3,
+				"parent" : 7
+			},
+			{
+				"command" : 6,
+				"file" : 3,
+				"line" : 55,
+				"parent" : 8
+			},
+			{
+				"file" : 2,
+				"parent" : 9
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 61,
+				"parent" : 10
+			},
+			{
+				"command" : 9,
+				"file" : 1,
+				"line" : 22,
+				"parent" : 0
+			},
+			{
+				"command" : 8,
+				"file" : 5,
+				"line" : 1492,
+				"parent" : 12
+			},
+			{
+				"command" : 4,
+				"file" : 5,
+				"line" : 696,
+				"parent" : 13
+			},
+			{
+				"command" : 6,
+				"file" : 3,
+				"line" : 40,
+				"parent" : 8
+			},
+			{
+				"file" : 10,
+				"parent" : 15
+			},
+			{
+				"command" : 11,
+				"file" : 10,
+				"line" : 51,
+				"parent" : 16
+			},
+			{
+				"command" : 10,
+				"file" : 9,
+				"line" : 142,
+				"parent" : 17
+			},
+			{
+				"command" : 7,
+				"file" : 8,
+				"line" : 76,
+				"parent" : 18
+			},
+			{
+				"command" : 7,
+				"file" : 4,
+				"line" : 254,
+				"parent" : 19
+			},
+			{
+				"file" : 7,
+				"parent" : 20
+			},
+			{
+				"command" : 6,
+				"file" : 7,
+				"line" : 58,
+				"parent" : 21
+			},
+			{
+				"file" : 6,
+				"parent" : 22
+			},
+			{
+				"command" : 5,
+				"file" : 6,
+				"line" : 61,
+				"parent" : 23
+			},
+			{
+				"command" : 6,
+				"file" : 7,
+				"line" : 43,
+				"parent" : 21
+			},
+			{
+				"file" : 13,
+				"parent" : 25
+			},
+			{
+				"command" : 11,
+				"file" : 13,
+				"line" : 51,
+				"parent" : 26
+			},
+			{
+				"command" : 10,
+				"file" : 9,
+				"line" : 142,
+				"parent" : 27
+			},
+			{
+				"command" : 7,
+				"file" : 8,
+				"line" : 76,
+				"parent" : 28
+			},
+			{
+				"command" : 7,
+				"file" : 4,
+				"line" : 254,
+				"parent" : 29
+			},
+			{
+				"file" : 12,
+				"parent" : 30
+			},
+			{
+				"command" : 6,
+				"file" : 12,
+				"line" : 55,
+				"parent" : 31
+			},
+			{
+				"file" : 11,
+				"parent" : 32
+			},
+			{
+				"command" : 5,
+				"file" : 11,
+				"line" : 61,
+				"parent" : 33
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 688,
+				"parent" : 2
+			},
+			{
+				"command" : 7,
+				"file" : 4,
+				"line" : 235,
+				"parent" : 6
+			},
+			{
+				"file" : 15,
+				"parent" : 36
+			},
+			{
+				"command" : 6,
+				"file" : 15,
+				"line" : 59,
+				"parent" : 37
+			},
+			{
+				"file" : 14,
+				"parent" : 38
+			},
+			{
+				"command" : 5,
+				"file" : 14,
+				"line" : 61,
+				"parent" : 39
+			},
+			{
+				"command" : 7,
+				"file" : 4,
+				"line" : 235,
+				"parent" : 6
+			},
+			{
+				"file" : 17,
+				"parent" : 41
+			},
+			{
+				"command" : 6,
+				"file" : 17,
+				"line" : 55,
+				"parent" : 42
+			},
+			{
+				"file" : 16,
+				"parent" : 43
+			},
+			{
+				"command" : 5,
+				"file" : 16,
+				"line" : 61,
+				"parent" : 44
+			},
+			{
+				"command" : 13,
+				"file" : 5,
+				"line" : 1049,
+				"parent" : 13
+			},
+			{
+				"command" : 12,
+				"file" : 5,
+				"line" : 3335,
+				"parent" : 46
+			},
+			{
+				"file" : 1,
+				"line" : -1,
+				"parent" : 0
+			},
+			{
+				"command" : 14,
+				"file" : 18,
+				"line" : 1,
+				"parent" : 48
+			},
+			{
+				"command" : 12,
+				"file" : 5,
+				"line" : 1474,
+				"parent" : 49
+			},
+			{
+				"command" : 13,
+				"file" : 5,
+				"line" : 1055,
+				"parent" : 13
+			},
+			{
+				"command" : 12,
+				"file" : 5,
+				"line" : 3335,
+				"parent" : 51
+			},
+			{
+				"command" : 19,
+				"file" : 19,
+				"line" : 1,
+				"parent" : 48
+			},
+			{
+				"command" : 18,
+				"file" : 0,
+				"line" : 915,
+				"parent" : 53
+			},
+			{
+				"command" : 17,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 54
+			},
+			{
+				"command" : 16,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 55
+			},
+			{
+				"command" : 15,
+				"file" : 5,
+				"line" : 5126,
+				"parent" : 56
+			},
+			{
+				"command" : 12,
+				"file" : 5,
+				"line" : 4911,
+				"parent" : 57
+			},
+			{
+				"command" : 20,
+				"file" : 20,
+				"line" : 2,
+				"parent" : 48
+			},
+			{
+				"command" : 12,
+				"file" : 5,
+				"line" : 312,
+				"parent" : 59
+			},
+			{
+				"command" : 22,
+				"file" : 1,
+				"line" : 8,
+				"parent" : 0
+			},
+			{
+				"file" : 21,
+				"parent" : 61
+			},
+			{
+				"command" : 21,
+				"file" : 21,
+				"line" : 82,
+				"parent" : 62
+			},
+			{
+				"command" : 24,
+				"file" : 5,
+				"line" : 914,
+				"parent" : 13
+			},
+			{
+				"command" : 23,
+				"file" : 5,
+				"line" : 4469,
+				"parent" : 64
+			},
+			{
+				"command" : 23,
+				"file" : 5,
+				"line" : 4494,
+				"parent" : 64
+			},
+			{
+				"command" : 26,
+				"file" : 5,
+				"line" : 4294,
+				"parent" : 64
+			},
+			{
+				"command" : 25,
+				"file" : 0,
+				"line" : 1696,
+				"parent" : 67
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4460,
+				"parent" : 64
+			},
+			{
+				"command" : 27,
+				"file" : 5,
+				"line" : 4486,
+				"parent" : 64
+			},
+			{
+				"command" : 30,
+				"file" : 5,
+				"line" : 966,
+				"parent" : 13
+			},
+			{
+				"command" : 29,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 71
+			},
+			{
+				"command" : 28,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 72
+			},
+			{
+				"command" : 25,
+				"file" : 0,
+				"line" : 2289,
+				"parent" : 73
+			},
+			{
+				"command" : 31,
+				"file" : 5,
+				"line" : 1039,
+				"parent" : 13
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 32,
+				"file" : 5,
+				"line" : 3952,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 2020,
+				"parent" : 77
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 3813,
+				"parent" : 75
+			},
+			{
+				"command" : 25,
+				"file" : 5,
+				"line" : 4005,
+				"parent" : 75
+			},
+			{
+				"command" : 30,
+				"file" : 5,
+				"line" : 4092,
+				"parent" : 75
+			},
+			{
+				"command" : 29,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 138
+			},
+			{
+				"command" : 28,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 139
+			},
+			{
+				"command" : 25,
+				"file" : 0,
+				"line" : 2289,
+				"parent" : 140
+			},
+			{
+				"command" : 30,
+				"file" : 5,
+				"line" : 4110,
+				"parent" : 75
+			},
+			{
+				"command" : 29,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 142
+			},
+			{
+				"command" : 28,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 143
+			},
+			{
+				"command" : 25,
+				"file" : 0,
+				"line" : 2289,
+				"parent" : 144
+			},
+			{
+				"command" : 33,
+				"file" : 0,
+				"line" : 906,
+				"parent" : 53
+			},
+			{
+				"command" : 25,
+				"file" : 0,
+				"line" : 2414,
+				"parent" : 146
+			},
+			{
+				"command" : 34,
+				"file" : 0,
+				"line" : 849,
+				"parent" : 54
+			},
+			{
+				"command" : 25,
+				"file" : 22,
+				"line" : 126,
+				"parent" : 148
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -std=gnu++17 -fdiagnostics-color=always"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 35,
+					"define" : "MINGW_HAS_SECURE_API=1"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_BLUETOOTH_LIB"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "QT_CORE_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_GUI_LIB"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "QT_NETWORK_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_OPENGL_LIB"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "QT_QMLINTEGRATION_LIB"
+				},
+				{
+					"backtrace" : 63,
+					"define" : "QT_QML_DEBUG"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "QT_QML_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_QUICKCONTROLS2_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_QUICK_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_SQL_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_SVG_LIB"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "UNICODE"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "WIN32"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "WIN64"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "_ENABLE_EXTENDED_ALIGNED_STORAGE"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "_UNICODE"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "_WIN64"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 0,
+					"path" : "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include"
+				},
+				{
+					"backtrace" : 65,
+					"path" : "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQml"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtCore"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/mkspecs/win32-g++"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQmlIntegration"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtNetwork"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtGui"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQuick"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtOpenGL"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQuickControls2"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtBluetooth"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtSql"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtSvg"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					35,
+					35
+				],
+				"standard" : "17"
+			},
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				3,
+				5,
+				8,
+				10,
+				11,
+				13,
+				15,
+				17,
+				19,
+				21,
+				23,
+				25,
+				27,
+				29,
+				31,
+				33,
+				35,
+				37,
+				39,
+				41,
+				43,
+				45,
+				47,
+				49,
+				51,
+				53,
+				55,
+				57,
+				59,
+				61,
+				63,
+				65,
+				67,
+				69,
+				70,
+				71
+			]
+		},
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -std=gnu++17 -fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 70,
+					"fragment" : "-Wa,-mbig-obj"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 35,
+					"define" : "MINGW_HAS_SECURE_API=1"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_BLUETOOTH_LIB"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "QT_CORE_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_GUI_LIB"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "QT_NETWORK_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_OPENGL_LIB"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "QT_QMLINTEGRATION_LIB"
+				},
+				{
+					"backtrace" : 63,
+					"define" : "QT_QML_DEBUG"
+				},
+				{
+					"backtrace" : 14,
+					"define" : "QT_QML_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_QUICKCONTROLS2_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_QUICK_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_SQL_LIB"
+				},
+				{
+					"backtrace" : 5,
+					"define" : "QT_SVG_LIB"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "UNICODE"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "WIN32"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "WIN64"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "_ENABLE_EXTENDED_ALIGNED_STORAGE"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "_UNICODE"
+				},
+				{
+					"backtrace" : 35,
+					"define" : "_WIN64"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 0,
+					"path" : "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include"
+				},
+				{
+					"backtrace" : 65,
+					"path" : "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQml"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtCore"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/mkspecs/win32-g++"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQmlIntegration"
+				},
+				{
+					"backtrace" : 66,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtNetwork"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtGui"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQuick"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtOpenGL"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQuickControls2"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtBluetooth"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtSql"
+				},
+				{
+					"backtrace" : 5,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtSvg"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					35,
+					35
+				],
+				"standard" : "17"
+			},
+			"sourceIndexes" : 
+			[
+				7
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 47,
+			"id" : "appVitaBand_copy_qml::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "appVitaBand_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 50,
+			"id" : "generate_qmlls_build_ini_file::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 52,
+			"id" : "appVitaBand_copy_res::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 58,
+			"id" : "appVitaBand_qmlimportscan::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 60,
+			"id" : "generate_finalqtconf_appVitaBand::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 0,
+			"id" : "appVitaBand_autogen::@6890427a1f51a3e7e1df"
+		}
+	],
+	"id" : "appVitaBand::@6890427a1f51a3e7e1df",
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-g",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6QuickControls2.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Bluetooth.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Sql.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Svg.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Quick.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 11,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6OpenGL.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 11,
+				"fragment" : "-luser32",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 14,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Qml.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 24,
+				"fragment" : "-lshell32",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 24,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Network.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 34,
+				"fragment" : "-lws2_32",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 5,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Gui.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 35,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Core.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 40,
+				"fragment" : "-lmpr",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 40,
+				"fragment" : "-luserenv",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 45,
+				"fragment" : "-ld3d11",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 45,
+				"fragment" : "-ldxgi",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 45,
+				"fragment" : "-ldxguid",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 45,
+				"fragment" : "-ld3d12",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"name" : "appVitaBand",
+	"nameOnDisk" : "appVitaBand.exe",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files\\Generated",
+			"sourceIndexes" : 
+			[
+				0,
+				6,
+				7,
+				8,
+				10,
+				11,
+				13,
+				15,
+				17,
+				19,
+				21,
+				23,
+				25,
+				27,
+				29,
+				31,
+				33,
+				35,
+				37,
+				39,
+				41,
+				43,
+				45,
+				47,
+				49,
+				51,
+				53,
+				55,
+				57,
+				59,
+				61,
+				63,
+				65,
+				67,
+				69,
+				70,
+				71,
+				72,
+				74,
+				75,
+				106,
+				146,
+				147,
+				148,
+				149,
+				150,
+				151,
+				152,
+				153,
+				154,
+				155
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				1,
+				3,
+				5,
+				9,
+				12,
+				14,
+				16,
+				18,
+				20,
+				22,
+				24,
+				26,
+				28,
+				30,
+				32,
+				34,
+				36,
+				38,
+				40,
+				42,
+				44,
+				46,
+				48,
+				50,
+				52,
+				54,
+				56,
+				58,
+				60,
+				62,
+				64,
+				66,
+				68
+			]
+		},
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				2,
+				4
+			]
+		},
+		{
+			"name" : "Resources",
+			"sourceIndexes" : 
+			[
+				73,
+				76,
+				77,
+				78,
+				79,
+				80,
+				81,
+				82,
+				83,
+				84,
+				85,
+				86,
+				87,
+				88,
+				89,
+				90,
+				91,
+				92,
+				93,
+				94,
+				95,
+				96,
+				97,
+				98,
+				99,
+				100,
+				101,
+				102,
+				103,
+				104
+			]
+		},
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				105
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				107,
+				108,
+				109,
+				110,
+				111,
+				112,
+				113,
+				114,
+				115,
+				116,
+				117,
+				118,
+				119,
+				120,
+				121,
+				122,
+				123,
+				124,
+				125,
+				126,
+				127,
+				128,
+				129,
+				130,
+				131,
+				132,
+				133,
+				134,
+				135,
+				136,
+				137,
+				138,
+				139,
+				140,
+				141,
+				142,
+				143,
+				144,
+				145
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 0,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/mocs_compilation.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "src/main.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"path" : "src/BleManager.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "src/BleManager.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"path" : "src/DatabaseManager.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "src/DatabaseManager.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 68,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json.gen",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 69,
+			"compileGroupIndex" : 1,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appvitaband_qmltyperegistrations.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 74,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qrc_qmake_VitaBand.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 76,
+			"path" : "qml/Main.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 78,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qmlcache_loader.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 79,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Main_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 80,
+			"path" : "qml/ThemeType.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 81,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_ThemeType_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 82,
+			"path" : "qml/LangType.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 83,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_LangType_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 84,
+			"path" : "qml/NavType.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 85,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_NavType_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 86,
+			"path" : "qml/Shell.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 87,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Shell_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 88,
+			"path" : "qml/LoginPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 89,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_LoginPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 90,
+			"path" : "qml/RegisterPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 91,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_RegisterPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 92,
+			"path" : "qml/MonitorPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 93,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_MonitorPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 94,
+			"path" : "qml/EcgPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 95,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_EcgPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 96,
+			"path" : "qml/HistoryPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 97,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_HistoryPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 98,
+			"path" : "qml/ActivityPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 99,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_ActivityPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 100,
+			"path" : "qml/MorePage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 101,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_MorePage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 102,
+			"path" : "qml/ConnectionPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 103,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_ConnectionPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 104,
+			"path" : "qml/SyncPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 105,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_SyncPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 106,
+			"path" : "qml/StatsPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 107,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_StatsPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 108,
+			"path" : "qml/SettingsPage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 109,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_SettingsPage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 110,
+			"path" : "qml/TemplatePage.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 111,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_TemplatePage_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 112,
+			"path" : "qml/Icon.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 113,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Icon_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 114,
+			"path" : "qml/VCard.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 115,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VCard_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 116,
+			"path" : "qml/VitalCard.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 117,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VitalCard_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 118,
+			"path" : "qml/VButton.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 119,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VButton_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 120,
+			"path" : "qml/VField.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 121,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VField_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 122,
+			"path" : "qml/VCombo.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 123,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VCombo_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 124,
+			"path" : "qml/Collapsible.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 125,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Collapsible_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 126,
+			"path" : "qml/PageHeader.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 127,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_PageHeader_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 128,
+			"path" : "qml/GradientBg.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 129,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_GradientBg_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 130,
+			"path" : "qml/StatusDot.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 131,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_StatusDot_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 132,
+			"path" : "qml/Toast.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 133,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Toast_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 134,
+			"path" : "qml/LineChart.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 135,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_LineChart_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 136,
+			"path" : "qml/EcgChart.qml",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 137,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_EcgChart_qml.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 141,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qrc_appVitaBand_raw_qml_0.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 145,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qrc_appVitaBand_raw_res_0.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 147,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qmake_VitaBand.qrc",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 147,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/VitaBand/qmldir",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/appVitaBand_raw_qml_0.qrc",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 147,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/appVitaBand_raw_res_0.qrc",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/img/logo.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/img/band.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/img/waves.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/img/empty.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/heart.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/lungs.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/thermo.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/bolt.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/ecg.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/bluetooth.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/history.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/timer.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/menu.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/chart.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/sync.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/settings.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/back.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/user.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/lock.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/trash.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/check.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/warning.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/home.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/plus.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/chevron.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/mail.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/play.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/stop.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 147,
+			"path" : "assets/icons/logout.svg",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 149,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand.exe.manifest",
+			"sourceGroupIndex" : 4
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/timestamp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json.gen.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appvitaband_qmltyperegistrations.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qrc_qmake_VitaBand.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qmlcache_loader.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Main_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_ThemeType_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_LangType_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_NavType_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Shell_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_LoginPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_RegisterPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_MonitorPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_EcgPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_HistoryPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_ActivityPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_MorePage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_ConnectionPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_SyncPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_StatsPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_SettingsPage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_TemplatePage_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Icon_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VCard_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VitalCard_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VButton_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VField_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_VCombo_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Collapsible_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_PageHeader_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_GradientBg_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_StatusDot_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_Toast_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_LineChart_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_EcgChart_qml.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qrc_appVitaBand_raw_qml_0.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qrc_appVitaBand_raw_res_0.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/timestamp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/appVitaBand_json_file_list.txt.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 35,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6core_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6qml_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6network_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 5,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6gui_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 5,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6quick_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 5,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6opengl_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 5,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6quickcontrols2_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 5,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6bluetooth_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 5,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6sql_metatypes.json",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 5,
+			"path" : "C:/Qt/6.12.0/mingw_64/metatypes/qt6svg_metatypes.json",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "EXECUTABLE"
+}
