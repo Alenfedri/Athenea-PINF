@@ -9,6 +9,10 @@
 #include <QRandomGenerator>
 #include <QCoreApplication>
 #include <QPermissions>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QUuid>
 
 // Los identificadores únicos (UUID) de la banda. Son como el "número de
 // teléfono" con el que la app llama al servicio de datos de VitaBand.
@@ -43,6 +47,7 @@ void BleManager::setState(const QString &s, const QString &err)
 void BleManager::startScan()
 {
     if (m_simulated) stopSimulation();
+    stopMqtt();
 
     // Android/iOS exigen permiso de Bluetooth. Lo pedimos aquí.
     QBluetoothPermission perm;
@@ -109,6 +114,7 @@ void BleManager::connectTo(int index)
 {
     if (index < 0 || index >= m_found.size()) return;
     if (m_agent && m_agent->isActive()) m_agent->stop();
+    stopMqtt();
     cleanupConnection();
 
     const QBluetoothDeviceInfo &info = m_found.at(index);
@@ -184,6 +190,8 @@ void BleManager::setEcgFilterOff(bool off)
 {
     m_ecgFilterOff = off;
     emit ecgFilterChanged();
+    if (m_mqtt && m_mqtt->state() == QMqttClient::Connected)   // "0" filtrada, "1" cruda
+        m_mqtt->publish(QMqttTopicName("vitaband/control"), QByteArray(off ? "1" : "0"), 1);
     if (!m_service) return;
     const auto ch = m_service->characteristic(CHAR_CTRL_UUID);
     if (ch.isValid())   // 0 = señal filtrada, 1 = señal original sin filtrar
@@ -196,6 +204,7 @@ void BleManager::setEcgFilterOff(bool off)
 void BleManager::disconnectDevice()
 {
     if (m_simulated) { stopSimulation(); return; }
+    if (m_mqtt) { stopMqtt(); return; }
     m_userDisconnect = true;
     if (m_controller) m_controller->disconnectFromDevice();
     cleanupConnection();
@@ -233,6 +242,7 @@ void BleManager::cleanupConnection()
 void BleManager::startSimulation()
 {
     if (m_agent && m_agent->isActive()) m_agent->stop();
+    stopMqtt();
     cleanupConnection();
     m_simulated = true;
     m_deviceName = "VitaBand (demo)";
@@ -284,6 +294,121 @@ void BleManager::simulationTick()
 // Una vez por segundo: "foto" de los valores para guardarlos en la base de datos.
 void BleManager::snapshotTick()
 {
-    if (m_state == "connected" && m_packets > 0)
+    // bpm/rpm == 0 significa "midiendo..." (aún sin medida válida): no se guarda en el historial.
+    if (m_state == "connected" && m_packets > 0 && m_hr > 0 && m_rr > 0)
         emit snapshot(m_hr, m_rr, m_temp, m_activity);
+}
+
+// ----------------------------------------------------------------------------
+//  6) MQTT: la app se conecta al broker y recibe lo mismo que daría la banda
+//     (publicado por vitaband_mock.py o por la pasarela BLE<->MQTT).
+//     Topics y formatos: ver mqtt_contracts.json.
+// ----------------------------------------------------------------------------
+void BleManager::startMqtt(const QString &host, int port)
+{
+    if (m_agent && m_agent->isActive()) m_agent->stop();
+    if (m_simulated) stopSimulation();
+    stopMqtt();
+    cleanupConnection();
+
+    m_deviceName = "VitaBand (MQTT)";
+    m_packets = 0;
+    m_userDisconnect = false;
+
+    m_mqtt = new QMqttClient(this);
+    m_mqtt->setHostname(host);
+    m_mqtt->setPort(quint16(port));
+    m_mqtt->setProtocolVersion(QMqttClient::MQTT_3_1_1);
+    m_mqtt->setKeepAlive(30);
+    m_mqtt->setClientId("vitaband-app-" + QUuid::createUuid().toString(QUuid::Id128).left(8)); // id repetido = el broker expulsa al otro cliente
+
+    connect(m_mqtt, &QMqttClient::connected, this, [this]() {
+        // Sesión limpia: hay que suscribirse en cada (re)conexión. 'status' es retained,
+        // así que el estado del dispositivo llega nada más suscribirse.
+        m_mqtt->subscribe(QMqttTopicFilter("vitaband/status"), 1);
+        m_mqtt->subscribe(QMqttTopicFilter("vitaband/vitals"), 0);
+        m_mqtt->subscribe(QMqttTopicFilter("vitaband/ecg"), 0);
+        m_mqtt->subscribe(QMqttTopicFilter("vitaband/hr_avg"), 1);
+        setState("connecting");   // hasta que status diga "streaming"
+    });
+    connect(m_mqtt, &QMqttClient::stateChanged, this, [this](QMqttClient::ClientState s) {
+        if (s == QMqttClient::Disconnected) onMqttDisconnected();
+    });
+    connect(m_mqtt, &QMqttClient::errorChanged, this, [this](QMqttClient::ClientError e) {
+        if (e != QMqttClient::NoError)
+            setState("error", QString("mqtt %1:%2").arg(m_mqtt->hostname()).arg(m_mqtt->port()));
+    });
+    connect(m_mqtt, &QMqttClient::messageReceived, this, &BleManager::onMqttMessage);
+
+    setState("connecting");
+    m_mqtt->connectToHost();
+}
+
+void BleManager::stopMqtt()
+{
+    if (!m_mqtt) return;
+    QMqttClient *c = m_mqtt;
+    m_mqtt = nullptr;             // a partir de aquí onMqttDisconnected() ya no reintenta
+    c->disconnect(this);
+    c->disconnectFromHost();
+    c->deleteLater();
+    resetVitals();
+    setState("disconnected");
+}
+
+// Se perdió el broker (o no estaba arrancado): avisar y reintentar cada 2 s.
+void BleManager::onMqttDisconnected()
+{
+    if (!m_mqtt) return;
+    const bool wasConnected = (m_state == "connected");
+    resetVitals();
+    if (m_state != "error") setState("disconnected");
+    if (wasConnected) emit unexpectedDisconnect();
+    QTimer::singleShot(2000, this, [this]() {
+        if (m_mqtt && m_mqtt->state() == QMqttClient::Disconnected) m_mqtt->connectToHost();
+    });
+}
+
+void BleManager::resetVitals()
+{
+    m_hr = m_rr = m_temp = m_avg = 0; m_activity = m_alert = 255;
+    emit vitalsChanged();
+}
+
+void BleManager::onMqttMessage(const QByteArray &msg, const QMqttTopicName &topic)
+{
+    const QJsonObject o = QJsonDocument::fromJson(msg).object();
+    const QString t = topic.name();
+
+    if (t == "vitaband/status") {
+        const QString st = o["state"].toString();
+        if (st == "calibrating") {                       // 6 s de calibración respiratoria
+            m_packets = 0;
+            if (m_state != "connecting") { resetVitals(); setState("connecting"); }
+        } else if (st == "streaming") {
+            if (m_state != "connected") {
+                setState("connected");
+                setEcgFilterOff(m_ecgFilterOff);         // reenvía la selección de señal ECG
+            }
+        } else if (st == "offline") {                    // Last Will: el mock/pasarela cayó
+            const bool wasConnected = (m_state == "connected");
+            resetVitals();
+            setState("disconnected");
+            if (wasConnected) emit unexpectedDisconnect();
+        }
+    } else if (t == "vitaband/vitals") {
+        m_hr   = o["bpm"].toDouble();                    // 0.0 = aún sin medida válida
+        m_rr   = o["rpm"].toDouble();
+        m_temp = o["temp_c"].toDouble();
+        m_activity = o["activity"].toInt(255);
+        m_alert    = o["warning"].toInt(255);
+        ++m_packets;
+        emit vitalsChanged();
+    } else if (t == "vitaband/hr_avg") {
+        m_avg = o["bpm_avg"].toDouble();
+        emit vitalsChanged();
+    } else if (t == "vitaband/ecg") {
+        const QJsonArray samples = o["samples"].toArray();   // lote de 10 muestras a 100 Hz
+        for (const QJsonValue &v : samples) emit ecgSample(v.toInt());
+    }
 }

@@ -14,7 +14,7 @@
 //      bytes 0-1  ECG (con signo)          bytes 2-3  Frec. cardíaca  x100
 //      bytes 4-5  Frec. respiratoria x100  bytes 6-7  Temperatura °C  x100
 //      byte  8    Actividad (0 reposo,1 media,2 intensa)
-//      byte  9    Aviso (0 depresión vital,1 taquicardia,2 colapso,255 ninguno)
+//      byte  9    Aviso experimental (0, 1, 2; 255 = sin aviso)
 //      bytes 10-11 (solo paquete de 12) media de frec. cardíaca x100
 // =============================================================================
 #pragma once
@@ -25,6 +25,7 @@
 #include <QBluetoothDeviceInfo>
 #include <QLowEnergyController>
 #include <QLowEnergyService>
+#include <QtMqtt/QMqttClient>
 
 class BleManager : public QObject
 {
@@ -67,6 +68,8 @@ public:
     Q_INVOKABLE void disconnectDevice();          // RF-06 desconectar
     Q_INVOKABLE void startSimulation();           // modo de pruebas sin banda
     Q_INVOKABLE void stopSimulation();
+    Q_INVOKABLE void startMqtt(const QString &host, int port = 1883);  // modo broker MQTT (mock o pasarela)
+    Q_INVOKABLE void stopMqtt();
 
 signals:
     void stateChanged();
@@ -88,11 +91,14 @@ private slots:
     void onControllerDisconnected();
     void simulationTick();
     void snapshotTick();
+    void onMqttMessage(const QByteArray &msg, const QMqttTopicName &topic);
 
 private:
     void setState(const QString &s, const QString &err = QString());
     void parsePacket(const QByteArray &data);
     void cleanupConnection();
+    void resetVitals();
+    void onMqttDisconnected();
 
     QString m_state = "disconnected", m_deviceName, m_error;
     bool m_simulated = false, m_ecgFilterOff = false, m_userDisconnect = false;
@@ -105,6 +111,7 @@ private:
     QVariantList m_deviceList;
     QLowEnergyController *m_controller = nullptr;
     QLowEnergyService *m_service = nullptr;
+    QMqttClient *m_mqtt = nullptr;
     QTimer m_simTimer, m_snapTimer;
     double m_simT = 0;
     int m_simCount = 0;

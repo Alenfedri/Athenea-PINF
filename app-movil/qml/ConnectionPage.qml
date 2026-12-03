@@ -6,6 +6,7 @@ import QtQuick.Layouts
 
 Item {
     id: page
+    readonly property string mqttHost: "localhost"   // IP del PC si pruebas desde un móvil (10.0.2.2 en el emulador Android)
     GradientBg { anchors.fill: parent }
     PageHeader { id: hdr; title: Lang.t("connection"); anchors { top: parent.top; left: parent.left; right: parent.right } }
 
@@ -51,6 +52,7 @@ Item {
             // ---------- Botones según el estado ----------
             VButton { visible: ble.state === "disconnected" || ble.state === "error"; text: Lang.t("scan"); iconName: "bluetooth"; Layout.fillWidth: true; onClicked: ble.startScan() }
             VButton { visible: ble.state === "disconnected" || ble.state === "error"; text: Lang.t("demo"); iconName: "play"; primary: false; Layout.fillWidth: true; onClicked: ble.startSimulation() }
+            VButton { visible: ble.state === "disconnected" || ble.state === "error"; text: Lang.t("mqttDemo"); iconName: "play"; primary: false; Layout.fillWidth: true; onClicked: ble.startMqtt(page.mqttHost, 1883) }
             VButton { visible: ble.state === "connected"; text: Lang.t("disconnect"); iconName: "stop"; primary: false; tint: "#FF7B8A"; Layout.fillWidth: true; onClicked: ble.disconnectDevice() }
 
             // ---------- Lista de dispositivos encontrados ----------

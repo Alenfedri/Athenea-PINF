@@ -10,7 +10,7 @@ project(VitaBand VERSION 1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Quick QuickControls2 Bluetooth Sql Svg)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Quick QuickControls2 Bluetooth Sql Svg Mqtt)
 qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(appVitaBand
@@ -42,7 +42,7 @@ qt_add_qml_module(appVitaBand
 )
 
 target_link_libraries(appVitaBand PRIVATE
-    Qt6::Core Qt6::Gui Qt6::Quick Qt6::QuickControls2 Qt6::Bluetooth Qt6::Sql Qt6::Svg)
+    Qt6::Core Qt6::Gui Qt6::Quick Qt6::QuickControls2 Qt6::Bluetooth Qt6::Sql Qt6::Svg Qt6::Mqtt)
 
 # Android: permisos de Bluetooth. En el AndroidManifest.xml (Qt Creator lo genera) añade:
 #   <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>

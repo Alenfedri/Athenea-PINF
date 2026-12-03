@@ -45,6 +45,11 @@ int main(int argc, char *argv[])
     }
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+    // Pruebas con el mock: define VITABAND_MQTT_HOST (p. ej. localhost) y la app se conecta al broker al arrancar.
+    const QString mqttHost = qEnvironmentVariable("VITABAND_MQTT_HOST");
+    if (!mqttHost.isEmpty())
+        ble.startMqtt(mqttHost, qEnvironmentVariableIsSet("VITABAND_MQTT_PORT") ? qEnvironmentVariableIntValue("VITABAND_MQTT_PORT") : 1883);
+
     engine.loadFromModule("VitaBand", "Main");   // abre la pantalla Main.qml
     return app.exec();
 }
