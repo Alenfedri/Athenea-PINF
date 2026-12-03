@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/VitaBand">
+    <file alias="qmldir">C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/VitaBand/qmldir</file>
+  </qresource>
+</RCC>
+
