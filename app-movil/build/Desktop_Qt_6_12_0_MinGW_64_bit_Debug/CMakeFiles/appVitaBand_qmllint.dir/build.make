@@ -52,10 +52,10 @@ RM = C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil
+CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
+CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
 
 # Utility rule file for appVitaBand_qmllint.
 
@@ -66,38 +66,39 @@ include CMakeFiles/appVitaBand_qmllint.dir/compiler_depend.make
 include CMakeFiles/appVitaBand_qmllint.dir/progress.make
 
 CMakeFiles/appVitaBand_qmllint: C:/Qt/6.12.0/mingw_64/bin/qmllint.exe
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Main.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/ThemeType.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/LangType.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/NavType.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Shell.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/LoginPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/RegisterPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/MonitorPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/EcgPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/HistoryPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/ActivityPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/MorePage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/ConnectionPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/SyncPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/StatsPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/SettingsPage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/TemplatePage.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Icon.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VCard.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VitalCard.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VButton.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VField.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VCombo.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Collapsible.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/PageHeader.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/GradientBg.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/StatusDot.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Toast.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/LineChart.qml
-CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/EcgChart.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/Main.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/ThemeType.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/LangType.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/NavType.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/Shell.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/LoginPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/RegisterPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/MonitorPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/EcgPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/HistoryPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/ActivityPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/MorePage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/EvolutionPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/ConnectionPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/SyncPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/StatsPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/SettingsPage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/TemplatePage.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/Icon.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/VCard.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/VitalCard.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/VButton.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/VField.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/VCombo.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/Collapsible.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/PageHeader.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/GradientBg.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/StatusDot.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/Toast.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/LineChart.qml
+CMakeFiles/appVitaBand_qmllint: C:/Users/Propietario/Desktop/VitaBand/qml/EcgChart.qml
 CMakeFiles/appVitaBand_qmllint: .rcc/qmllint/appVitaBand.rsp
-	cd /d C:\Users\Propietario\Desktop\Athenea-PINF\app-movil && call C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\.qt\bin\qt_setup_tool_path.bat C:/Qt/6.12.0/mingw_64/bin/qmllint.exe @C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmllint/appVitaBand.rsp
+	cd /d C:\Users\Propietario\Desktop\VitaBand && call C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\.qt\bin\qt_setup_tool_path.bat C:/Qt/6.12.0/mingw_64/bin/qmllint.exe @C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmllint/appVitaBand.rsp
 
 appVitaBand_qmllint: CMakeFiles/appVitaBand_qmllint
 appVitaBand_qmllint: CMakeFiles/appVitaBand_qmllint.dir/build.make
@@ -112,6 +113,6 @@ CMakeFiles/appVitaBand_qmllint.dir/clean:
 .PHONY : CMakeFiles/appVitaBand_qmllint.dir/clean
 
 CMakeFiles/appVitaBand_qmllint.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_qmllint.dir\DependInfo.cmake "--color=$(COLOR)"
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_qmllint.dir\DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/appVitaBand_qmllint.dir/depend
 

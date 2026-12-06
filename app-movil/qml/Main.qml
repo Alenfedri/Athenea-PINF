@@ -43,6 +43,7 @@ ApplicationWindow {
     Component { id: statsPage;      StatsPage {} }
     Component { id: settingsPage;   SettingsPage {} }
     Component { id: templatePage;   TemplatePage {} }
+    Component { id: evolutionPage;  EvolutionPage {} }
 
     // Fundido al cambiar de tema: una capa del color nuevo aparece y se desvanece
     // (para que el cambio no sea un parpadeo brusco). No bloquea los toques.
@@ -60,7 +61,8 @@ ApplicationWindow {
         Nav.stack = stack
         Nav.toastItem = toast
         Nav.pages = { login: loginPage, register: registerPage, shell: shellPage, connection: connectionPage,
-                      sync: syncPage, stats: statsPage, settings: settingsPage, template: templatePage }
+                      sync: syncPage, stats: statsPage, settings: settingsPage, template: templatePage,
+                      evolution: evolutionPage }
     }
 
     // Si la banda se desconecta sola, avisamos al usuario (RF-06).

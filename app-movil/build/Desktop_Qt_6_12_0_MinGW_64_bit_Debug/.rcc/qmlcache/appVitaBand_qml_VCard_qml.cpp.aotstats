@@ -59,7 +59,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "radius",
                             "line": 27,
-                            "message": "Cannot load property radius from (component in C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VCard.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property radius from (component in C:/Users/Propietario/Desktop/VitaBand/qml/VCard.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 0,
@@ -182,7 +182,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VCard.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/VCard.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

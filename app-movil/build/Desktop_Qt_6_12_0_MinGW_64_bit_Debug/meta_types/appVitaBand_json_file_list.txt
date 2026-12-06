@@ -1,2 +1,2 @@
-C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include/../UVLADIE3JM/moc_BleManager.cpp.json
-C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include/../UVLADIE3JM/moc_DatabaseManager.cpp.json
+C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include/../UVLADIE3JM/moc_BleManager.cpp.json
+C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include/../UVLADIE3JM/moc_DatabaseManager.cpp.json

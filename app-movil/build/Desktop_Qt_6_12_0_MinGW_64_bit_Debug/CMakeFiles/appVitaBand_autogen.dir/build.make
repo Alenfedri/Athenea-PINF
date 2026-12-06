@@ -52,10 +52,10 @@ RM = C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil
+CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
+CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
 
 # Utility rule file for appVitaBand_autogen.
 
@@ -69,9 +69,9 @@ CMakeFiles/appVitaBand_autogen: appVitaBand_autogen/timestamp
 
 appVitaBand_autogen/timestamp: C:/Qt/6.12.0/mingw_64/bin/moc.exe
 appVitaBand_autogen/timestamp: CMakeFiles/appVitaBand_autogen.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target appVitaBand"
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -E cmake_autogen C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/AutogenInfo.json Debug
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -E touch C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/timestamp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target appVitaBand"
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -E cmake_autogen C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/AutogenInfo.json Debug
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -E touch C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/timestamp
 
 appVitaBand_autogen: CMakeFiles/appVitaBand_autogen
 appVitaBand_autogen: appVitaBand_autogen/timestamp
@@ -87,6 +87,6 @@ CMakeFiles/appVitaBand_autogen.dir/clean:
 .PHONY : CMakeFiles/appVitaBand_autogen.dir/clean
 
 CMakeFiles/appVitaBand_autogen.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_autogen.dir\DependInfo.cmake "--color=$(COLOR)"
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_autogen.dir\DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/appVitaBand_autogen.dir/depend
 

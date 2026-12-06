@@ -52,10 +52,10 @@ RM = C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil
+CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
+CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
 
 # Utility rule file for appVitaBand_copy_res.
 
@@ -68,37 +68,37 @@ include CMakeFiles/appVitaBand_copy_res.dir/progress.make
 CMakeFiles/appVitaBand_copy_res: .qt/appVitaBand_res.txt
 
 .qt/appVitaBand_res.txt: C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlCopyFiles.cmake
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/logo.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/band.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/waves.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/img/empty.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/heart.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/lungs.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/thermo.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/bolt.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/ecg.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/bluetooth.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/history.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/timer.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/menu.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/chart.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/sync.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/settings.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/back.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/user.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/lock.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/trash.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/check.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/warning.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/home.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/plus.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/chevron.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/mail.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/play.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/stop.svg
-.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/assets/icons/logout.svg
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Copying appVitaBand qml resources into build dir"
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -DFILES_INFO_PATH=C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/appVitaBand_res.cmake -P C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlCopyFiles.cmake
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/img/logo.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/img/band.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/img/waves.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/img/empty.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/heart.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/lungs.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/thermo.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/bolt.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/ecg.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/bluetooth.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/history.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/timer.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/menu.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/chart.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/sync.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/settings.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/back.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/user.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/lock.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/trash.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/check.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/warning.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/home.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/plus.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/chevron.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/mail.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/play.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/stop.svg
+.qt/appVitaBand_res.txt: C:/Users/Propietario/Desktop/VitaBand/assets/icons/logout.svg
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Copying appVitaBand qml resources into build dir"
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -DFILES_INFO_PATH=C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/appVitaBand_res.cmake -P C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlCopyFiles.cmake
 
 appVitaBand_copy_res: .qt/appVitaBand_res.txt
 appVitaBand_copy_res: CMakeFiles/appVitaBand_copy_res
@@ -114,6 +114,6 @@ CMakeFiles/appVitaBand_copy_res.dir/clean:
 .PHONY : CMakeFiles/appVitaBand_copy_res.dir/clean
 
 CMakeFiles/appVitaBand_copy_res.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_copy_res.dir\DependInfo.cmake "--color=$(COLOR)"
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_copy_res.dir\DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/appVitaBand_copy_res.dir/depend
 

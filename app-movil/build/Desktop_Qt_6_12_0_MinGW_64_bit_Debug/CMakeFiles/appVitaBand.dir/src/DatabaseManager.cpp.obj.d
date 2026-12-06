@@ -1,6 +1,6 @@
 CMakeFiles/appVitaBand.dir/src/DatabaseManager.cpp.obj: \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\src\DatabaseManager.cpp \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\src\DatabaseManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\src\DatabaseManager.cpp \
+ C:\Users\Propietario\Desktop\VitaBand\src\DatabaseManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobject.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobjectdefs.h \

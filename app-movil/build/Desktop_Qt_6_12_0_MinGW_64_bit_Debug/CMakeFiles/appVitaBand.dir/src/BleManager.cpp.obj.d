@@ -1,6 +1,6 @@
 CMakeFiles/appVitaBand.dir/src/BleManager.cpp.obj: \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\src\BleManager.cpp \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\src\BleManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\src\BleManager.cpp \
+ C:\Users\Propietario\Desktop\VitaBand\src\BleManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobject.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobjectdefs.h \

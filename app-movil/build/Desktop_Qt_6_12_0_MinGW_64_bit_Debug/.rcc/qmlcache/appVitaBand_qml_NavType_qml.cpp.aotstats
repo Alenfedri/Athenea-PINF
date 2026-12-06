@@ -18,7 +18,7 @@
                             "column": 5,
                             "durationMicroseconds": 0,
                             "functionName": "push",
-                            "line": 18,
+                            "line": 19,
                             "message": "Functions without type annotations won't be compiled"
                         },
                         {
@@ -26,7 +26,7 @@
                             "column": 5,
                             "durationMicroseconds": 0,
                             "functionName": "pop",
-                            "line": 19,
+                            "line": 23,
                             "message": "Cannot load property depth from NavType::stack with type QVariant."
                         },
                         {
@@ -34,7 +34,15 @@
                             "column": 5,
                             "durationMicroseconds": 0,
                             "functionName": "goRoot",
-                            "line": 20,
+                            "line": 24,
+                            "message": "Functions without type annotations won't be compiled"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 5,
+                            "durationMicroseconds": 0,
+                            "functionName": "goTab",
+                            "line": 25,
                             "message": "Functions without type annotations won't be compiled"
                         },
                         {
@@ -42,7 +50,7 @@
                             "column": 5,
                             "durationMicroseconds": 0,
                             "functionName": "enterApp",
-                            "line": 23,
+                            "line": 33,
                             "message": "Functions without type annotations won't be compiled"
                         },
                         {
@@ -50,11 +58,11 @@
                             "column": 5,
                             "durationMicroseconds": 0,
                             "functionName": "toast",
-                            "line": 27,
+                            "line": 37,
                             "message": "Functions without type annotations won't be compiled"
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/NavType.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/NavType.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

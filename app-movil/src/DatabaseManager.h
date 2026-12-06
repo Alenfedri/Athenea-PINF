@@ -51,6 +51,11 @@ public:
 
     // ---- Consultas para pantallas (RF-09, 15, 16, 22, 24) ----
     Q_INVOKABLE QVariantList history(qint64 fromMs, qint64 toMs, const QString &kind, int limit = 300);
+    Q_INVOKABLE QVariantList filteredHistory(qint64 fromMs, qint64 toMs, const QString &paramType,
+                                             const QString &timeActivityFilter, int limit = 200);
+    Q_INVOKABLE bool saveEcgRecord(double hr, double rr, double temp, int activity, const QVariantList &ecgSamples);
+    Q_INVOKABLE QVariantList ecgRecords(int limit = 30);
+    Q_INVOKABLE QVariantMap fieldStats(qint64 fromMs, qint64 toMs, const QString &field);
     Q_INVOKABLE QVariantList series(qint64 fromMs, qint64 toMs, const QString &field, int maxPoints = 120);
     Q_INVOKABLE QVariantList activitySeries(qint64 activityId, const QString &field);
     Q_INVOKABLE QVariantMap stats(qint64 fromMs, qint64 toMs);
@@ -68,6 +73,7 @@ public:
 
 public slots:
     void onSnapshot(double hr, double rr, double temp, int activity);   // llega 1 vez por segundo
+    void onEcgSnapshot(double hr, double rr, double temp, int activity, const QVariantList &samples);
 
 signals:
     void sessionChanged();
@@ -78,7 +84,10 @@ signals:
 private:
     bool exec(const QString &sql, const QVariantList &args = {});
     void createTables();
-    void saveMeasurement(double hr, double rr, double t, int act, const QString &kind, qint64 activityId);
+    void saveMeasurement(double hr, double rr, double t, int act, const QString &kind, qint64 activityId,
+                         bool hasEcg = false, const QString &ecgData = QString());
+    static QString serializeEcg(const QVariantList &samples);
+    static QVariantList parseEcg(const QString &data);
     static QString hash(const QString &salt, const QString &pw);
 
     QSqlDatabase m_db;

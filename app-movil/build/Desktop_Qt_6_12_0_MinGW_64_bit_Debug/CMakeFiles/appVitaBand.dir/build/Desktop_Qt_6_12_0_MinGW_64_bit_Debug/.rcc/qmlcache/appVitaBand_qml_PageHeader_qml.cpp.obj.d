@@ -1,5 +1,5 @@
 CMakeFiles/appVitaBand.dir/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlcache/appVitaBand_qml_PageHeader_qml.cpp.obj: \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\.rcc\qmlcache\appVitaBand_qml_PageHeader_qml.cpp \
+ C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\.rcc\qmlcache\appVitaBand_qml_PageHeader_qml.cpp \
  C:/Qt/6.12.0/mingw_64/include/QtQml/qqmlprivate.h \
  C:/Qt/6.12.0/mingw_64/include/QtQml/qjsprimitivevalue.h \
  C:/Qt/6.12.0/mingw_64/include/QtQml/qtqmlglobal.h \

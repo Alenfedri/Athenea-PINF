@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   ".rcc/qmlcache/appVitaBand_qml_EcgChart_qml.cpp.aotstats"
   ".rcc/qmlcache/appVitaBand_qml_EcgPage_qml.cpp"
   ".rcc/qmlcache/appVitaBand_qml_EcgPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/appVitaBand_qml_EvolutionPage_qml.cpp"
+  ".rcc/qmlcache/appVitaBand_qml_EvolutionPage_qml.cpp.aotstats"
   ".rcc/qmlcache/appVitaBand_qml_GradientBg_qml.cpp"
   ".rcc/qmlcache/appVitaBand_qml_GradientBg_qml.cpp.aotstats"
   ".rcc/qmlcache/appVitaBand_qml_HistoryPage_qml.cpp"

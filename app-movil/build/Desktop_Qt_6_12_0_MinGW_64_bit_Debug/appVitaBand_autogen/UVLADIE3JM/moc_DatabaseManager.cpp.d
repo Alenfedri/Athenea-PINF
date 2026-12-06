@@ -1,5 +1,5 @@
-C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/UVLADIE3JM/moc_DatabaseManager.cpp: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/src/DatabaseManager.h \
-  C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/moc_predefs.h \
+C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/UVLADIE3JM/moc_DatabaseManager.cpp: C:/Users/Propietario/Desktop/VitaBand/src/DatabaseManager.h \
+  C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/moc_predefs.h \
   C:/Qt/6.12.0/mingw_64/include/QtCore/QList \
   C:/Qt/6.12.0/mingw_64/include/QtCore/QMap \
   C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \

@@ -1,5 +1,5 @@
 CMakeFiles/appVitaBand.dir/src/main.cpp.obj: \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\src\main.cpp \
+ C:\Users\Propietario\Desktop\VitaBand\src\main.cpp \
  C:/Qt/6.12.0/mingw_64/include/QtGui/QGuiApplication \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qguiapplication.h \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qtguiglobal.h \
@@ -410,7 +410,7 @@ CMakeFiles/appVitaBand.dir/src/main.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtQml/QQmlComponent \
  C:/Qt/6.12.0/mingw_64/include/QtQml/qqmlcomponent.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QDebug \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\src\BleManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\src\BleManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QTimer \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qtimer.h \
@@ -457,7 +457,7 @@ CMakeFiles/appVitaBand.dir/src/main.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qvariantmap.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QMap \
  C:/Qt/6.12.0/mingw_64/include/QtBluetooth/QLowEnergyService \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\src\DatabaseManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\src\DatabaseManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/QSqlDatabase \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qtsqlglobal.h \

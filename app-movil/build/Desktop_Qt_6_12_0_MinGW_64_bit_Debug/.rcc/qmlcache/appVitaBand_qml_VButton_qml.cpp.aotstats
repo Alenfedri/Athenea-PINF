@@ -118,7 +118,7 @@
                             "message": "Cannot access value for name Theme"
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VButton.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/VButton.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

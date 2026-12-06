@@ -1,5 +1,5 @@
-C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/UVLADIE3JM/moc_BleManager.cpp: C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/src/BleManager.h \
-  C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/moc_predefs.h \
+C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/UVLADIE3JM/moc_BleManager.cpp: C:/Users/Propietario/Desktop/VitaBand/src/BleManager.h \
+  C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/moc_predefs.h \
   C:/Qt/6.12.0/mingw_64/include/QtBluetooth/QBluetoothAddress \
   C:/Qt/6.12.0/mingw_64/include/QtBluetooth/QBluetoothDeviceDiscoveryAgent \
   C:/Qt/6.12.0/mingw_64/include/QtBluetooth/QBluetoothDeviceInfo \

@@ -52,10 +52,10 @@ RM = C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil
+CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
+CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
 
 # Utility rule file for appVitaBand_qmltyperegistration.
 
@@ -81,34 +81,34 @@ appvitaband_qmltyperegistrations.cpp: C:/Qt/6.12.0/mingw_64/metatypes/qt6quickco
 appvitaband_qmltyperegistrations.cpp: C:/Qt/6.12.0/mingw_64/metatypes/qt6bluetooth_metatypes.json
 appvitaband_qmltyperegistrations.cpp: C:/Qt/6.12.0/mingw_64/metatypes/qt6sql_metatypes.json
 appvitaband_qmltyperegistrations.cpp: C:/Qt/6.12.0/mingw_64/metatypes/qt6svg_metatypes.json
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic QML type registration for target appVitaBand"
-	call .qt\bin\qt_setup_tool_path.bat C:/Qt/6.12.0/mingw_64/bin/qmltyperegistrar.exe --generate-qmltypes=C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/VitaBand/appVitaBand.qmltypes --import-name=VitaBand --major-version=1 --minor-version=0 @C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/qmltypes/appVitaBand_foreign_types.txt -o C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appvitaband_qmltyperegistrations.cpp C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -E make_directory C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qmltypes
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -E touch C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qmltypes/appVitaBand.qmltypes
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic QML type registration for target appVitaBand"
+	call .qt\bin\qt_setup_tool_path.bat C:/Qt/6.12.0/mingw_64/bin/qmltyperegistrar.exe --generate-qmltypes=C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/VitaBand/appVitaBand.qmltypes --import-name=VitaBand --major-version=1 --minor-version=0 @C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/qmltypes/appVitaBand_foreign_types.txt -o C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appvitaband_qmltyperegistrations.cpp C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -E make_directory C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qmltypes
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -E touch C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qmltypes/appVitaBand.qmltypes
 
 VitaBand/appVitaBand.qmltypes: appvitaband_qmltyperegistrations.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate VitaBand\appVitaBand.qmltypes
 
 meta_types/qt6appvitaband_metatypes.json: meta_types/qt6appvitaband_metatypes.json.gen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Generating meta_types/qt6appvitaband_metatypes.json"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Generating meta_types/qt6appvitaband_metatypes.json"
 	C:\Qt\Tools\CMake_64\bin\cmake.exe -E true
 
 meta_types/qt6appvitaband_metatypes.json.gen: C:/Qt/6.12.0/mingw_64/bin/moc.exe
 meta_types/qt6appvitaband_metatypes.json.gen: meta_types/appVitaBand_json_file_list.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Running moc --collect-json for target appVitaBand"
-	C:\Qt\6.12.0\mingw_64\bin\moc.exe -o C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json.gen --collect-json @C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/appVitaBand_json_file_list.txt
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -E copy_if_different C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json.gen C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Running moc --collect-json for target appVitaBand"
+	C:\Qt\6.12.0\mingw_64\bin\moc.exe -o C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json.gen --collect-json @C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/appVitaBand_json_file_list.txt
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -E copy_if_different C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json.gen C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/qt6appvitaband_metatypes.json
 
 meta_types/appVitaBand_json_file_list.txt: C:/Qt/6.12.0/mingw_64/bin/cmake_automoc_parser.exe
 meta_types/appVitaBand_json_file_list.txt: appVitaBand_autogen/timestamp
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Running AUTOMOC file extraction for target appVitaBand"
-	C:\Qt\6.12.0\mingw_64\bin\cmake_automoc_parser.exe --cmake-autogen-cache-file C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/ParseCache.txt --cmake-autogen-info-file C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/AutogenInfo.json --output-file-path C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/appVitaBand_json_file_list.txt --timestamp-file-path C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/appVitaBand_json_file_list.txt.timestamp --cmake-autogen-include-dir-path C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Running AUTOMOC file extraction for target appVitaBand"
+	C:\Qt\6.12.0\mingw_64\bin\cmake_automoc_parser.exe --cmake-autogen-cache-file C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/ParseCache.txt --cmake-autogen-info-file C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/AutogenInfo.json --output-file-path C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/appVitaBand_json_file_list.txt --timestamp-file-path C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/meta_types/appVitaBand_json_file_list.txt.timestamp --cmake-autogen-include-dir-path C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/include
 
 appVitaBand_autogen/timestamp: C:/Qt/6.12.0/mingw_64/bin/moc.exe
 appVitaBand_autogen/timestamp: CMakeFiles/appVitaBand_qmltyperegistration.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Automatic MOC and UIC for target appVitaBand"
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -E cmake_autogen C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/AutogenInfo.json Debug
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -E touch C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/timestamp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Automatic MOC and UIC for target appVitaBand"
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -E cmake_autogen C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/appVitaBand_autogen.dir/AutogenInfo.json Debug
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -E touch C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/timestamp
 
 appVitaBand_qmltyperegistration: CMakeFiles/appVitaBand_qmltyperegistration
 appVitaBand_qmltyperegistration: VitaBand/appVitaBand.qmltypes
@@ -129,6 +129,6 @@ CMakeFiles/appVitaBand_qmltyperegistration.dir/clean:
 .PHONY : CMakeFiles/appVitaBand_qmltyperegistration.dir/clean
 
 CMakeFiles/appVitaBand_qmltyperegistration.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_qmltyperegistration.dir\DependInfo.cmake "--color=$(COLOR)"
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_qmltyperegistration.dir\DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/appVitaBand_qmltyperegistration.dir/depend
 

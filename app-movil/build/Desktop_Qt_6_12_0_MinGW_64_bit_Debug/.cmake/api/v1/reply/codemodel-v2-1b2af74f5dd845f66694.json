@@ -79,7 +79,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "all_aotstats::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-all_aotstats-Debug-682d2fa4460922d728e3.json",
+					"jsonFile" : "target-all_aotstats-Debug-d122b6c0be128ebb161b.json",
 					"name" : "all_aotstats",
 					"projectIndex" : 0
 				},
@@ -114,7 +114,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appVitaBand::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appVitaBand-Debug-7d7382a619de1dffa2ff.json",
+					"jsonFile" : "target-appVitaBand-Debug-4f23a9431e90ade05fb2.json",
 					"name" : "appVitaBand",
 					"projectIndex" : 0
 				},
@@ -128,7 +128,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appVitaBand_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appVitaBand_autogen_timestamp_deps-Debug-f059d32c595896986859.json",
+					"jsonFile" : "target-appVitaBand_autogen_timestamp_deps-Debug-3260553c6ece830dd3f1.json",
 					"name" : "appVitaBand_autogen_timestamp_deps",
 					"projectIndex" : 0
 				},
@@ -219,7 +219,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "module_appVitaBand_aotstats_target::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-module_appVitaBand_aotstats_target-Debug-801ac16de67faac448f4.json",
+					"jsonFile" : "target-module_appVitaBand_aotstats_target-Debug-4f17963072645d4480c0.json",
 					"name" : "module_appVitaBand_aotstats_target",
 					"projectIndex" : 0
 				}
@@ -229,8 +229,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug",
-		"source" : "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil"
+		"build" : "C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug",
+		"source" : "C:/Users/Propietario/Desktop/VitaBand"
 	},
 	"version" : 
 	{

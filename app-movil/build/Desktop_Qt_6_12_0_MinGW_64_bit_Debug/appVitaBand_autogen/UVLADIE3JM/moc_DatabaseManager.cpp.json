@@ -32,7 +32,7 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 5,
+                    "index": 6,
                     "lineNumber": 41,
                     "name": "registerUser",
                     "returnType": "QString"
@@ -49,21 +49,21 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 6,
+                    "index": 7,
                     "lineNumber": 43,
                     "name": "login",
                     "returnType": "bool"
                 },
                 {
                     "access": "public",
-                    "index": 7,
+                    "index": 8,
                     "lineNumber": 44,
                     "name": "logout",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 8,
+                    "index": 9,
                     "lineNumber": 45,
                     "name": "deleteAccount",
                     "returnType": "bool"
@@ -76,21 +76,21 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 9,
+                    "index": 10,
                     "lineNumber": 48,
                     "name": "startActivity",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 10,
+                    "index": 11,
                     "lineNumber": 49,
                     "name": "finishActivity",
                     "returnType": "QVariantMap"
                 },
                 {
                     "access": "public",
-                    "index": 11,
+                    "index": 12,
                     "lineNumber": 50,
                     "name": "activities",
                     "returnType": "QVariantList"
@@ -115,7 +115,7 @@
                             "type": "int"
                         }
                     ],
-                    "index": 12,
+                    "index": 13,
                     "lineNumber": 53,
                     "name": "history",
                     "returnType": "QVariantList"
@@ -136,11 +136,137 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 13,
+                    "index": 14,
                     "isCloned": true,
                     "lineNumber": 53,
                     "name": "history",
                     "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "paramType",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "timeActivityFilter",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 15,
+                    "lineNumber": 54,
+                    "name": "filteredHistory",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "paramType",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "timeActivityFilter",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 16,
+                    "isCloned": true,
+                    "lineNumber": 54,
+                    "name": "filteredHistory",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "hr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "rr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "temp",
+                            "type": "double"
+                        },
+                        {
+                            "name": "activity",
+                            "type": "int"
+                        },
+                        {
+                            "name": "ecgSamples",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "index": 17,
+                    "lineNumber": 56,
+                    "name": "saveEcgRecord",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 18,
+                    "lineNumber": 57,
+                    "name": "ecgRecords",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "index": 19,
+                    "isCloned": true,
+                    "lineNumber": 57,
+                    "name": "ecgRecords",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fromMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "toMs",
+                            "type": "qint64"
+                        },
+                        {
+                            "name": "field",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 20,
+                    "lineNumber": 58,
+                    "name": "fieldStats",
+                    "returnType": "QVariantMap"
                 },
                 {
                     "access": "public",
@@ -162,8 +288,8 @@
                             "type": "int"
                         }
                     ],
-                    "index": 14,
-                    "lineNumber": 54,
+                    "index": 21,
+                    "lineNumber": 59,
                     "name": "series",
                     "returnType": "QVariantList"
                 },
@@ -183,9 +309,9 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 15,
+                    "index": 22,
                     "isCloned": true,
-                    "lineNumber": 54,
+                    "lineNumber": 59,
                     "name": "series",
                     "returnType": "QVariantList"
                 },
@@ -201,8 +327,8 @@
                             "type": "QString"
                         }
                     ],
-                    "index": 16,
-                    "lineNumber": 55,
+                    "index": 23,
+                    "lineNumber": 60,
                     "name": "activitySeries",
                     "returnType": "QVariantList"
                 },
@@ -218,8 +344,8 @@
                             "type": "qint64"
                         }
                     ],
-                    "index": 17,
-                    "lineNumber": 56,
+                    "index": 24,
+                    "lineNumber": 61,
                     "name": "stats",
                     "returnType": "QVariantMap"
                 },
@@ -235,8 +361,8 @@
                             "type": "qint64"
                         }
                     ],
-                    "index": 18,
-                    "lineNumber": 57,
+                    "index": 25,
+                    "lineNumber": 62,
                     "name": "observations",
                     "returnType": "QStringList"
                 },
@@ -252,36 +378,36 @@
                             "type": "qint64"
                         }
                     ],
-                    "index": 19,
-                    "lineNumber": 58,
+                    "index": 26,
+                    "lineNumber": 63,
                     "name": "activityDistribution",
                     "returnType": "QVariantList"
                 },
                 {
                     "access": "public",
-                    "index": 20,
-                    "lineNumber": 61,
+                    "index": 27,
+                    "lineNumber": 66,
                     "name": "exportPending",
                     "returnType": "QString"
                 },
                 {
                     "access": "public",
-                    "index": 21,
-                    "lineNumber": 62,
+                    "index": 28,
+                    "lineNumber": 67,
                     "name": "markSynced",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 22,
-                    "lineNumber": 65,
+                    "index": 29,
+                    "lineNumber": 70,
                     "name": "deleteMeasurements",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 23,
-                    "lineNumber": 66,
+                    "index": 30,
+                    "lineNumber": 71,
                     "name": "deleteEverything",
                     "returnType": "void"
                 },
@@ -293,16 +419,16 @@
                             "type": "int"
                         }
                     ],
-                    "index": 24,
-                    "lineNumber": 67,
+                    "index": 31,
+                    "lineNumber": 72,
                     "name": "purgeOld",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 25,
+                    "index": 32,
                     "isCloned": true,
-                    "lineNumber": 67,
+                    "lineNumber": 72,
                     "name": "purgeOld",
                     "returnType": "void"
                 }
@@ -434,28 +560,28 @@
                 {
                     "access": "public",
                     "index": 0,
-                    "lineNumber": 73,
+                    "lineNumber": 79,
                     "name": "sessionChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 1,
-                    "lineNumber": 74,
+                    "lineNumber": 80,
                     "name": "activityChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 2,
-                    "lineNumber": 75,
+                    "lineNumber": 81,
                     "name": "activityTick",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 3,
-                    "lineNumber": 76,
+                    "lineNumber": 82,
                     "name": "dataChanged",
                     "returnType": "void"
                 }
@@ -482,8 +608,37 @@
                         }
                     ],
                     "index": 4,
-                    "lineNumber": 70,
+                    "lineNumber": 75,
                     "name": "onSnapshot",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "hr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "rr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "temp",
+                            "type": "double"
+                        },
+                        {
+                            "name": "activity",
+                            "type": "int"
+                        },
+                        {
+                            "name": "samples",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "index": 5,
+                    "lineNumber": 76,
+                    "name": "onEcgSnapshot",
                     "returnType": "void"
                 }
             ],

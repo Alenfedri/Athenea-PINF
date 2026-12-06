@@ -60,12 +60,12 @@
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 4,
-			"id" : "appVitaBand_copy_qml::@6890427a1f51a3e7e1df"
-		},
-		{
 			"backtrace" : 0,
 			"id" : "generate_qmlls_build_ini_file::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "appVitaBand_copy_qml::@6890427a1f51a3e7e1df"
 		},
 		{
 			"backtrace" : 6,

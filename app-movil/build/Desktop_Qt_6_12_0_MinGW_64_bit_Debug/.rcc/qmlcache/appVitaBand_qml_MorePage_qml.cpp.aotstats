@@ -222,7 +222,7 @@
                             "message": "Could not find signal \"clicked\"."
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/MorePage.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/MorePage.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

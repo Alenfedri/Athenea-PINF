@@ -163,7 +163,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 30,
-                            "message": "Cannot load property down from (component in C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VCombo.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property down from (component in C:/Users/Propietario/Desktop/VitaBand/qml/VCombo.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 2,
@@ -230,7 +230,7 @@
                             "message": "Cannot access value for name Theme"
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/VCombo.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/VCombo.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

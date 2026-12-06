@@ -10,31 +10,87 @@
                             "column": 23,
                             "durationMicroseconds": 0,
                             "functionName": "buf",
-                            "line": 10,
+                            "line": 9,
                             "message": "Cannot generate efficient code for storing an array in a non-sequence type"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 33,
+                            "durationMicroseconds": 0,
+                            "functionName": "staticSamples",
+                            "line": 11,
+                            "message": "Cannot generate efficient code for storing an array in a non-sequence type"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 24,
+                            "durationMicroseconds": 0,
+                            "functionName": "bpm",
+                            "line": 12,
+                            "message": "Cannot access value for name ble"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 24,
+                            "durationMicroseconds": 0,
+                            "functionName": "rrMs",
+                            "line": 13,
+                            "message": "Cannot access value for name ble"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 40,
+                            "durationMicroseconds": 0,
+                            "functionName": "replayMode",
+                            "line": 16,
+                            "message": "Cannot load property length from EcgChart::staticSamples with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 5,
+                            "durationMicroseconds": 0,
+                            "functionName": "resetBuf",
+                            "line": 19,
+                            "message": "Cannot generate efficient code for storing an array in a non-sequence type"
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 29,
+                            "durationMicroseconds": 0,
+                            "functionName": "onStaticSamplesChanged",
+                            "line": 26,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 22,
+                            "durationMicroseconds": 0,
+                            "functionName": "onActiveChanged",
+                            "line": 27,
+                            "message": ""
                         },
                         {
                             "codegenResult": 2,
                             "column": 14,
-                            "durationMicroseconds": 4000,
+                            "durationMicroseconds": 44000,
                             "functionName": "onPaint",
-                            "line": 25,
+                            "line": 43,
                             "message": "Instruction \"generate_StoreLocal\" not implemented"
                         },
                         {
-                            "codegenResult": 2,
+                            "codegenResult": 0,
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "onCompleted",
-                            "line": 13,
-                            "message": "Cannot generate efficient code for storing an array in a non-sequence type"
+                            "line": 18,
+                            "message": ""
                         },
                         {
                             "codegenResult": 2,
                             "column": 17,
                             "durationMicroseconds": 0,
                             "functionName": "target",
-                            "line": 16,
+                            "line": 30,
                             "message": "Cannot access value for name ble"
                         },
                         {
@@ -42,15 +98,23 @@
                             "column": 9,
                             "durationMicroseconds": 0,
                             "functionName": "onEcgSample",
-                            "line": 17,
+                            "line": 31,
                             "message": "Functions without type annotations won't be compiled"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 9,
+                            "durationMicroseconds": 0,
+                            "functionName": "onStateChanged",
+                            "line": 36,
+                            "message": "Cannot access value for name ble"
                         },
                         {
                             "codegenResult": 2,
                             "column": 27,
                             "durationMicroseconds": 0,
                             "functionName": "target",
-                            "line": 22,
+                            "line": 40,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -58,7 +122,7 @@
                             "column": 34,
                             "durationMicroseconds": 0,
                             "functionName": "onModeChanged",
-                            "line": 22,
+                            "line": 40,
                             "message": ""
                         },
                         {
@@ -66,19 +130,19 @@
                             "column": 36,
                             "durationMicroseconds": 0,
                             "functionName": "running",
-                            "line": 23,
+                            "line": 41,
                             "message": ""
                         },
                         {
                             "codegenResult": 0,
-                            "column": 74,
+                            "column": 91,
                             "durationMicroseconds": 0,
                             "functionName": "onTriggered",
-                            "line": 23,
+                            "line": 41,
                             "message": ""
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/EcgChart.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/EcgChart.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

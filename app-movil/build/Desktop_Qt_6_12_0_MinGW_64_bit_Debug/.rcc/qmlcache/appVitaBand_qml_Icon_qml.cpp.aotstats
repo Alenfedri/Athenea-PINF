@@ -67,7 +67,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "colorizationColor",
                             "line": 23,
-                            "message": "Cannot load property color from (component in C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Icon.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property color from (component in C:/Users/Propietario/Desktop/VitaBand/qml/Icon.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 0,
@@ -78,7 +78,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Icon.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/Icon.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

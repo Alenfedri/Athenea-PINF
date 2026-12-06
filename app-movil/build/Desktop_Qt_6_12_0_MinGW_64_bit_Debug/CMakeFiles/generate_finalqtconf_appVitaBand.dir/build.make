@@ -52,10 +52,10 @@ RM = C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil
+CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
+CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
 
 # Utility rule file for generate_finalqtconf_appVitaBand.
 
@@ -69,13 +69,13 @@ CMakeFiles/generate_finalqtconf_appVitaBand: .qt/qtconf_list.done
 
 .qt/qtconf_list.done: .qt/qtconfs/appVitaBand_qt.part.conf
 .qt/qtconf_list.done: C:/Qt/6.12.0/mingw_64/bin/qmltyperegistrar.exe
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating qt.conf file"
-	call .qt\bin\qt_setup_tool_path.bat C:/Qt/6.12.0/mingw_64/bin/qmltyperegistrar.exe --merge-qt-conf C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qtconf_list --merge-qt-conf-merged-paths C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qtconf_path_list
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating qt.conf file"
+	call .qt\bin\qt_setup_tool_path.bat C:/Qt/6.12.0/mingw_64/bin/qmltyperegistrar.exe --merge-qt-conf C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qtconf_list --merge-qt-conf-merged-paths C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qtconf_path_list
 
 .qt/qtconfs/appVitaBand_qt.part.conf: .qt/qml_imports/appVitaBand_build.cmake
 .qt/qtconfs/appVitaBand_qt.part.conf: C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6WriteQtConfPart.cmake
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Generating qt.conf part for appVitaBand"
-	C:\Qt\Tools\CMake_64\bin\cmake.exe -DIMPORTS_FILE=C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qml_imports/appVitaBand_build.cmake -DOUTPUT_FILE=C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qtconfs/appVitaBand_qt.part.conf -DEXPORT_NAMESPACE=Qt6 -DEXTRA_IMPORT_ROOTS=C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug -DQT_IMPORT_PATHS=C:/Qt/6.12.0/mingw_64/qml -P C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6WriteQtConfPart.cmake
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Generating qt.conf part for appVitaBand"
+	C:\Qt\Tools\CMake_64\bin\cmake.exe -DIMPORTS_FILE=C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qml_imports/appVitaBand_build.cmake -DOUTPUT_FILE=C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qtconfs/appVitaBand_qt.part.conf -DEXPORT_NAMESPACE=Qt6 -DEXTRA_IMPORT_ROOTS=C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug -DQT_IMPORT_PATHS=C:/Qt/6.12.0/mingw_64/qml -P C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6WriteQtConfPart.cmake
 
 generate_finalqtconf_appVitaBand: .qt/qtconf_list.done
 generate_finalqtconf_appVitaBand: .qt/qtconfs/appVitaBand_qt.part.conf
@@ -92,6 +92,6 @@ CMakeFiles/generate_finalqtconf_appVitaBand.dir/clean:
 .PHONY : CMakeFiles/generate_finalqtconf_appVitaBand.dir/clean
 
 CMakeFiles/generate_finalqtconf_appVitaBand.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\generate_finalqtconf_appVitaBand.dir\DependInfo.cmake "--color=$(COLOR)"
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\generate_finalqtconf_appVitaBand.dir\DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/generate_finalqtconf_appVitaBand.dir/depend
 

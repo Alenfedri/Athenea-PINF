@@ -75,9 +75,23 @@ void DatabaseManager::createTables()
          " user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,"
          " ts INTEGER NOT NULL,"                   // fecha y hora en milisegundos (RF-13)
          " hr REAL, rr REAL, temp REAL, activity INTEGER,"
-         " kind TEXT NOT NULL,"                    // 'periodic' o 'activity' (RF-43)
+         " kind TEXT NOT NULL,"                    // 'periodic', 'activity' o 'ecg' (RF-43)
          " activity_id INTEGER REFERENCES activities(id) ON DELETE CASCADE,"
+         " has_ecg INTEGER DEFAULT 0,"             // 1 si lleva trazado ECG adjunto
+         " ecg_data TEXT,"                         // muestras ECG serializadas
          " synced INTEGER DEFAULT 0)");            // 0 = pendiente, 1 = ya enviado (RF-21, 28)
+    // Migración segura para bases de datos existentes creadas sin columnas ECG.
+    QSqlQuery info(m_db);
+    bool hasEcgCol = false, hasEcgDataCol = false;
+    if (info.exec("PRAGMA table_info(measurements)")) {
+        while (info.next()) {
+            const QString col = info.value(1).toString();
+            if (col == "has_ecg") hasEcgCol = true;
+            if (col == "ecg_data") hasEcgDataCol = true;
+        }
+    }
+    if (!hasEcgCol) exec("ALTER TABLE measurements ADD COLUMN has_ecg INTEGER DEFAULT 0");
+    if (!hasEcgDataCol) exec("ALTER TABLE measurements ADD COLUMN ecg_data TEXT");
     exec("CREATE INDEX IF NOT EXISTS idx_meas_user_ts ON measurements(user_id, ts)");  // búsquedas rápidas
 }
 
@@ -141,6 +155,24 @@ bool DatabaseManager::deleteAccount()
 // ---------------------------------------------------------------------------
 //  Guardado automático (RF-12, 26, 30, 37)
 // ---------------------------------------------------------------------------
+QString DatabaseManager::serializeEcg(const QVariantList &samples)
+{
+    QStringList parts;
+    parts.reserve(samples.size());
+    for (const auto &v : samples) parts << QString::number(v.toInt());
+    return parts.join(',');
+}
+
+QVariantList DatabaseManager::parseEcg(const QString &data)
+{
+    QVariantList out;
+    if (data.isEmpty()) return out;
+    const QStringList parts = data.split(',', Qt::SkipEmptyParts);
+    out.reserve(parts.size());
+    for (const auto &p : parts) out << p.toInt();
+    return out;
+}
+
 void DatabaseManager::onSnapshot(double hr, double rr, double temp, int activity)
 {
     if (!loggedIn() || hr <= 0) return;      // sin sesión o sin dato válido: no se guarda
@@ -149,11 +181,45 @@ void DatabaseManager::onSnapshot(double hr, double rr, double temp, int activity
     if (m_tick % 10 == 0)  saveMeasurement(hr, rr, temp, activity, "periodic", 0);             // periódico: 1 cada 10 s
 }
 
-void DatabaseManager::saveMeasurement(double hr, double rr, double t, int act, const QString &kind, qint64 activityId)
+void DatabaseManager::onEcgSnapshot(double hr, double rr, double temp, int activity, const QVariantList &samples)
 {
-    exec("INSERT INTO measurements(uuid,user_id,ts,hr,rr,temp,activity,kind,activity_id,synced) VALUES(?,?,?,?,?,?,?,?,?,0)",
+    if (!loggedIn() || hr <= 0 || samples.isEmpty()) return;
+    const QString encoded = serializeEcg(samples);
+    const qint64 now = nowMs();
+
+    // Si acaba de guardarse una medición periódica/actividad en los últimos 3 s, adjuntamos el ECG ahí
+    // para evitar filas duplicadas en el mismo instante.
+    QSqlQuery q(m_db);
+    q.prepare("SELECT id FROM measurements WHERE user_id=? AND ts >= ? AND has_ecg=0 ORDER BY ts DESC LIMIT 1");
+    q.addBindValue(m_userId);
+    q.addBindValue(now - 3000);
+    if (q.exec() && q.next()) {
+        exec("UPDATE measurements SET has_ecg=1, ecg_data=?, synced=0 WHERE id=?", {encoded, q.value(0).toLongLong()});
+        emit dataChanged();
+    } else {
+        saveMeasurement(hr, rr, temp, activity, activityActive() ? "activity" : "periodic",
+                        activityActive() ? m_activityId : 0, true, encoded);
+        emit dataChanged();
+    }
+}
+
+bool DatabaseManager::saveEcgRecord(double hr, double rr, double temp, int activity, const QVariantList &ecgSamples)
+{
+    if (!loggedIn() || hr <= 0 || ecgSamples.isEmpty()) return false;
+    saveMeasurement(hr, rr, temp, activity, activityActive() ? "activity" : "ecg",
+                    activityActive() ? m_activityId : 0, true, serializeEcg(ecgSamples));
+    emit dataChanged();
+    return true;
+}
+
+void DatabaseManager::saveMeasurement(double hr, double rr, double t, int act, const QString &kind,
+                                      qint64 activityId, bool hasEcg, const QString &ecgData)
+{
+    exec("INSERT INTO measurements(uuid,user_id,ts,hr,rr,temp,activity,kind,activity_id,has_ecg,ecg_data,synced) "
+         "VALUES(?,?,?,?,?,?,?,?,?,?,?,0)",
          {QUuid::createUuid().toString(QUuid::WithoutBraces), m_userId, nowMs(), hr, rr, t, act, kind,
-          activityId > 0 ? QVariant(activityId) : QVariant()});
+          activityId > 0 ? QVariant(activityId) : QVariant(), hasEcg ? 1 : 0,
+          hasEcg ? QVariant(ecgData) : QVariant()});
     if (m_tick % 10 == 0) emit dataChanged();   // no avisar cada segundo para no saturar la pantalla
 }
 
@@ -222,17 +288,113 @@ QVariantList DatabaseManager::activities()
 QVariantList DatabaseManager::history(qint64 fromMs, qint64 toMs, const QString &kind, int limit)
 {
     QVariantList list;
-    QString sql = "SELECT ts,hr,rr,temp,activity,kind FROM measurements WHERE user_id=? AND ts BETWEEN ? AND ?";
-    if (kind == "periodic" || kind == "activity") sql += " AND kind = '" + kind + "'";   // kind viene de una lista cerrada
-    sql += " ORDER BY ts DESC LIMIT ?";
+    QString sql = "SELECT m.id,m.ts,m.hr,m.rr,m.temp,m.activity,m.kind,m.has_ecg,m.ecg_data,a.type "
+                  "FROM measurements m LEFT JOIN activities a ON m.activity_id=a.id "
+                  "WHERE m.user_id=? AND m.ts BETWEEN ? AND ?";
+    if (kind == "periodic" || kind == "activity" || kind == "ecg") sql += " AND m.kind = '" + kind + "'";
+    sql += " ORDER BY m.ts DESC LIMIT ?";
     QSqlQuery q(m_db);
     q.prepare(sql);
     q.addBindValue(m_userId); q.addBindValue(fromMs); q.addBindValue(toMs); q.addBindValue(limit);
     q.exec();
-    while (q.next())
-        list << QVariantMap{{"ts", q.value(0)}, {"hr", q.value(1)}, {"rr", q.value(2)},
-                            {"temp", q.value(3)}, {"activity", q.value(4)}, {"kind", q.value(5)}};
+    while (q.next()) {
+        const bool hasEcg = q.value(7).toInt() == 1;
+        list << QVariantMap{{"id", q.value(0)}, {"ts", q.value(1)}, {"hr", q.value(2)}, {"rr", q.value(3)},
+                            {"temp", q.value(4)}, {"activity", q.value(5)}, {"kind", q.value(6)},
+                            {"hasEcg", hasEcg}, {"ecgSamples", hasEcg ? parseEcg(q.value(8).toString()) : QVariantList()},
+                            {"activityLabel", q.value(9).toString()}};
+    }
     return list;
+}
+
+QVariantList DatabaseManager::filteredHistory(qint64 fromMs, qint64 toMs, const QString &paramType,
+                                            const QString &timeActivityFilter, int limit)
+{
+    QVariantList list;
+    if (!loggedIn()) return list;
+
+    QString sql = "SELECT m.id,m.ts,m.hr,m.rr,m.temp,m.activity,m.kind,m.has_ecg,m.ecg_data,a.type "
+                  "FROM measurements m LEFT JOIN activities a ON m.activity_id=a.id "
+                  "WHERE m.user_id=?";
+    QVariantList args;
+    args << m_userId;
+
+    if (fromMs > 0) { sql += " AND m.ts >= ?"; args << fromMs; }
+    if (toMs > 0)   { sql += " AND m.ts <= ?"; args << toMs; }
+
+    if (paramType == "hr")        sql += " AND m.hr > 0";
+    else if (paramType == "rr")   sql += " AND m.rr > 0";
+    else if (paramType == "temp") sql += " AND m.temp > 0";
+    else if (paramType == "ecg")  sql += " AND m.has_ecg = 1";
+
+    if (timeActivityFilter == "rest")         sql += " AND m.activity = 0";
+    else if (timeActivityFilter == "medium")  sql += " AND m.activity = 1";
+    else if (timeActivityFilter == "intense") sql += " AND m.activity = 2";
+    else if (timeActivityFilter == "sport")   sql += " AND m.kind = 'activity'";
+    else if (timeActivityFilter.startsWith("sport:")) {
+        sql += " AND m.kind = 'activity' AND a.type = ?";
+        args << timeActivityFilter.mid(6);
+    }
+
+    const bool timeSlice = (timeActivityFilter == "morning" || timeActivityFilter == "afternoon" || timeActivityFilter == "night");
+    sql += " ORDER BY m.ts DESC LIMIT ?";
+    args << (timeSlice ? qMax(limit * 4, 800) : limit);
+
+    QSqlQuery q(m_db);
+    q.prepare(sql);
+    for (const auto &a : args) q.addBindValue(a);
+    q.exec();
+
+    while (q.next()) {
+        const qint64 ts = q.value(1).toLongLong();
+        if (timeSlice) {
+            const int hour = QDateTime::fromMSecsSinceEpoch(ts).time().hour();
+            if (timeActivityFilter == "morning"   && (hour < 8 || hour >= 14)) continue;
+            if (timeActivityFilter == "afternoon" && (hour < 14 || hour >= 21)) continue;
+            if (timeActivityFilter == "night"     && (hour >= 8 && hour < 21)) continue;
+        }
+        const bool hasEcg = q.value(7).toInt() == 1;
+        list << QVariantMap{{"id", q.value(0)}, {"ts", ts}, {"hr", q.value(2)}, {"rr", q.value(3)},
+                            {"temp", q.value(4)}, {"activity", q.value(5)}, {"kind", q.value(6)},
+                            {"hasEcg", hasEcg}, {"ecgSamples", hasEcg ? parseEcg(q.value(8).toString()) : QVariantList()},
+                            {"activityLabel", q.value(9).toString()}};
+        if (list.size() >= limit) break;
+    }
+    return list;
+}
+
+QVariantList DatabaseManager::ecgRecords(int limit)
+{
+    QVariantList list;
+    if (!loggedIn()) return list;
+    QSqlQuery q(m_db);
+    q.prepare("SELECT m.id,m.ts,m.hr,m.rr,m.temp,m.activity,m.kind,m.ecg_data,a.type "
+              "FROM measurements m LEFT JOIN activities a ON m.activity_id=a.id "
+              "WHERE m.user_id=? AND m.has_ecg=1 ORDER BY m.ts DESC LIMIT ?");
+    q.addBindValue(m_userId);
+    q.addBindValue(limit);
+    q.exec();
+    while (q.next()) {
+        list << QVariantMap{{"id", q.value(0)}, {"ts", q.value(1)}, {"hr", q.value(2)}, {"rr", q.value(3)},
+                            {"temp", q.value(4)}, {"activity", q.value(5)}, {"kind", q.value(6)},
+                            {"ecgSamples", parseEcg(q.value(7).toString())},
+                            {"activityLabel", q.value(8).toString()}};
+    }
+    return list;
+}
+
+QVariantMap DatabaseManager::fieldStats(qint64 fromMs, qint64 toMs, const QString &field)
+{
+    static const QStringList ok = {"hr", "rr", "temp", "activity"};
+    if (!ok.contains(field) || !loggedIn()) return {};
+    QSqlQuery q(m_db);
+    q.prepare("SELECT COUNT(*),AVG(" + field + "),MIN(" + field + "),MAX(" + field + ") "
+              "FROM measurements WHERE user_id=? AND ts BETWEEN ? AND ? AND " + field + " >= 0");
+    q.addBindValue(m_userId); q.addBindValue(fromMs); q.addBindValue(toMs);
+    q.exec();
+    if (q.next())
+        return {{"count", q.value(0)}, {"avg", q.value(1)}, {"min", q.value(2)}, {"max", q.value(3)}};
+    return {};
 }
 
 QVariantList DatabaseManager::series(qint64 fromMs, qint64 toMs, const QString &field, int maxPoints)
@@ -241,7 +403,7 @@ QVariantList DatabaseManager::series(qint64 fromMs, qint64 toMs, const QString &
     static const QStringList ok = {"hr", "rr", "temp", "activity"};
     if (!ok.contains(field)) return {};
     QSqlQuery q(m_db);
-    q.prepare("SELECT ts," + field + " FROM measurements WHERE user_id=? AND kind='periodic' AND ts BETWEEN ? AND ? ORDER BY ts");
+    q.prepare("SELECT ts," + field + " FROM measurements WHERE user_id=? AND ts BETWEEN ? AND ? ORDER BY ts");
     q.addBindValue(m_userId); q.addBindValue(fromMs); q.addBindValue(toMs);
     q.exec();
     QList<QPair<qint64, double>> raw;
@@ -333,13 +495,23 @@ QString DatabaseManager::exportPending()
 {
     QJsonArray arr;
     QSqlQuery q(m_db);
-    q.prepare("SELECT uuid,ts,hr,rr,temp,activity,kind,activity_id FROM measurements WHERE user_id=? AND synced=0 ORDER BY ts");
+    q.prepare("SELECT uuid,ts,hr,rr,temp,activity,kind,activity_id,has_ecg,ecg_data FROM measurements WHERE user_id=? AND synced=0 ORDER BY ts");
     q.addBindValue(m_userId);
     q.exec();
-    while (q.next())
-        arr << QJsonObject{{"uuid", q.value(0).toString()}, {"ts", q.value(1).toLongLong()}, {"hr", q.value(2).toDouble()},
-                           {"rr", q.value(3).toDouble()}, {"temp", q.value(4).toDouble()}, {"activity", q.value(5).toInt()},
-                           {"kind", q.value(6).toString()}, {"activityId", q.value(7).toLongLong()}};
+    while (q.next()) {
+        const bool hasEcg = q.value(8).toInt() == 1;
+        QJsonObject obj{{"uuid", q.value(0).toString()}, {"ts", q.value(1).toLongLong()}, {"hr", q.value(2).toDouble()},
+                        {"rr", q.value(3).toDouble()}, {"temp", q.value(4).toDouble()}, {"activity", q.value(5).toInt()},
+                        {"kind", q.value(6).toString()}, {"activityId", q.value(7).toLongLong()},
+                        {"hasEcg", hasEcg}};
+        if (hasEcg) {
+            QJsonArray ecgArr;
+            const auto samples = parseEcg(q.value(9).toString());
+            for (const auto &s : samples) ecgArr.append(s.toInt());
+            obj["ecgSamples"] = ecgArr;
+        }
+        arr << obj;
+    }
     QJsonObject root{{"version", 1}, {"user", m_displayName}, {"exportedAt", nowMs()}, {"measurements", arr}};
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/exports";
     QDir().mkpath(dir);

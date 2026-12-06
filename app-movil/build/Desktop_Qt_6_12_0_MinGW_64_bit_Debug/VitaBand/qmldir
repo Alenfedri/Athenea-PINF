@@ -13,6 +13,7 @@ EcgPage 1.0 qml/EcgPage.qml
 HistoryPage 1.0 qml/HistoryPage.qml
 ActivityPage 1.0 qml/ActivityPage.qml
 MorePage 1.0 qml/MorePage.qml
+EvolutionPage 1.0 qml/EvolutionPage.qml
 ConnectionPage 1.0 qml/ConnectionPage.qml
 SyncPage 1.0 qml/SyncPage.qml
 StatsPage 1.0 qml/StatsPage.qml

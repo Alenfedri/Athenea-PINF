@@ -32,13 +32,13 @@
                         {
                             "codegenResult": 0,
                             "column": 33,
-                            "durationMicroseconds": 8000,
+                            "durationMicroseconds": 10000,
                             "functionName": "dict",
                             "line": 23,
                             "message": ""
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/LangType.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/LangType.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

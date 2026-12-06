@@ -101,6 +101,14 @@ namespace _qt_qml_VitaBand_qml_MorePage_qml {
         reinterpret_cast<const QV4::CompiledData::Unit*>(&qmlData), &aotBuiltFunctions[0], &validateLookupSignatures
     };
 }
+namespace _qt_qml_VitaBand_qml_EvolutionPage_qml { 
+    extern bool validateLookupSignatures(QQmlEngine *engine, QV4::CompiledData::CompilationUnit *cu);
+    extern const unsigned char qmlData[];
+    extern const QQmlPrivate::AOTCompiledFunction aotBuiltFunctions[];
+    const QQmlPrivate::CachedQmlUnit unit = {
+        reinterpret_cast<const QV4::CompiledData::Unit*>(&qmlData), &aotBuiltFunctions[0], &validateLookupSignatures
+    };
+}
 namespace _qt_qml_VitaBand_qml_ConnectionPage_qml { 
     extern bool validateLookupSignatures(QQmlEngine *engine, QV4::CompiledData::CompilationUnit *cu);
     extern const unsigned char qmlData[];
@@ -271,6 +279,7 @@ Registry::Registry() {
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/VitaBand/qml/HistoryPage.qml"), &QmlCacheGeneratedCode::_qt_qml_VitaBand_qml_HistoryPage_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/VitaBand/qml/ActivityPage.qml"), &QmlCacheGeneratedCode::_qt_qml_VitaBand_qml_ActivityPage_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/VitaBand/qml/MorePage.qml"), &QmlCacheGeneratedCode::_qt_qml_VitaBand_qml_MorePage_qml::unit);
+    resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/VitaBand/qml/EvolutionPage.qml"), &QmlCacheGeneratedCode::_qt_qml_VitaBand_qml_EvolutionPage_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/VitaBand/qml/ConnectionPage.qml"), &QmlCacheGeneratedCode::_qt_qml_VitaBand_qml_ConnectionPage_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/VitaBand/qml/SyncPage.qml"), &QmlCacheGeneratedCode::_qt_qml_VitaBand_qml_SyncPage_qml::unit);
     resourcePathToCachedUnit.insert(QStringLiteral("/qt/qml/VitaBand/qml/StatsPage.qml"), &QmlCacheGeneratedCode::_qt_qml_VitaBand_qml_StatsPage_qml::unit);

@@ -278,7 +278,7 @@
                             "message": "Cannot load property wavesOpacity from ThemeType::p with type QVariant."
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/ThemeType.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/ThemeType.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

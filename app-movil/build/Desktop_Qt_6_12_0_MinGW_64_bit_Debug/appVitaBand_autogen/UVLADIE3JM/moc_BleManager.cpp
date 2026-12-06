@@ -44,6 +44,8 @@ template <> constexpr inline auto BleManager::qt_create_metaobjectdata<qt_meta_t
         "devicesChanged",
         "vitalsChanged",
         "ecgFilterChanged",
+        "streamingChanged",
+        "ecgSampleChanged",
         "ecgSample",
         "value",
         "unexpectedDisconnect",
@@ -52,6 +54,9 @@ template <> constexpr inline auto BleManager::qt_create_metaobjectdata<qt_meta_t
         "rr",
         "temp",
         "activity",
+        "ecgSnapshot",
+        "QVariantList",
+        "samples",
         "onDeviceDiscovered",
         "QBluetoothDeviceInfo",
         "info",
@@ -72,6 +77,7 @@ template <> constexpr inline auto BleManager::qt_create_metaobjectdata<qt_meta_t
         "onControllerDisconnected",
         "simulationTick",
         "snapshotTick",
+        "recentEcgSamples",
         "startScan",
         "connectTo",
         "index",
@@ -82,14 +88,17 @@ template <> constexpr inline auto BleManager::qt_create_metaobjectdata<qt_meta_t
         "deviceName",
         "errorText",
         "devices",
-        "QVariantList",
         "simulated",
         "heartRate",
         "respRate",
         "temperature",
         "avgHeartRate",
         "alert",
-        "ecgFilterOff"
+        "ecgFilterOff",
+        "streaming",
+        "ecgSampleRate",
+        "rrIntervalMs",
+        "ecgMillivolts"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -101,84 +110,103 @@ template <> constexpr inline auto BleManager::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SignalData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'ecgFilterChanged'
         QtMocHelpers::SignalData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'streamingChanged'
+        QtMocHelpers::SignalData<void()>(6, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'ecgSampleChanged'
+        QtMocHelpers::SignalData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'ecgSample'
-        QtMocHelpers::SignalData<void(int)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 7 },
+        QtMocHelpers::SignalData<void(int)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 9 },
         }}),
         // Signal 'unexpectedDisconnect'
-        QtMocHelpers::SignalData<void()>(8, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(10, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'snapshot'
-        QtMocHelpers::SignalData<void(double, double, double, int)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Double, 10 }, { QMetaType::Double, 11 }, { QMetaType::Double, 12 }, { QMetaType::Int, 13 },
+        QtMocHelpers::SignalData<void(double, double, double, int)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 12 }, { QMetaType::Double, 13 }, { QMetaType::Double, 14 }, { QMetaType::Int, 15 },
+        }}),
+        // Signal 'ecgSnapshot'
+        QtMocHelpers::SignalData<void(double, double, double, int, const QVariantList &)>(16, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 12 }, { QMetaType::Double, 13 }, { QMetaType::Double, 14 }, { QMetaType::Int, 15 },
+            { 0x80000000 | 17, 18 },
         }}),
         // Slot 'onDeviceDiscovered'
-        QtMocHelpers::SlotData<void(const QBluetoothDeviceInfo &)>(14, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 15, 16 },
-        }}),
-        // Slot 'onScanFinished'
-        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onScanError'
-        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onServiceDiscovered'
-        QtMocHelpers::SlotData<void(const QBluetoothUuid &)>(19, 2, QMC::AccessPrivate, QMetaType::Void, {{
+        QtMocHelpers::SlotData<void(const QBluetoothDeviceInfo &)>(19, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { 0x80000000 | 20, 21 },
         }}),
+        // Slot 'onScanFinished'
+        QtMocHelpers::SlotData<void()>(22, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onScanError'
+        QtMocHelpers::SlotData<void()>(23, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onServiceDiscovered'
+        QtMocHelpers::SlotData<void(const QBluetoothUuid &)>(24, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 25, 26 },
+        }}),
         // Slot 'onServiceStateChanged'
-        QtMocHelpers::SlotData<void(QLowEnergyService::ServiceState)>(22, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 23, 24 },
+        QtMocHelpers::SlotData<void(QLowEnergyService::ServiceState)>(27, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 28, 29 },
         }}),
         // Slot 'onCharacteristicChanged'
-        QtMocHelpers::SlotData<void(const QLowEnergyCharacteristic &, const QByteArray &)>(25, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 26, 27 }, { QMetaType::QByteArray, 7 },
+        QtMocHelpers::SlotData<void(const QLowEnergyCharacteristic &, const QByteArray &)>(30, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 31, 32 }, { QMetaType::QByteArray, 9 },
         }}),
         // Slot 'onControllerError'
-        QtMocHelpers::SlotData<void(QLowEnergyController::Error)>(28, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 29, 30 },
+        QtMocHelpers::SlotData<void(QLowEnergyController::Error)>(33, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 34, 35 },
         }}),
         // Slot 'onControllerDisconnected'
-        QtMocHelpers::SlotData<void()>(31, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(36, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'simulationTick'
-        QtMocHelpers::SlotData<void()>(32, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(37, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'snapshotTick'
-        QtMocHelpers::SlotData<void()>(33, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(38, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Method 'recentEcgSamples'
+        QtMocHelpers::MethodData<QVariantList() const>(39, 2, QMC::AccessPublic, 0x80000000 | 17),
         // Method 'startScan'
-        QtMocHelpers::MethodData<void()>(34, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(40, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'connectTo'
-        QtMocHelpers::MethodData<void(int)>(35, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 36 },
+        QtMocHelpers::MethodData<void(int)>(41, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 42 },
         }}),
         // Method 'disconnectDevice'
-        QtMocHelpers::MethodData<void()>(37, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(43, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'startSimulation'
-        QtMocHelpers::MethodData<void()>(38, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(44, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'stopSimulation'
-        QtMocHelpers::MethodData<void()>(39, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(45, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'state'
-        QtMocHelpers::PropertyData<QString>(40, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<QString>(46, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
         // property 'deviceName'
-        QtMocHelpers::PropertyData<QString>(41, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<QString>(47, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
         // property 'errorText'
-        QtMocHelpers::PropertyData<QString>(42, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<QString>(48, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
         // property 'devices'
-        QtMocHelpers::PropertyData<QVariantList>(43, 0x80000000 | 44, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
+        QtMocHelpers::PropertyData<QVariantList>(49, 0x80000000 | 17, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
         // property 'simulated'
-        QtMocHelpers::PropertyData<bool>(45, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<bool>(50, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
         // property 'heartRate'
-        QtMocHelpers::PropertyData<double>(46, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<double>(51, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
         // property 'respRate'
-        QtMocHelpers::PropertyData<double>(47, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<double>(52, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
         // property 'temperature'
-        QtMocHelpers::PropertyData<double>(48, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<double>(53, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
         // property 'avgHeartRate'
-        QtMocHelpers::PropertyData<double>(49, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<double>(54, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
         // property 'activity'
-        QtMocHelpers::PropertyData<int>(13, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<int>(15, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
         // property 'alert'
-        QtMocHelpers::PropertyData<int>(50, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<int>(55, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
         // property 'ecgFilterOff'
-        QtMocHelpers::PropertyData<bool>(51, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 3),
+        QtMocHelpers::PropertyData<bool>(56, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 3),
+        // property 'streaming'
+        QtMocHelpers::PropertyData<bool>(57, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 4),
+        // property 'ecgSampleRate'
+        QtMocHelpers::PropertyData<int>(58, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
+        // property 'rrIntervalMs'
+        QtMocHelpers::PropertyData<int>(59, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
+        // property 'ecgMillivolts'
+        QtMocHelpers::PropertyData<double>(60, QMetaType::Double, QMC::DefaultPropertyFlags, 5),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -204,59 +232,64 @@ void BleManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 1: _t->devicesChanged(); break;
         case 2: _t->vitalsChanged(); break;
         case 3: _t->ecgFilterChanged(); break;
-        case 4: _t->ecgSample((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 5: _t->unexpectedDisconnect(); break;
-        case 6: _t->snapshot((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4]))); break;
-        case 7: _t->onDeviceDiscovered((*reinterpret_cast<std::add_pointer_t<QBluetoothDeviceInfo>>(_a[1]))); break;
-        case 8: _t->onScanFinished(); break;
-        case 9: _t->onScanError(); break;
-        case 10: _t->onServiceDiscovered((*reinterpret_cast<std::add_pointer_t<QBluetoothUuid>>(_a[1]))); break;
-        case 11: _t->onServiceStateChanged((*reinterpret_cast<std::add_pointer_t<QLowEnergyService::ServiceState>>(_a[1]))); break;
-        case 12: _t->onCharacteristicChanged((*reinterpret_cast<std::add_pointer_t<QLowEnergyCharacteristic>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[2]))); break;
-        case 13: _t->onControllerError((*reinterpret_cast<std::add_pointer_t<QLowEnergyController::Error>>(_a[1]))); break;
-        case 14: _t->onControllerDisconnected(); break;
-        case 15: _t->simulationTick(); break;
-        case 16: _t->snapshotTick(); break;
-        case 17: _t->startScan(); break;
-        case 18: _t->connectTo((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 19: _t->disconnectDevice(); break;
-        case 20: _t->startSimulation(); break;
-        case 21: _t->stopSimulation(); break;
+        case 4: _t->streamingChanged(); break;
+        case 5: _t->ecgSampleChanged(); break;
+        case 6: _t->ecgSample((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 7: _t->unexpectedDisconnect(); break;
+        case 8: _t->snapshot((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4]))); break;
+        case 9: _t->ecgSnapshot((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<QVariantList>>(_a[5]))); break;
+        case 10: _t->onDeviceDiscovered((*reinterpret_cast<std::add_pointer_t<QBluetoothDeviceInfo>>(_a[1]))); break;
+        case 11: _t->onScanFinished(); break;
+        case 12: _t->onScanError(); break;
+        case 13: _t->onServiceDiscovered((*reinterpret_cast<std::add_pointer_t<QBluetoothUuid>>(_a[1]))); break;
+        case 14: _t->onServiceStateChanged((*reinterpret_cast<std::add_pointer_t<QLowEnergyService::ServiceState>>(_a[1]))); break;
+        case 15: _t->onCharacteristicChanged((*reinterpret_cast<std::add_pointer_t<QLowEnergyCharacteristic>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[2]))); break;
+        case 16: _t->onControllerError((*reinterpret_cast<std::add_pointer_t<QLowEnergyController::Error>>(_a[1]))); break;
+        case 17: _t->onControllerDisconnected(); break;
+        case 18: _t->simulationTick(); break;
+        case 19: _t->snapshotTick(); break;
+        case 20: { QVariantList _r = _t->recentEcgSamples();
+            if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
+        case 21: _t->startScan(); break;
+        case 22: _t->connectTo((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 23: _t->disconnectDevice(); break;
+        case 24: _t->startSimulation(); break;
+        case 25: _t->stopSimulation(); break;
         default: ;
         }
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         switch (_id) {
         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
-        case 7:
+        case 10:
             switch (*reinterpret_cast<int*>(_a[1])) {
             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
             case 0:
                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< QBluetoothDeviceInfo >(); break;
             }
             break;
-        case 10:
+        case 13:
             switch (*reinterpret_cast<int*>(_a[1])) {
             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
             case 0:
                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< QBluetoothUuid >(); break;
             }
             break;
-        case 11:
+        case 14:
             switch (*reinterpret_cast<int*>(_a[1])) {
             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
             case 0:
                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< QLowEnergyService::ServiceState >(); break;
             }
             break;
-        case 12:
+        case 15:
             switch (*reinterpret_cast<int*>(_a[1])) {
             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
             case 0:
                 *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< QLowEnergyCharacteristic >(); break;
             }
             break;
-        case 13:
+        case 16:
             switch (*reinterpret_cast<int*>(_a[1])) {
             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
             case 0:
@@ -274,11 +307,17 @@ void BleManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
             return;
         if (QtMocHelpers::indexOfMethod<void (BleManager::*)()>(_a, &BleManager::ecgFilterChanged, 3))
             return;
-        if (QtMocHelpers::indexOfMethod<void (BleManager::*)(int )>(_a, &BleManager::ecgSample, 4))
+        if (QtMocHelpers::indexOfMethod<void (BleManager::*)()>(_a, &BleManager::streamingChanged, 4))
             return;
-        if (QtMocHelpers::indexOfMethod<void (BleManager::*)()>(_a, &BleManager::unexpectedDisconnect, 5))
+        if (QtMocHelpers::indexOfMethod<void (BleManager::*)()>(_a, &BleManager::ecgSampleChanged, 5))
             return;
-        if (QtMocHelpers::indexOfMethod<void (BleManager::*)(double , double , double , int )>(_a, &BleManager::snapshot, 6))
+        if (QtMocHelpers::indexOfMethod<void (BleManager::*)(int )>(_a, &BleManager::ecgSample, 6))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (BleManager::*)()>(_a, &BleManager::unexpectedDisconnect, 7))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (BleManager::*)(double , double , double , int )>(_a, &BleManager::snapshot, 8))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (BleManager::*)(double , double , double , int , const QVariantList & )>(_a, &BleManager::ecgSnapshot, 9))
             return;
     }
     if (_c == QMetaObject::ReadProperty) {
@@ -296,6 +335,10 @@ void BleManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 9: *reinterpret_cast<int*>(_v) = _t->activity(); break;
         case 10: *reinterpret_cast<int*>(_v) = _t->alert(); break;
         case 11: *reinterpret_cast<bool*>(_v) = _t->ecgFilterOff(); break;
+        case 12: *reinterpret_cast<bool*>(_v) = _t->streaming(); break;
+        case 13: *reinterpret_cast<int*>(_v) = _t->ecgSampleRate(); break;
+        case 14: *reinterpret_cast<int*>(_v) = _t->rrIntervalMs(); break;
+        case 15: *reinterpret_cast<double*>(_v) = _t->ecgMillivolts(); break;
         default: break;
         }
     }
@@ -303,6 +346,7 @@ void BleManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         void *_v = _a[0];
         switch (_id) {
         case 11: _t->setEcgFilterOff(*reinterpret_cast<bool*>(_v)); break;
+        case 12: _t->setStreaming(*reinterpret_cast<bool*>(_v)); break;
         default: break;
         }
     }
@@ -327,20 +371,20 @@ int BleManager::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 22)
+        if (_id < 26)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 22;
+        _id -= 26;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 22)
+        if (_id < 26)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 22;
+        _id -= 26;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 12;
+        _id -= 16;
     }
     return _id;
 }
@@ -370,20 +414,38 @@ void BleManager::ecgFilterChanged()
 }
 
 // SIGNAL 4
-void BleManager::ecgSample(int _t1)
+void BleManager::streamingChanged()
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 4, nullptr, _t1);
+    QMetaObject::activate(this, &staticMetaObject, 4, nullptr);
 }
 
 // SIGNAL 5
-void BleManager::unexpectedDisconnect()
+void BleManager::ecgSampleChanged()
 {
     QMetaObject::activate(this, &staticMetaObject, 5, nullptr);
 }
 
 // SIGNAL 6
+void BleManager::ecgSample(int _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 6, nullptr, _t1);
+}
+
+// SIGNAL 7
+void BleManager::unexpectedDisconnect()
+{
+    QMetaObject::activate(this, &staticMetaObject, 7, nullptr);
+}
+
+// SIGNAL 8
 void BleManager::snapshot(double _t1, double _t2, double _t3, int _t4)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 6, nullptr, _t1, _t2, _t3, _t4);
+    QMetaObject::activate<void>(this, &staticMetaObject, 8, nullptr, _t1, _t2, _t3, _t4);
+}
+
+// SIGNAL 9
+void BleManager::ecgSnapshot(double _t1, double _t2, double _t3, int _t4, const QVariantList & _t5)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 9, nullptr, _t1, _t2, _t3, _t4, _t5);
 }
 QT_WARNING_POP

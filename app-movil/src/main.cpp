@@ -27,6 +27,7 @@ int main(int argc, char *argv[])
     // CABLEADO: cada segundo el Bluetooth envía una "foto" de los valores y la
     // base de datos la recibe para guardarla. (RF-12, RF-26, RF-37)
     QObject::connect(&ble, &BleManager::snapshot, &db, &DatabaseManager::onSnapshot);
+    QObject::connect(&ble, &BleManager::ecgSnapshot, &db, &DatabaseManager::onEcgSnapshot);
 
     QQmlApplicationEngine engine;
     // Les ponemos nombre para que las pantallas los usen: "ble" y "db".

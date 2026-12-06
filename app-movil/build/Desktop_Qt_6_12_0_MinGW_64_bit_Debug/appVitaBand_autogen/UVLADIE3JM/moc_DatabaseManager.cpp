@@ -49,6 +49,9 @@ template <> constexpr inline auto DatabaseManager::qt_create_metaobjectdata<qt_m
         "rr",
         "temp",
         "activity",
+        "onEcgSnapshot",
+        "QVariantList",
+        "samples",
         "registerUser",
         "name",
         "surname",
@@ -64,14 +67,20 @@ template <> constexpr inline auto DatabaseManager::qt_create_metaobjectdata<qt_m
         "finishActivity",
         "QVariantMap",
         "activities",
-        "QVariantList",
         "history",
         "fromMs",
         "toMs",
         "kind",
         "limit",
-        "series",
+        "filteredHistory",
+        "paramType",
+        "timeActivityFilter",
+        "saveEcgRecord",
+        "ecgSamples",
+        "ecgRecords",
+        "fieldStats",
         "field",
+        "series",
         "maxPoints",
         "activitySeries",
         "activityId",
@@ -106,89 +115,118 @@ template <> constexpr inline auto DatabaseManager::qt_create_metaobjectdata<qt_m
         QtMocHelpers::SlotData<void(double, double, double, int)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Double, 7 }, { QMetaType::Double, 8 }, { QMetaType::Double, 9 }, { QMetaType::Int, 10 },
         }}),
+        // Slot 'onEcgSnapshot'
+        QtMocHelpers::SlotData<void(double, double, double, int, const QVariantList &)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 7 }, { QMetaType::Double, 8 }, { QMetaType::Double, 9 }, { QMetaType::Int, 10 },
+            { 0x80000000 | 12, 13 },
+        }}),
         // Method 'registerUser'
-        QtMocHelpers::MethodData<QString(const QString &, const QString &, const QString &, const QString &, const QString &, const QString &)>(11, 2, QMC::AccessPublic, QMetaType::QString, {{
-            { QMetaType::QString, 12 }, { QMetaType::QString, 13 }, { QMetaType::QString, 14 }, { QMetaType::QString, 15 },
-            { QMetaType::QString, 16 }, { QMetaType::QString, 17 },
+        QtMocHelpers::MethodData<QString(const QString &, const QString &, const QString &, const QString &, const QString &, const QString &)>(14, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::QString, 15 }, { QMetaType::QString, 16 }, { QMetaType::QString, 17 }, { QMetaType::QString, 18 },
+            { QMetaType::QString, 19 }, { QMetaType::QString, 20 },
         }}),
         // Method 'login'
-        QtMocHelpers::MethodData<bool(const QString &, const QString &)>(18, 2, QMC::AccessPublic, QMetaType::Bool, {{
-            { QMetaType::QString, 14 }, { QMetaType::QString, 16 },
+        QtMocHelpers::MethodData<bool(const QString &, const QString &)>(21, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::QString, 17 }, { QMetaType::QString, 19 },
         }}),
         // Method 'logout'
-        QtMocHelpers::MethodData<void()>(19, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(22, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'deleteAccount'
-        QtMocHelpers::MethodData<bool()>(20, 2, QMC::AccessPublic, QMetaType::Bool),
+        QtMocHelpers::MethodData<bool()>(23, 2, QMC::AccessPublic, QMetaType::Bool),
         // Method 'startActivity'
-        QtMocHelpers::MethodData<void(const QString &)>(21, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 22 },
+        QtMocHelpers::MethodData<void(const QString &)>(24, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 25 },
         }}),
         // Method 'finishActivity'
-        QtMocHelpers::MethodData<QVariantMap()>(23, 2, QMC::AccessPublic, 0x80000000 | 24),
+        QtMocHelpers::MethodData<QVariantMap()>(26, 2, QMC::AccessPublic, 0x80000000 | 27),
         // Method 'activities'
-        QtMocHelpers::MethodData<QVariantList()>(25, 2, QMC::AccessPublic, 0x80000000 | 26),
+        QtMocHelpers::MethodData<QVariantList()>(28, 2, QMC::AccessPublic, 0x80000000 | 12),
         // Method 'history'
-        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &, int)>(27, 2, QMC::AccessPublic, 0x80000000 | 26, {{
-            { QMetaType::LongLong, 28 }, { QMetaType::LongLong, 29 }, { QMetaType::QString, 30 }, { QMetaType::Int, 31 },
+        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &, int)>(29, 2, QMC::AccessPublic, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 }, { QMetaType::QString, 32 }, { QMetaType::Int, 33 },
         }}),
         // Method 'history'
-        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &)>(27, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 26, {{
-            { QMetaType::LongLong, 28 }, { QMetaType::LongLong, 29 }, { QMetaType::QString, 30 },
+        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &)>(29, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 }, { QMetaType::QString, 32 },
+        }}),
+        // Method 'filteredHistory'
+        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &, const QString &, int)>(34, 2, QMC::AccessPublic, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 }, { QMetaType::QString, 35 }, { QMetaType::QString, 36 },
+            { QMetaType::Int, 33 },
+        }}),
+        // Method 'filteredHistory'
+        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &, const QString &)>(34, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 }, { QMetaType::QString, 35 }, { QMetaType::QString, 36 },
+        }}),
+        // Method 'saveEcgRecord'
+        QtMocHelpers::MethodData<bool(double, double, double, int, const QVariantList &)>(37, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::Double, 7 }, { QMetaType::Double, 8 }, { QMetaType::Double, 9 }, { QMetaType::Int, 10 },
+            { 0x80000000 | 12, 38 },
+        }}),
+        // Method 'ecgRecords'
+        QtMocHelpers::MethodData<QVariantList(int)>(39, 2, QMC::AccessPublic, 0x80000000 | 12, {{
+            { QMetaType::Int, 33 },
+        }}),
+        // Method 'ecgRecords'
+        QtMocHelpers::MethodData<QVariantList()>(39, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 12),
+        // Method 'fieldStats'
+        QtMocHelpers::MethodData<QVariantMap(qint64, qint64, const QString &)>(40, 2, QMC::AccessPublic, 0x80000000 | 27, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 }, { QMetaType::QString, 41 },
         }}),
         // Method 'series'
-        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &, int)>(32, 2, QMC::AccessPublic, 0x80000000 | 26, {{
-            { QMetaType::LongLong, 28 }, { QMetaType::LongLong, 29 }, { QMetaType::QString, 33 }, { QMetaType::Int, 34 },
+        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &, int)>(42, 2, QMC::AccessPublic, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 }, { QMetaType::QString, 41 }, { QMetaType::Int, 43 },
         }}),
         // Method 'series'
-        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &)>(32, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 26, {{
-            { QMetaType::LongLong, 28 }, { QMetaType::LongLong, 29 }, { QMetaType::QString, 33 },
+        QtMocHelpers::MethodData<QVariantList(qint64, qint64, const QString &)>(42, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 }, { QMetaType::QString, 41 },
         }}),
         // Method 'activitySeries'
-        QtMocHelpers::MethodData<QVariantList(qint64, const QString &)>(35, 2, QMC::AccessPublic, 0x80000000 | 26, {{
-            { QMetaType::LongLong, 36 }, { QMetaType::QString, 33 },
+        QtMocHelpers::MethodData<QVariantList(qint64, const QString &)>(44, 2, QMC::AccessPublic, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 45 }, { QMetaType::QString, 41 },
         }}),
         // Method 'stats'
-        QtMocHelpers::MethodData<QVariantMap(qint64, qint64)>(37, 2, QMC::AccessPublic, 0x80000000 | 24, {{
-            { QMetaType::LongLong, 28 }, { QMetaType::LongLong, 29 },
+        QtMocHelpers::MethodData<QVariantMap(qint64, qint64)>(46, 2, QMC::AccessPublic, 0x80000000 | 27, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 },
         }}),
         // Method 'observations'
-        QtMocHelpers::MethodData<QStringList(qint64, qint64)>(38, 2, QMC::AccessPublic, QMetaType::QStringList, {{
-            { QMetaType::LongLong, 28 }, { QMetaType::LongLong, 29 },
+        QtMocHelpers::MethodData<QStringList(qint64, qint64)>(47, 2, QMC::AccessPublic, QMetaType::QStringList, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 },
         }}),
         // Method 'activityDistribution'
-        QtMocHelpers::MethodData<QVariantList(qint64, qint64)>(39, 2, QMC::AccessPublic, 0x80000000 | 26, {{
-            { QMetaType::LongLong, 28 }, { QMetaType::LongLong, 29 },
+        QtMocHelpers::MethodData<QVariantList(qint64, qint64)>(48, 2, QMC::AccessPublic, 0x80000000 | 12, {{
+            { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 },
         }}),
         // Method 'exportPending'
-        QtMocHelpers::MethodData<QString()>(40, 2, QMC::AccessPublic, QMetaType::QString),
+        QtMocHelpers::MethodData<QString()>(49, 2, QMC::AccessPublic, QMetaType::QString),
         // Method 'markSynced'
-        QtMocHelpers::MethodData<void()>(41, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(50, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'deleteMeasurements'
-        QtMocHelpers::MethodData<void()>(42, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(51, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'deleteEverything'
-        QtMocHelpers::MethodData<void()>(43, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(52, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'purgeOld'
-        QtMocHelpers::MethodData<void(int)>(44, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 45 },
+        QtMocHelpers::MethodData<void(int)>(53, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 54 },
         }}),
         // Method 'purgeOld'
-        QtMocHelpers::MethodData<void()>(44, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(53, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'loggedIn'
-        QtMocHelpers::PropertyData<bool>(46, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<bool>(55, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
         // property 'userName'
-        QtMocHelpers::PropertyData<QString>(47, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<QString>(56, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
         // property 'activityActive'
-        QtMocHelpers::PropertyData<bool>(48, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<bool>(57, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
         // property 'activityType'
-        QtMocHelpers::PropertyData<QString>(49, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(58, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'activitySeconds'
-        QtMocHelpers::PropertyData<int>(50, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<int>(59, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
         // property 'pendingCount'
-        QtMocHelpers::PropertyData<int>(51, QMetaType::Int, QMC::DefaultPropertyFlags, 3),
+        QtMocHelpers::PropertyData<int>(60, QMetaType::Int, QMC::DefaultPropertyFlags, 3),
         // property 'lastSync'
-        QtMocHelpers::PropertyData<qint64>(52, QMetaType::LongLong, QMC::DefaultPropertyFlags, 3),
+        QtMocHelpers::PropertyData<qint64>(61, QMetaType::LongLong, QMC::DefaultPropertyFlags, 3),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -215,41 +253,54 @@ void DatabaseManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int 
         case 2: _t->activityTick(); break;
         case 3: _t->dataChanged(); break;
         case 4: _t->onSnapshot((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4]))); break;
-        case 5: { QString _r = _t->registerUser((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[5])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[6])));
+        case 5: _t->onEcgSnapshot((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<QVariantList>>(_a[5]))); break;
+        case 6: { QString _r = _t->registerUser((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[5])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[6])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 6: { bool _r = _t->login((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])));
+        case 7: { bool _r = _t->login((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 7: _t->logout(); break;
-        case 8: { bool _r = _t->deleteAccount();
+        case 8: _t->logout(); break;
+        case 9: { bool _r = _t->deleteAccount();
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 9: _t->startActivity((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 10: { QVariantMap _r = _t->finishActivity();
+        case 10: _t->startActivity((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 11: { QVariantMap _r = _t->finishActivity();
             if (_a[0]) *reinterpret_cast<QVariantMap*>(_a[0]) = std::move(_r); }  break;
-        case 11: { QVariantList _r = _t->activities();
+        case 12: { QVariantList _r = _t->activities();
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 12: { QVariantList _r = _t->history((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4])));
+        case 13: { QVariantList _r = _t->history((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4])));
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 13: { QVariantList _r = _t->history((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])));
+        case 14: { QVariantList _r = _t->history((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])));
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 14: { QVariantList _r = _t->series((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4])));
+        case 15: { QVariantList _r = _t->filteredHistory((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[5])));
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 15: { QVariantList _r = _t->series((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])));
+        case 16: { QVariantList _r = _t->filteredHistory((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[4])));
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 16: { QVariantList _r = _t->activitySeries((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])));
+        case 17: { bool _r = _t->saveEcgRecord((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast<std::add_pointer_t<QVariantList>>(_a[5])));
+            if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
+        case 18: { QVariantList _r = _t->ecgRecords((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 17: { QVariantMap _r = _t->stats((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])));
+        case 19: { QVariantList _r = _t->ecgRecords();
+            if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
+        case 20: { QVariantMap _r = _t->fieldStats((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])));
             if (_a[0]) *reinterpret_cast<QVariantMap*>(_a[0]) = std::move(_r); }  break;
-        case 18: { QStringList _r = _t->observations((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])));
+        case 21: { QVariantList _r = _t->series((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[4])));
+            if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
+        case 22: { QVariantList _r = _t->series((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])));
+            if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
+        case 23: { QVariantList _r = _t->activitySeries((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])));
+            if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
+        case 24: { QVariantMap _r = _t->stats((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])));
+            if (_a[0]) *reinterpret_cast<QVariantMap*>(_a[0]) = std::move(_r); }  break;
+        case 25: { QStringList _r = _t->observations((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])));
             if (_a[0]) *reinterpret_cast<QStringList*>(_a[0]) = std::move(_r); }  break;
-        case 19: { QVariantList _r = _t->activityDistribution((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])));
+        case 26: { QVariantList _r = _t->activityDistribution((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])));
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 20: { QString _r = _t->exportPending();
+        case 27: { QString _r = _t->exportPending();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 21: _t->markSynced(); break;
-        case 22: _t->deleteMeasurements(); break;
-        case 23: _t->deleteEverything(); break;
-        case 24: _t->purgeOld((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 25: _t->purgeOld(); break;
+        case 28: _t->markSynced(); break;
+        case 29: _t->deleteMeasurements(); break;
+        case 30: _t->deleteEverything(); break;
+        case 31: _t->purgeOld((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 32: _t->purgeOld(); break;
         default: ;
         }
     }
@@ -297,14 +348,14 @@ int DatabaseManager::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 26)
+        if (_id < 33)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 26;
+        _id -= 33;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 26)
+        if (_id < 33)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 26;
+        _id -= 33;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty

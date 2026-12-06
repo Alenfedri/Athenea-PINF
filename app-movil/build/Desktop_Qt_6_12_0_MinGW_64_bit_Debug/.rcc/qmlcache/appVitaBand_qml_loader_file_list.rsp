@@ -1,9 +1,9 @@
 --resource
-C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qmake_VitaBand.qrc
+C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/qmake_VitaBand.qrc
 --resource
-C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/appVitaBand_raw_qml_0.qrc
+C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/appVitaBand_raw_qml_0.qrc
 --resource
-C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/appVitaBand_raw_res_0.qrc
+C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/rcc/appVitaBand_raw_res_0.qrc
 /qt/qml/VitaBand/qml/Main.qml
 /qt/qml/VitaBand/qml/ThemeType.qml
 /qt/qml/VitaBand/qml/LangType.qml
@@ -16,6 +16,7 @@ C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinG
 /qt/qml/VitaBand/qml/HistoryPage.qml
 /qt/qml/VitaBand/qml/ActivityPage.qml
 /qt/qml/VitaBand/qml/MorePage.qml
+/qt/qml/VitaBand/qml/EvolutionPage.qml
 /qt/qml/VitaBand/qml/ConnectionPage.qml
 /qt/qml/VitaBand/qml/SyncPage.qml
 /qt/qml/VitaBand/qml/StatsPage.qml

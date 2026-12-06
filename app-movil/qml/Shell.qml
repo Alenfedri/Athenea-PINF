@@ -17,9 +17,11 @@ Item {
         Theme.override = (Theme.contextual && Theme.userMode === "light" && current === 1) ? "cardiac" : ""
     }
     onCurrentChanged: updateContextTheme()
+    StackView.onActivated: updateContextTheme()
+    Component.onCompleted: Nav.shellItem = shell
     Connections { target: Theme; function onUserModeChanged() { shell.updateContextTheme() }
                                  function onContextualChanged() { shell.updateContextTheme() } }
-    Component.onDestruction: Theme.override = ""
+    Component.onDestruction: { Theme.override = ""; if (Nav.shellItem === shell) Nav.shellItem = null }
 
     // ---------- Barra superior ----------
     Item {
@@ -56,7 +58,7 @@ Item {
     StackLayout {
         anchors { top: top.bottom; bottom: tabs.top; left: parent.left; right: parent.right }
         currentIndex: shell.current
-        MonitorPage {}
+        MonitorPage { onOpenTab: function(idx) { shell.current = idx } }
         EcgPage {}
         HistoryPage {}
         ActivityPage {}

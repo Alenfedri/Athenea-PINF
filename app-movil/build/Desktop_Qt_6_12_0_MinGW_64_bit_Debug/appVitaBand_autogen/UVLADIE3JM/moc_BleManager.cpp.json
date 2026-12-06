@@ -6,8 +6,16 @@
             "methods": [
                 {
                     "access": "public",
-                    "index": 17,
-                    "lineNumber": 65,
+                    "index": 20,
+                    "isConst": true,
+                    "lineNumber": 72,
+                    "name": "recentEcgSamples",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "index": 21,
+                    "lineNumber": 75,
                     "name": "startScan",
                     "returnType": "void"
                 },
@@ -19,29 +27,29 @@
                             "type": "int"
                         }
                     ],
-                    "index": 18,
-                    "lineNumber": 66,
+                    "index": 22,
+                    "lineNumber": 76,
                     "name": "connectTo",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 19,
-                    "lineNumber": 67,
+                    "index": 23,
+                    "lineNumber": 77,
                     "name": "disconnectDevice",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 20,
-                    "lineNumber": 68,
+                    "index": 24,
+                    "lineNumber": 78,
                     "name": "startSimulation",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 21,
-                    "lineNumber": 69,
+                    "index": 25,
+                    "lineNumber": 79,
                     "name": "stopSimulation",
                     "returnType": "void"
                 }
@@ -252,6 +260,74 @@
                     "user": false,
                     "virtual": false,
                     "write": "setEcgFilterOff"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 12,
+                    "lineNumber": 46,
+                    "name": "streaming",
+                    "notify": "streamingChanged",
+                    "override": false,
+                    "read": "streaming",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false,
+                    "write": "setStreaming"
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 13,
+                    "lineNumber": 47,
+                    "name": "ecgSampleRate",
+                    "override": false,
+                    "read": "ecgSampleRate",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 14,
+                    "lineNumber": 48,
+                    "name": "rrIntervalMs",
+                    "notify": "vitalsChanged",
+                    "override": false,
+                    "read": "rrIntervalMs",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 15,
+                    "lineNumber": 49,
+                    "name": "ecgMillivolts",
+                    "notify": "ecgSampleChanged",
+                    "override": false,
+                    "read": "ecgMillivolts",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "double",
+                    "user": false,
+                    "virtual": false
                 }
             ],
             "qualifiedClassName": "BleManager",
@@ -259,29 +335,43 @@
                 {
                     "access": "public",
                     "index": 0,
-                    "lineNumber": 72,
+                    "lineNumber": 82,
                     "name": "stateChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 1,
-                    "lineNumber": 73,
+                    "lineNumber": 83,
                     "name": "devicesChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 2,
-                    "lineNumber": 74,
+                    "lineNumber": 84,
                     "name": "vitalsChanged",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
                     "index": 3,
-                    "lineNumber": 75,
+                    "lineNumber": 85,
                     "name": "ecgFilterChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 4,
+                    "lineNumber": 86,
+                    "name": "streamingChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 5,
+                    "lineNumber": 87,
+                    "name": "ecgSampleChanged",
                     "returnType": "void"
                 },
                 {
@@ -292,15 +382,15 @@
                             "type": "int"
                         }
                     ],
-                    "index": 4,
-                    "lineNumber": 76,
+                    "index": 6,
+                    "lineNumber": 88,
                     "name": "ecgSample",
                     "returnType": "void"
                 },
                 {
                     "access": "public",
-                    "index": 5,
-                    "lineNumber": 77,
+                    "index": 7,
+                    "lineNumber": 89,
                     "name": "unexpectedDisconnect",
                     "returnType": "void"
                 },
@@ -324,9 +414,38 @@
                             "type": "int"
                         }
                     ],
-                    "index": 6,
-                    "lineNumber": 78,
+                    "index": 8,
+                    "lineNumber": 90,
                     "name": "snapshot",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "hr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "rr",
+                            "type": "double"
+                        },
+                        {
+                            "name": "temp",
+                            "type": "double"
+                        },
+                        {
+                            "name": "activity",
+                            "type": "int"
+                        },
+                        {
+                            "name": "samples",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "index": 9,
+                    "lineNumber": 91,
+                    "name": "ecgSnapshot",
                     "returnType": "void"
                 }
             ],
@@ -339,22 +458,22 @@
                             "type": "QBluetoothDeviceInfo"
                         }
                     ],
-                    "index": 7,
-                    "lineNumber": 81,
+                    "index": 10,
+                    "lineNumber": 94,
                     "name": "onDeviceDiscovered",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
-                    "index": 8,
-                    "lineNumber": 82,
+                    "index": 11,
+                    "lineNumber": 95,
                     "name": "onScanFinished",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
-                    "index": 9,
-                    "lineNumber": 83,
+                    "index": 12,
+                    "lineNumber": 96,
                     "name": "onScanError",
                     "returnType": "void"
                 },
@@ -366,8 +485,8 @@
                             "type": "QBluetoothUuid"
                         }
                     ],
-                    "index": 10,
-                    "lineNumber": 84,
+                    "index": 13,
+                    "lineNumber": 97,
                     "name": "onServiceDiscovered",
                     "returnType": "void"
                 },
@@ -379,8 +498,8 @@
                             "type": "QLowEnergyService::ServiceState"
                         }
                     ],
-                    "index": 11,
-                    "lineNumber": 85,
+                    "index": 14,
+                    "lineNumber": 98,
                     "name": "onServiceStateChanged",
                     "returnType": "void"
                 },
@@ -396,8 +515,8 @@
                             "type": "QByteArray"
                         }
                     ],
-                    "index": 12,
-                    "lineNumber": 86,
+                    "index": 15,
+                    "lineNumber": 99,
                     "name": "onCharacteristicChanged",
                     "returnType": "void"
                 },
@@ -409,29 +528,29 @@
                             "type": "QLowEnergyController::Error"
                         }
                     ],
-                    "index": 13,
-                    "lineNumber": 87,
+                    "index": 16,
+                    "lineNumber": 100,
                     "name": "onControllerError",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
-                    "index": 14,
-                    "lineNumber": 88,
+                    "index": 17,
+                    "lineNumber": 101,
                     "name": "onControllerDisconnected",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
-                    "index": 15,
-                    "lineNumber": 89,
+                    "index": 18,
+                    "lineNumber": 102,
                     "name": "simulationTick",
                     "returnType": "void"
                 },
                 {
                     "access": "private",
-                    "index": 16,
-                    "lineNumber": 90,
+                    "index": 19,
+                    "lineNumber": 103,
                     "name": "snapshotTick",
                     "returnType": "void"
                 }

@@ -523,7 +523,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 76,
-                            "message": "Cannot load property text from (component in C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/ConnectionPage.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property text from (component in C:/Users/Propietario/Desktop/VitaBand/qml/ConnectionPage.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 2,
@@ -574,7 +574,7 @@
                             "message": "Could not find signal \"clicked\"."
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/ConnectionPage.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/ConnectionPage.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

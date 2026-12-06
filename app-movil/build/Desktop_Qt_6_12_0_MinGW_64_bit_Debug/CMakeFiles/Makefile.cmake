@@ -867,7 +867,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-windres.cmake"
   "C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows.cmake"
   "C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/WindowsPaths.cmake"
-  "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/CMakeLists.txt"
+  "C:/Users/Propietario/Desktop/VitaBand/CMakeLists.txt"
   ".qt/qml_imports/appVitaBand_conf.cmake"
   ".qtcreator/cmake-helper/maintenance_tool_provider.cmake"
   ".qtcreator/cmake-helper/package-manager.cmake"

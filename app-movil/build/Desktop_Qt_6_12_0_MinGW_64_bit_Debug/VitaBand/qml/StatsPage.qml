@@ -10,6 +10,7 @@ Item {
     property var dist: [0, 0, 0]
     property var obs: []
     property int periodIdx: 0
+    property bool focusAdvice: false
 
     function n(v, d) { return (v === null || v === undefined) ? "--" : Number(v).toFixed(d) }
     function reload() {
@@ -24,12 +25,13 @@ Item {
         var txt = Lang.t("o_" + parts[0])
         return parts.length > 1 ? txt.replace("%1", parts[1]) : txt
     }
-    Component.onCompleted: reload()
+    Component.onCompleted: { reload(); if (focusAdvice) Qt.callLater(function() { flick.contentY = Math.max(0, obsCard.y - 12) }) }
 
     GradientBg { anchors.fill: parent }
-    PageHeader { id: hdr; title: Lang.t("stats"); anchors { top: parent.top; left: parent.left; right: parent.right } }
+    PageHeader { id: hdr; title: focusAdvice ? Lang.t("observations") : Lang.t("stats"); anchors { top: parent.top; left: parent.left; right: parent.right } }
 
     Flickable {
+        id: flick
         anchors { top: hdr.bottom; left: parent.left; right: parent.right; bottom: parent.bottom }
         contentHeight: col.height + 30; clip: true
         ColumnLayout {
@@ -72,7 +74,7 @@ Item {
             }
 
             // Observaciones
-            VCard { Layout.fillWidth: true; accent: Theme.blue
+            VCard { id: obsCard; Layout.fillWidth: true; accent: Theme.blue
                 ColumnLayout { width: parent.width; spacing: 8
                     Text { text: Lang.t("observations"); color: Theme.cyan; font.bold: true }
                     Repeater { model: page.obs

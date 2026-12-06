@@ -26,6 +26,7 @@ qt_add_qml_module(appVitaBand
         qml/Main.qml qml/ThemeType.qml qml/LangType.qml qml/NavType.qml
         qml/Shell.qml qml/LoginPage.qml qml/RegisterPage.qml
         qml/MonitorPage.qml qml/EcgPage.qml qml/HistoryPage.qml qml/ActivityPage.qml qml/MorePage.qml
+        qml/EvolutionPage.qml
         qml/ConnectionPage.qml qml/SyncPage.qml qml/StatsPage.qml qml/SettingsPage.qml qml/TemplatePage.qml
         qml/Icon.qml qml/VCard.qml qml/VitalCard.qml qml/VButton.qml qml/VField.qml qml/VCombo.qml
         qml/Collapsible.qml qml/PageHeader.qml qml/GradientBg.qml qml/StatusDot.qml qml/Toast.qml

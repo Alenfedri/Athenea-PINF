@@ -66,7 +66,7 @@
                             "column": 38,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 51,
+                            "line": 52,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -74,7 +74,7 @@
                             "column": 23,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 51,
+                            "line": 52,
                             "message": ""
                         },
                         {
@@ -82,7 +82,7 @@
                             "column": 112,
                             "durationMicroseconds": 0,
                             "functionName": "type",
-                            "line": 52,
+                            "line": 53,
                             "message": ""
                         },
                         {
@@ -90,7 +90,7 @@
                             "column": 27,
                             "durationMicroseconds": 0,
                             "functionName": "target",
-                            "line": 54,
+                            "line": 55,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -98,7 +98,7 @@
                             "column": 34,
                             "durationMicroseconds": 0,
                             "functionName": "onModeChanged",
-                            "line": 54,
+                            "line": 55,
                             "message": ""
                         },
                         {
@@ -106,7 +106,7 @@
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "onCompleted",
-                            "line": 58,
+                            "line": 59,
                             "message": "Cannot access value for name Nav"
                         },
                         {
@@ -114,7 +114,7 @@
                             "column": 17,
                             "durationMicroseconds": 0,
                             "functionName": "target",
-                            "line": 68,
+                            "line": 70,
                             "message": "Cannot access value for name ble"
                         },
                         {
@@ -122,11 +122,11 @@
                             "column": 9,
                             "durationMicroseconds": 0,
                             "functionName": "onUnexpectedDisconnect",
-                            "line": 69,
+                            "line": 71,
                             "message": "Cannot access value for name Nav"
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/Main.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/Main.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

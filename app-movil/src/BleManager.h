@@ -43,6 +43,10 @@ class BleManager : public QObject
     Q_PROPERTY(int activity READ activity NOTIFY vitalsChanged)
     Q_PROPERTY(int alert READ alert NOTIFY vitalsChanged)
     Q_PROPERTY(bool ecgFilterOff READ ecgFilterOff WRITE setEcgFilterOff NOTIFY ecgFilterChanged)
+    Q_PROPERTY(bool streaming READ streaming WRITE setStreaming NOTIFY streamingChanged)
+    Q_PROPERTY(int ecgSampleRate READ ecgSampleRate CONSTANT)
+    Q_PROPERTY(int rrIntervalMs READ rrIntervalMs NOTIFY vitalsChanged)
+    Q_PROPERTY(double ecgMillivolts READ ecgMillivolts NOTIFY ecgSampleChanged)
 
 public:
     explicit BleManager(QObject *parent = nullptr);
@@ -60,6 +64,12 @@ public:
     int alert() const { return m_alert; }
     bool ecgFilterOff() const { return m_ecgFilterOff; }
     void setEcgFilterOff(bool off);
+    bool streaming() const { return m_streaming; }
+    void setStreaming(bool on);
+    int ecgSampleRate() const { return 100; }
+    int rrIntervalMs() const { return m_rrIntervalMs; }
+    double ecgMillivolts() const { return m_ecgMv; }
+    Q_INVOKABLE QVariantList recentEcgSamples() const;
 
     // Q_INVOKABLE = "la pantalla puede llamar a esta función como un botón"
     Q_INVOKABLE void startScan();                 // RF-04 buscar dispositivos
@@ -73,9 +83,12 @@ signals:
     void devicesChanged();
     void vitalsChanged();
     void ecgFilterChanged();
+    void streamingChanged();
+    void ecgSampleChanged();
     void ecgSample(int value);                    // una muestra de ECG (unas 100 por segundo)
     void unexpectedDisconnect();                  // RF-06 aviso de desconexión inesperada
     void snapshot(double hr, double rr, double temp, int activity); // 1 foto por segundo (para guardar)
+    void ecgSnapshot(double hr, double rr, double temp, int activity, const QVariantList &samples);
 
 private slots:
     void onDeviceDiscovered(const QBluetoothDeviceInfo &info);
@@ -95,9 +108,9 @@ private:
     void cleanupConnection();
 
     QString m_state = "disconnected", m_deviceName, m_error;
-    bool m_simulated = false, m_ecgFilterOff = false, m_userDisconnect = false;
-    double m_hr = 0, m_rr = 0, m_temp = 0, m_avg = 0;
-    int m_activity = 255, m_alert = 255;
+    bool m_simulated = false, m_ecgFilterOff = false, m_userDisconnect = false, m_streaming = true;
+    double m_hr = 0, m_rr = 0, m_temp = 0, m_avg = 0, m_ecgMv = 0;
+    int m_activity = 255, m_alert = 255, m_rrIntervalMs = 0;
     qint64 m_packets = 0;
 
     QBluetoothDeviceDiscoveryAgent *m_agent = nullptr;
@@ -106,6 +119,7 @@ private:
     QLowEnergyController *m_controller = nullptr;
     QLowEnergyService *m_service = nullptr;
     QTimer m_simTimer, m_snapTimer;
-    double m_simT = 0;
-    int m_simCount = 0;
+    double m_simT = 0, m_simPhase = 0, m_simSmoothAct = 0;
+    int m_simCount = 0, m_snapCount = 0;
+    QList<int> m_ecgBuffer;
 };

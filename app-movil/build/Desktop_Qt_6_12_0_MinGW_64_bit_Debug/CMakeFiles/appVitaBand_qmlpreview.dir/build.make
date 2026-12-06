@@ -52,10 +52,10 @@ RM = C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil
+CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
+CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
 
 # Utility rule file for appVitaBand_qmlpreview.
 
@@ -67,7 +67,7 @@ include CMakeFiles/appVitaBand_qmlpreview.dir/progress.make
 
 CMakeFiles/appVitaBand_qmlpreview: appVitaBand.exe
 CMakeFiles/appVitaBand_qmlpreview: .rcc/qmlpreview/Debug/appVitaBand.rsp
-	C:\Qt\6.12.0\mingw_64\bin\qmlpreview.exe @C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlpreview/Debug/appVitaBand.rsp
+	C:\Qt\6.12.0\mingw_64\bin\qmlpreview.exe @C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.rcc/qmlpreview/Debug/appVitaBand.rsp
 
 appVitaBand_qmlpreview: CMakeFiles/appVitaBand_qmlpreview
 appVitaBand_qmlpreview: CMakeFiles/appVitaBand_qmlpreview.dir/build.make
@@ -82,6 +82,6 @@ CMakeFiles/appVitaBand_qmlpreview.dir/clean:
 .PHONY : CMakeFiles/appVitaBand_qmlpreview.dir/clean
 
 CMakeFiles/appVitaBand_qmlpreview.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_qmlpreview.dir\DependInfo.cmake "--color=$(COLOR)"
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles\appVitaBand_qmlpreview.dir\DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/appVitaBand_qmlpreview.dir/depend
 

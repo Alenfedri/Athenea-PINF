@@ -35,7 +35,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 10,
-                            "message": "Cannot load property color from (component in C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/StatusDot.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property color from (component in C:/Users/Propietario/Desktop/VitaBand/qml/StatusDot.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 2,
@@ -75,7 +75,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 15,
-                            "message": "Cannot load property color from (component in C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/StatusDot.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property color from (component in C:/Users/Propietario/Desktop/VitaBand/qml/StatusDot.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 0,
@@ -86,7 +86,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/StatusDot.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/StatusDot.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

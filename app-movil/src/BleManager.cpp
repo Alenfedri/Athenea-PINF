@@ -163,6 +163,7 @@ void BleManager::parsePacket(const QByteArray &d)
 {
     // Solo existen dos tamaños válidos: 10 (normal) y 12 (con media cada 10 s).
     if (d.size() != 10 && d.size() != 12) return;
+    if (!m_streaming && m_state == "connected") return;
     const uchar *p = reinterpret_cast<const uchar *>(d.constData());
 
     const int ecg = qFromLittleEndian<qint16>(p + 0);                 // señal ECG (con signo)
@@ -172,12 +173,33 @@ void BleManager::parsePacket(const QByteArray &d)
     m_activity = p[8];
     m_alert = p[9];
     if (d.size() == 12) m_avg = qFromLittleEndian<quint16>(p + 10) / 100.0;
+    m_rrIntervalMs = m_hr > 0 ? qRound(60000.0 / m_hr) : 0;
+    m_ecgMv = (ecg - 2048) / 750.0;
+
+    m_ecgBuffer.append(ecg);
+    if (m_ecgBuffer.size() > 400) m_ecgBuffer.removeFirst();
 
     if (m_packets++ == 0 && m_state != "connected")
         setState("connected");     // primer paquete = calibración terminada = ¡conectado!
 
     emit ecgSample(ecg);
+    emit ecgSampleChanged();
     emit vitalsChanged();
+}
+
+void BleManager::setStreaming(bool on)
+{
+    if (m_streaming == on) return;
+    m_streaming = on;
+    emit streamingChanged();
+}
+
+QVariantList BleManager::recentEcgSamples() const
+{
+    QVariantList out;
+    out.reserve(m_ecgBuffer.size());
+    for (int v : m_ecgBuffer) out.append(v);
+    return out;
 }
 
 void BleManager::setEcgFilterOff(bool off)
@@ -221,7 +243,11 @@ void BleManager::cleanupConnection()
 {
     if (m_service) { m_service->deleteLater(); m_service = nullptr; }
     if (m_controller) { m_controller->disconnect(this); m_controller->deleteLater(); m_controller = nullptr; }
-    m_hr = m_rr = m_temp = m_avg = 0; m_activity = m_alert = 255;
+    m_hr = m_rr = m_temp = m_avg = m_ecgMv = 0;
+    m_activity = m_alert = 255;
+    m_rrIntervalMs = 0;
+    m_ecgBuffer.clear();
+    emit ecgSampleChanged();
     emit vitalsChanged();
 }
 
@@ -235,8 +261,10 @@ void BleManager::startSimulation()
     if (m_agent && m_agent->isActive()) m_agent->stop();
     cleanupConnection();
     m_simulated = true;
+    m_streaming = true;
     m_deviceName = "VitaBand (demo)";
-    m_simT = 0; m_simCount = 0; m_packets = 0;
+    m_simT = 0; m_simPhase = 0; m_simSmoothAct = 0; m_simCount = 0; m_packets = 0;
+    emit streamingChanged();
     setState("connected");
     m_simTimer.start();
 }
@@ -245,7 +273,11 @@ void BleManager::stopSimulation()
 {
     m_simTimer.stop();
     m_simulated = false;
-    m_hr = m_rr = m_temp = m_avg = 0; m_activity = m_alert = 255;
+    m_hr = m_rr = m_temp = m_avg = m_ecgMv = 0;
+    m_activity = m_alert = 255;
+    m_rrIntervalMs = 0;
+    m_ecgBuffer.clear();
+    emit ecgSampleChanged();
     emit vitalsChanged();
     setState("disconnected");
 }
@@ -255,23 +287,44 @@ static double bump(double x, double c, double w, double a) { return a * qExp(-((
 
 void BleManager::simulationTick()
 {
-    m_simT += 0.01;                                              // avanza 10 ms
+    if (!m_streaming) return;
+    constexpr double dt = 0.01;
+    m_simT += dt;                                                // avanza 10 ms
     const int act = (int(m_simT / 45) % 3);                      // cambia de actividad cada 45 s
-    const double hr = 68 + act * 28 + 6 * qSin(m_simT / 7);       // más ejercicio = más pulso
-    const double rr = 14 + act * 6 + 1.5 * qSin(m_simT / 5);
-    const double temp = 36.4 + act * 0.3 + 0.1 * qSin(m_simT / 30);
+    m_simSmoothAct += (act - m_simSmoothAct) * 0.008;            // transición suave entre niveles
+    const double rr = 13.5 + m_simSmoothAct * 5.5 + 1.2 * qSin(m_simT / 6.0);
+    const double rsa = 2.4 * qSin(2.0 * M_PI * (rr / 60.0) * m_simT); // arritmia sinusal respiratoria
+    const double hr = 68.0 + m_simSmoothAct * 28.0 + 4.5 * qSin(m_simT / 9.0) + rsa;
+    const double temp = 36.4 + m_simSmoothAct * 0.3 + 0.08 * qSin(m_simT / 30.0);
 
-    // Forma de un latido (P, Q, R, S, T) repetida cada 60/hr segundos.
-    const double period = 60.0 / hr;
-    const double ph = fmod(m_simT, period) / period;             // 0..1 dentro del latido
-    double e = bump(ph, 0.16, 0.025, 0.12) - bump(ph, 0.285, 0.008, 0.15)
-               + bump(ph, 0.30, 0.010, 1.0) - bump(ph, 0.315, 0.010, 0.25) + bump(ph, 0.52, 0.045, 0.28);
-    e += 0.02 * (QRandomGenerator::global()->generateDouble() - 0.5);
+    // Acumulador de fase continuo: evita saltos al variar la frecuencia cardíaca.
+    m_simPhase += dt * (hr / 60.0);
+    if (m_simPhase >= 1.0) m_simPhase -= 1.0;
+    const double ph = m_simPhase;
+
+    // Morfología fisiológica en mV (P, Q, R, S, T) con compresión sístole/diástole realista.
+    const double tCenter = qBound(0.42, 0.54 - (hr - 60.0) * 0.001, 0.56);
+    double mv = bump(ph, 0.16, 0.022, 0.14)
+              - bump(ph, 0.275, 0.007, 0.14)
+              + bump(ph, 0.295, 0.009, 1.15)
+              - bump(ph, 0.315, 0.009, 0.28)
+              + bump(ph, tCenter, 0.040, 0.28)
+              + bump(ph, tCenter - 0.03, 0.028, 0.07);
+
+    const double noise = QRandomGenerator::global()->generateDouble() - 0.5;
+    if (m_ecgFilterOff) {
+        // Sin filtro: deriva respiratoria + interferencia 50 Hz + ruido muscular
+        mv += 0.10 * qSin(2.0 * M_PI * (rr / 60.0) * m_simT);
+        mv += 0.035 * qSin(2.0 * M_PI * 50.0 * m_simT);
+        mv += (0.04 + 0.05 * m_simSmoothAct) * noise;
+    } else {
+        mv += 0.015 * noise;
+    }
 
     // Construimos el paquete EXACTAMENTE como lo haría el microcontrolador.
     QByteArray pk(++m_simCount % 1000 == 0 ? 12 : 10, 0);       // cada 10 s: paquete de 12 bytes
     uchar *p = reinterpret_cast<uchar *>(pk.data());
-    qToLittleEndian<qint16>(qint16(2048 + e * 900), p + 0);
+    qToLittleEndian<qint16>(qint16(2048 + qRound(mv * 750.0)), p + 0);
     qToLittleEndian<quint16>(quint16(hr * 100), p + 2);
     qToLittleEndian<quint16>(quint16(rr * 100), p + 4);
     qToLittleEndian<quint16>(quint16(temp * 100), p + 6);
@@ -284,6 +337,9 @@ void BleManager::simulationTick()
 // Una vez por segundo: "foto" de los valores para guardarlos en la base de datos.
 void BleManager::snapshotTick()
 {
-    if (m_state == "connected" && m_packets > 0)
+    if (m_state == "connected" && m_packets > 0 && m_streaming) {
         emit snapshot(m_hr, m_rr, m_temp, m_activity);
+        if (++m_snapCount % 60 == 0 && m_ecgBuffer.size() >= 100)
+            emit ecgSnapshot(m_hr, m_rr, m_temp, m_activity, recentEcgSamples());
+    }
 }

@@ -198,7 +198,7 @@
                             "message": "Could not find signal \"clicked\"."
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/RegisterPage.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/RegisterPage.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

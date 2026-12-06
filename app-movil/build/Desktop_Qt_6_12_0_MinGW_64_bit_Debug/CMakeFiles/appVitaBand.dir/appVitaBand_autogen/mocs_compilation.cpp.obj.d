@@ -1,7 +1,7 @@
 CMakeFiles/appVitaBand.dir/appVitaBand_autogen/mocs_compilation.cpp.obj: \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\mocs_compilation.cpp \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_BleManager.cpp \
- C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/src/BleManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\mocs_compilation.cpp \
+ C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_BleManager.cpp \
+ C:/Users/Propietario/Desktop/VitaBand/src/BleManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobject.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobjectdefs.h \
@@ -397,8 +397,8 @@ CMakeFiles/appVitaBand.dir/appVitaBand_autogen/mocs_compilation.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qtmochelpers.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qtmocconstants.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/q20algorithm.h \
- C:\Users\Propietario\Desktop\Athenea-PINF\app-movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_DatabaseManager.cpp \
- C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/src/DatabaseManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_DatabaseManager.cpp \
+ C:/Users/Propietario/Desktop/VitaBand/src/DatabaseManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/QSqlDatabase \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qtsqlglobal.h \
