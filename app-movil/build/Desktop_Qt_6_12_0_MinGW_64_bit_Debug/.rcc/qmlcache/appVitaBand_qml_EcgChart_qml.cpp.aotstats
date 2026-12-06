@@ -16,9 +16,9 @@
                         {
                             "codegenResult": 2,
                             "column": 14,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 4000,
                             "functionName": "onPaint",
-                            "line": 24,
+                            "line": 25,
                             "message": "Instruction \"generate_StoreLocal\" not implemented"
                         },
                         {
@@ -46,11 +46,27 @@
                             "message": "Functions without type annotations won't be compiled"
                         },
                         {
+                            "codegenResult": 2,
+                            "column": 27,
+                            "durationMicroseconds": 0,
+                            "functionName": "target",
+                            "line": 22,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 34,
+                            "durationMicroseconds": 0,
+                            "functionName": "onModeChanged",
+                            "line": 22,
+                            "message": ""
+                        },
+                        {
                             "codegenResult": 0,
                             "column": 36,
                             "durationMicroseconds": 0,
                             "functionName": "running",
-                            "line": 22,
+                            "line": 23,
                             "message": ""
                         },
                         {
@@ -58,7 +74,7 @@
                             "column": 74,
                             "durationMicroseconds": 0,
                             "functionName": "onTriggered",
-                            "line": 22,
+                            "line": 23,
                             "message": ""
                         }
                     ],

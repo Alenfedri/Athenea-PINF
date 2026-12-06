@@ -46,7 +46,7 @@ Item {
                 // barra de progreso
                 Rectangle { Layout.fillWidth: true; height: 10; radius: 5; color: Theme.grayDark
                     Rectangle { width: parent.width * page.progress; height: parent.height; radius: 5
-                        gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: Theme.blue } GradientStop { position: 1; color: Theme.cyan } } } }
+                        gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: Theme.gradA } GradientStop { position: 1; color: Theme.gradB } } } }
                 Text { text: Math.round(page.progress * 100) + " %"; color: Theme.cyan; font.pixelSize: Theme.fontSmall }
             }
         }

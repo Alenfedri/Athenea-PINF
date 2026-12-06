@@ -30,7 +30,7 @@ Item {
 
         Rectangle {                                    // marco del monitor
             Layout.fillWidth: true; Layout.preferredHeight: 260; radius: Theme.radius
-            color: Theme.black; border.width: 1; border.color: Theme.cyan; clip: true
+            color: Theme.ecgBg; border.width: 1; border.color: Theme.cyan; clip: true
             EcgChart { anchors.fill: parent; anchors.margins: 4; active: ble.state === "connected" }
             Column { anchors.centerIn: parent; spacing: 8; visible: ble.state !== "connected"
                 Image { source: "../assets/img/empty.svg"; anchors.horizontalCenter: parent.horizontalCenter }

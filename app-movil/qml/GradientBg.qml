@@ -10,16 +10,16 @@ Rectangle {
         width: bg.width * 1.4; height: width; radius: width / 2
         x: -bg.width * 0.2; y: -width * 0.72
         color: Theme.navy
-        opacity: 0.35
-        SequentialAnimation on opacity { loops: Animation.Infinite
-            NumberAnimation { to: 0.55; duration: 3500; easing.type: Easing.InOutSine }
-            NumberAnimation { to: 0.30; duration: 3500; easing.type: Easing.InOutSine } }
+        opacity: Theme.glowOpacity
+        SequentialAnimation on scale { loops: Animation.Infinite   // el resplandor "respira"
+            NumberAnimation { to: 1.08; duration: 3500; easing.type: Easing.InOutSine }
+            NumberAnimation { to: 1.0;  duration: 3500; easing.type: Easing.InOutSine } }
     }
     Image {                           // ondas decorativas (assets/img/waves.svg)
         id: waves
         source: "../assets/img/waves.svg"
         width: bg.width * 2; height: bg.height * 0.35
-        y: bg.height * 0.62; opacity: 0.8
+        y: bg.height * 0.62; opacity: Theme.wavesOpacity
         fillMode: Image.Stretch
         NumberAnimation on x { from: 0; to: -bg.width; duration: 16000; loops: Animation.Infinite }
     }

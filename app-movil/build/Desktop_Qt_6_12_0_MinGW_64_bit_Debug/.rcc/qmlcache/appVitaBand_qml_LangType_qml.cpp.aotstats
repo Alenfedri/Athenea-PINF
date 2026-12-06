@@ -32,7 +32,7 @@
                         {
                             "codegenResult": 0,
                             "column": 33,
-                            "durationMicroseconds": 6000,
+                            "durationMicroseconds": 8000,
                             "functionName": "dict",
                             "line": 23,
                             "message": ""

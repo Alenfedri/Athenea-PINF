@@ -39,7 +39,7 @@ Item {
             // ---------- Estado ----------
             VCard { Layout.fillWidth: true; accent: ble.state === "connected" ? Theme.cyan : Theme.blue
                 RowLayout { width: parent.width; spacing: 12
-                    StatusDot { color: ble.state === "connected" ? Theme.cyan : (ble.state === "error" ? "#FF7B8A" : Theme.gray); pulsing: ble.state !== "disconnected" && ble.state !== "error" }
+                    StatusDot { color: ble.state === "connected" ? Theme.cyan : (ble.state === "error" ? Theme.danger : Theme.gray); pulsing: ble.state !== "disconnected" && ble.state !== "error" }
                     ColumnLayout { Layout.fillWidth: true; spacing: 2
                         Text { text: Lang.t(ble.state); color: Theme.white; font.bold: true; font.pixelSize: Theme.fontBody }
                         Text { text: ble.state === "connected" ? ble.deviceName : (ble.errorText !== "" ? (ble.errorText === "permission" ? Lang.t("permission") : ble.errorText) : Lang.t("firstTime"))
@@ -51,7 +51,7 @@ Item {
             // ---------- Botones según el estado ----------
             VButton { visible: ble.state === "disconnected" || ble.state === "error"; text: Lang.t("scan"); iconName: "bluetooth"; Layout.fillWidth: true; onClicked: ble.startScan() }
             VButton { visible: ble.state === "disconnected" || ble.state === "error"; text: Lang.t("demo"); iconName: "play"; primary: false; Layout.fillWidth: true; onClicked: ble.startSimulation() }
-            VButton { visible: ble.state === "connected"; text: Lang.t("disconnect"); iconName: "stop"; primary: false; tint: "#FF7B8A"; Layout.fillWidth: true; onClicked: ble.disconnectDevice() }
+            VButton { visible: ble.state === "connected"; text: Lang.t("disconnect"); iconName: "stop"; primary: false; tint: Theme.danger; Layout.fillWidth: true; onClicked: ble.disconnectDevice() }
 
             // ---------- Lista de dispositivos encontrados ----------
             Text { visible: ble.devices.length > 0 && ble.state !== "connected"; text: Lang.t("foundDevices"); color: Theme.gray }

@@ -12,6 +12,7 @@ Canvas {
     property string unit: ""
     property real reveal: 1               // 0..1 : cuánto de la línea se ve
 
+    Connections { target: Theme; function onModeChanged() { c.requestPaint() } }
     property bool animateOnChange: false  // true = la línea se redibuja con animación cada vez que cambian los datos
     onPointsChanged: { requestPaint(); if (animateOnChange) anim.restart() }
     onLineColorChanged: requestPaint()
@@ -28,7 +29,7 @@ Canvas {
         var L = compact ? 2 : 38, R = 6, T = 8, B = compact ? 2 : 22
         var w = width - L - R, h = height - T - B
         if (n < 2 || w <= 0 || h <= 0) {
-            ctx.fillStyle = "#8A97AD"; ctx.font = "13px sans-serif"
+            ctx.fillStyle = Theme.gray; ctx.font = "13px sans-serif"
             if (!compact) ctx.fillText("—", width / 2, height / 2)
             return
         }
@@ -43,7 +44,7 @@ Canvas {
         function Y(v) { return T + (1 - (v - lo) / (hi - lo)) * h }
 
         if (!compact) {                                    // rejilla y etiquetas
-            ctx.strokeStyle = "#2A3850"; ctx.fillStyle = "#8A97AD"; ctx.font = "11px sans-serif"; ctx.lineWidth = 1
+            ctx.strokeStyle = Theme.grayDark; ctx.fillStyle = Theme.gray; ctx.font = "11px sans-serif"; ctx.lineWidth = 1
             for (var g = 0; g <= 3; g++) {
                 var gy = T + g * h / 3
                 ctx.beginPath(); ctx.moveTo(L, gy); ctx.lineTo(width - R, gy); ctx.stroke()

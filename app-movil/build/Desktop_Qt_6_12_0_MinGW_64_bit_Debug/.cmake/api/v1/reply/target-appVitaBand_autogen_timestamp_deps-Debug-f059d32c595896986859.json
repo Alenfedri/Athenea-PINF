@@ -73,11 +73,11 @@
 		},
 		{
 			"backtrace" : 0,
-			"id" : "appVitaBand_qmlimportscan::@6890427a1f51a3e7e1df"
+			"id" : "generate_finalqtconf_appVitaBand::@6890427a1f51a3e7e1df"
 		},
 		{
 			"backtrace" : 0,
-			"id" : "generate_finalqtconf_appVitaBand::@6890427a1f51a3e7e1df"
+			"id" : "appVitaBand_qmlimportscan::@6890427a1f51a3e7e1df"
 		}
 	],
 	"folder" : 

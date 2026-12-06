@@ -22,17 +22,17 @@ Button {
         border.color: b.tint
         gradient: Gradient {
             orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: b.primary ? Theme.blue : "transparent" }
-            GradientStop { position: 1; color: b.primary ? Theme.cyan : "transparent" }
+            GradientStop { position: 0; color: b.primary ? Theme.gradA : "transparent" }
+            GradientStop { position: 1; color: b.primary ? Theme.gradB : "transparent" }
         }
     }
     contentItem: RowLayout {
         spacing: 8
         Item { Layout.fillWidth: true }
-        Icon { visible: b.iconName !== ""; name: b.iconName; size: 20; color: b.primary ? Theme.black : b.tint }
+        Icon { visible: b.iconName !== ""; name: b.iconName; size: 20; color: b.primary ? Theme.onAccent : b.tint }
         Text {
             text: b.text
-            color: b.primary ? Theme.black : b.tint
+            color: b.primary ? Theme.onAccent : b.tint
             font.pixelSize: Theme.fontBody; font.bold: true
         }
         Item { Layout.fillWidth: true }

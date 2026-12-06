@@ -206,6 +206,14 @@
                             "message": "Could not find signal \"accepted\"."
                         },
                         {
+                            "codegenResult": 2,
+                            "column": 39,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 39,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
                             "codegenResult": 0,
                             "column": 57,
                             "durationMicroseconds": 0,
@@ -215,7 +223,7 @@
                         },
                         {
                             "codegenResult": 2,
-                            "column": 66,
+                            "column": 69,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
                             "line": 39,

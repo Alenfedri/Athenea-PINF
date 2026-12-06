@@ -19,7 +19,7 @@ Item {
             VField { id: fMail; icon: "mail"; placeholderText: Lang.t("email"); Layout.fillWidth: true; inputMethodHints: Qt.ImhEmailCharactersOnly }
             VField { id: fPass; icon: "lock"; secret: true; placeholderText: Lang.t("password"); Layout.fillWidth: true }
             VField { id: fConf; icon: "lock"; secret: true; placeholderText: Lang.t("confirmPassword"); Layout.fillWidth: true }
-            Text { id: err; color: "#FF7B8A"; font.pixelSize: Theme.fontSmall + 1; visible: text !== ""; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            Text { id: err; color: Theme.danger; font.pixelSize: Theme.fontSmall + 1; visible: text !== ""; wrapMode: Text.Wrap; Layout.fillWidth: true }
             VButton {
                 text: Lang.t("createAccount"); iconName: "plus"; Layout.fillWidth: true
                 onClicked: {

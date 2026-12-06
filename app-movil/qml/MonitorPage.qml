@@ -37,9 +37,9 @@ Item {
             }
             // --- Aviso del microcontrolador (taquicardia, etc.) ---
             VCard {
-                Layout.fillWidth: true; accent: "#FF7B8A"; visible: ble.alert >= 0 && ble.alert <= 2 && ble.state === "connected"
+                Layout.fillWidth: true; accent: Theme.danger; visible: ble.alert >= 0 && ble.alert <= 2 && ble.state === "connected"
                 RowLayout { width: parent.width; spacing: 10
-                    Icon { name: "warning"; color: "#FF7B8A" }
+                    Icon { name: "warning"; color: Theme.danger }
                     Text { text: Lang.t("alert" + ble.alert); color: Theme.white; font.bold: true; font.pixelSize: Theme.fontBody; Layout.fillWidth: true }
                 }
             }
@@ -47,17 +47,28 @@ Item {
             Text { visible: ble.state === "connecting"; text: Lang.t("calibrating"); color: Theme.cyan; Layout.alignment: Qt.AlignHCenter }
 
             GridLayout {
-                Layout.fillWidth: true; columns: 2; columnSpacing: 12; rowSpacing: 12
+                Layout.fillWidth: true; columns: 1; columnSpacing: 24; rowSpacing: 12
                 VitalCard { Layout.fillWidth: true; Layout.preferredHeight: 170; delay: 0
                     label: Lang.t("heartRate"); unit: Lang.t("bpm"); icon: "heart"; accent: Theme.heart; value: ble.heartRate; pulse: true; history: page.hrH }
+            }
+
+            GridLayout {
+                Layout.fillWidth: true; columns: 2; columnSpacing: 12; rowSpacing: 12
                 VitalCard { Layout.fillWidth: true; Layout.preferredHeight: 170; delay: 100
                     label: Lang.t("respRate"); unit: Lang.t("rpm"); icon: "lungs"; accent: Theme.resp; value: ble.respRate; decimals: 1; history: page.rrH }
                 VitalCard { Layout.fillWidth: true; Layout.preferredHeight: 170; delay: 200
                     label: Lang.t("temperature"); unit: Lang.t("celsius"); icon: "thermo"; accent: Theme.temp; value: ble.temperature; decimals: 1; history: page.tH }
+
+            }
+
+            GridLayout {
+                Layout.fillWidth: true; columns: 1; columnSpacing: 24; rowSpacing: 12
                 VitalCard { Layout.fillWidth: true; Layout.preferredHeight: 170; delay: 300
                     label: Lang.t("activityLevel"); icon: "bolt"; accent: Theme.act; value: ble.activity <= 2 ? 1 : 0
                     textValue: ble.state === "connected" ? page.actText(ble.activity) : "" }
             }
+
+
             Text { text: Lang.t("infoOnly"); color: Theme.gray; font.pixelSize: 11; wrapMode: Text.Wrap; Layout.fillWidth: true }
         }
     }

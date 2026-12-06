@@ -62,8 +62,16 @@
                             "message": "Cannot access value for name Theme"
                         },
                         {
+                            "codegenResult": 2,
+                            "column": 18,
+                            "durationMicroseconds": 0,
+                            "functionName": "opacity",
+                            "line": 13,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
                             "codegenResult": 0,
-                            "column": 49,
+                            "column": 47,
                             "durationMicroseconds": 0,
                             "functionName": "loops",
                             "line": 14,
@@ -108,6 +116,14 @@
                             "functionName": "y",
                             "line": 22,
                             "message": ""
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 39,
+                            "durationMicroseconds": 0,
+                            "functionName": "opacity",
+                            "line": 22,
+                            "message": "Cannot access value for name Theme"
                         },
                         {
                             "codegenResult": 0,

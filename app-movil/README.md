@@ -36,6 +36,18 @@ dibuja el ECG, guarda un registro local (SQLite) y prepara un paquete JSON para 
 Servicio `12345678-1234-5678-1234-56789abcdef0` · Datos (NOTIFY) `…cdef1` · Control ECG (WRITE) `…cdef2`.
 Paquete: `ECG(int16) · FC×100 · FR×100 · Temp×100 (uint16) · Actividad(1B) · Aviso(1B) [· media FC×100]`, todo *little-endian*.
 
+## 3b. Temas de color (Ajustes → Tema)
+Cuatro temas, todos definidos en `qml/ThemeType.qml` (lista `palettes`). La elección se recuerda al cerrar la app.
+| Tema | Origen | Colores principales |
+|---|---|---|
+| Oscuro | Diseño original | negro azulado, azul `#2F7BFF`, cian `#22D3EE` |
+| Claro | Wireframe `vitaband_v2` | crema `#F8F5EE`, terracota `#9E472A`, verde salvia `#E3E7DC` |
+| Cardíaco | Wireframe, modo cardíaco | rojo suave `#FEE2E2`, acento `#E11D48` |
+| Respiración | Wireframe, modo respiración | azul pastel `#E0F2FE`, acento `#0284C7` |
+
+Con el tema **Claro** hay un interruptor *"Tinte según pestaña"*: como en el wireframe, la pestaña ECG se tiñe de rojo suave.
+Para añadir un tema: nueva entrada en `palettes` y una tarjeta más en la lista de `SettingsPage.qml`.
+
 ## 4. Cómo se conectan las pantallas
 ```
 LoginPage ──Registrarse──▶ RegisterPage

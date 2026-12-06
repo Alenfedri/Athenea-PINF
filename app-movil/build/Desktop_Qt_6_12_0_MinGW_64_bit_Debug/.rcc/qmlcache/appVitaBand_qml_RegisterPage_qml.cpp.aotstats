@@ -150,8 +150,16 @@
                             "message": "Could not find property \"placeholderText\"."
                         },
                         {
+                            "codegenResult": 2,
+                            "column": 36,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 22,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
                             "codegenResult": 0,
-                            "column": 93,
+                            "column": 96,
                             "durationMicroseconds": 0,
                             "functionName": "visible",
                             "line": 22,
@@ -159,7 +167,7 @@
                         },
                         {
                             "codegenResult": 0,
-                            "column": 116,
+                            "column": 119,
                             "durationMicroseconds": 0,
                             "functionName": "wrapMode",
                             "line": 22,
@@ -167,7 +175,7 @@
                         },
                         {
                             "codegenResult": 2,
-                            "column": 63,
+                            "column": 66,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
                             "line": 22,

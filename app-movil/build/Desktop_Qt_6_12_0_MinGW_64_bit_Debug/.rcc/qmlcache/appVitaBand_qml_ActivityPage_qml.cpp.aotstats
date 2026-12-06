@@ -8,7 +8,7 @@
                         {
                             "codegenResult": 2,
                             "column": 34,
-                            "durationMicroseconds": 4000,
+                            "durationMicroseconds": 0,
                             "functionName": "types",
                             "line": 10,
                             "message": "Cannot generate efficient code for storing an array in a non-sequence type"
@@ -203,7 +203,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 38,
-                            "message": "Cannot access value for name Theme"
+                            "message": "Cannot access value for name on"
                         },
                         {
                             "codegenResult": 0,
@@ -215,7 +215,7 @@
                         },
                         {
                             "codegenResult": 2,
-                            "column": 136,
+                            "column": 158,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
                             "line": 38,
@@ -336,10 +336,10 @@
                         {
                             "codegenResult": 2,
                             "column": 34,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 0,
                             "functionName": "onPaint",
-                            "line": 56,
-                            "message": "Cannot generate efficient code for call to untyped JavaScript function"
+                            "line": 57,
+                            "message": "Cannot access value for name Theme"
                         },
                         {
                             "codegenResult": 0,
@@ -366,11 +366,27 @@
                             "message": "Cannot access value for name db"
                         },
                         {
+                            "codegenResult": 2,
+                            "column": 47,
+                            "durationMicroseconds": 0,
+                            "functionName": "target",
+                            "line": 56,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 54,
+                            "durationMicroseconds": 0,
+                            "functionName": "onModeChanged",
+                            "line": 56,
+                            "message": ""
+                        },
+                        {
                             "codegenResult": 0,
                             "column": 48,
                             "durationMicroseconds": 0,
                             "functionName": "centerIn",
-                            "line": 60,
+                            "line": 61,
                             "message": ""
                         },
                         {
@@ -378,7 +394,7 @@
                             "column": 38,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 61,
+                            "line": 62,
                             "message": "Cannot access value for name Lang"
                         },
                         {
@@ -386,7 +402,7 @@
                             "column": 70,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 61,
+                            "line": 62,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -394,7 +410,7 @@
                             "column": 98,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
-                            "line": 61,
+                            "line": 62,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -402,7 +418,7 @@
                             "column": 140,
                             "durationMicroseconds": 0,
                             "functionName": "horizontalCenter",
-                            "line": 61,
+                            "line": 62,
                             "message": ""
                         },
                         {
@@ -410,7 +426,7 @@
                             "column": 38,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 62,
+                            "line": 63,
                             "message": "Cannot access value for name db"
                         },
                         {
@@ -418,7 +434,7 @@
                             "column": 75,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 62,
+                            "line": 63,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -426,7 +442,7 @@
                             "column": 151,
                             "durationMicroseconds": 0,
                             "functionName": "horizontalCenter",
-                            "line": 62,
+                            "line": 63,
                             "message": ""
                         },
                         {
@@ -434,7 +450,7 @@
                             "column": 38,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 63,
+                            "line": 64,
                             "message": "Cannot access value for name ble"
                         },
                         {
@@ -442,7 +458,7 @@
                             "column": 94,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 63,
+                            "line": 64,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -450,7 +466,7 @@
                             "column": 153,
                             "durationMicroseconds": 0,
                             "functionName": "horizontalCenter",
-                            "line": 63,
+                            "line": 64,
                             "message": ""
                         },
                         {
@@ -458,7 +474,7 @@
                             "column": 32,
                             "durationMicroseconds": 0,
                             "functionName": "visible",
-                            "line": 67,
+                            "line": 68,
                             "message": "Could not find property \"visible\"."
                         },
                         {
@@ -466,7 +482,7 @@
                             "column": 57,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 67,
+                            "line": 68,
                             "message": "Could not find property \"text\"."
                         },
                         {
@@ -474,7 +490,7 @@
                             "column": 34,
                             "durationMicroseconds": 0,
                             "functionName": "onClicked",
-                            "line": 68,
+                            "line": 69,
                             "message": "Could not find signal \"clicked\"."
                         },
                         {
@@ -482,7 +498,7 @@
                             "column": 48,
                             "durationMicroseconds": 0,
                             "functionName": "title",
-                            "line": 72,
+                            "line": 73,
                             "message": "Cannot access value for name Lang"
                         },
                         {
@@ -490,7 +506,7 @@
                             "column": 35,
                             "durationMicroseconds": 0,
                             "functionName": "model",
-                            "line": 73,
+                            "line": 74,
                             "message": ""
                         },
                         {
@@ -498,7 +514,7 @@
                             "column": 50,
                             "durationMicroseconds": 0,
                             "functionName": "width",
-                            "line": 74,
+                            "line": 75,
                             "message": ""
                         },
                         {
@@ -506,7 +522,7 @@
                             "column": 95,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 74,
+                            "line": 75,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -514,7 +530,7 @@
                             "column": 51,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 75,
+                            "line": 76,
                             "message": ""
                         },
                         {
@@ -522,7 +538,7 @@
                             "column": 46,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 77,
+                            "line": 78,
                             "message": "Cannot access value for name Lang"
                         },
                         {
@@ -530,7 +546,7 @@
                             "column": 77,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 77,
+                            "line": 78,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -538,7 +554,7 @@
                             "column": 46,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 78,
+                            "line": 79,
                             "message": "Cannot access value for name modelData"
                         },
                         {
@@ -546,7 +562,7 @@
                             "column": 115,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 78,
+                            "line": 79,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -554,7 +570,7 @@
                             "column": 143,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
-                            "line": 78,
+                            "line": 79,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -562,7 +578,7 @@
                             "column": 42,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 80,
+                            "line": 81,
                             "message": "Cannot access value for name page"
                         },
                         {
@@ -570,7 +586,7 @@
                             "column": 79,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 80,
+                            "line": 81,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -578,7 +594,7 @@
                             "column": 107,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
-                            "line": 80,
+                            "line": 81,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -586,7 +602,7 @@
                             "column": 42,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 81,
+                            "line": 82,
                             "message": "Cannot access value for name page"
                         },
                         {
@@ -594,7 +610,7 @@
                             "column": 99,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 81,
+                            "line": 82,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -602,7 +618,7 @@
                             "column": 128,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
-                            "line": 81,
+                            "line": 82,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -610,7 +626,7 @@
                             "column": 55,
                             "durationMicroseconds": 0,
                             "functionName": "width",
-                            "line": 90,
+                            "line": 91,
                             "message": "Could not find property \"width\"."
                         },
                         {
@@ -618,7 +634,7 @@
                             "column": 40,
                             "durationMicroseconds": 0,
                             "functionName": "centerIn",
-                            "line": 90,
+                            "line": 91,
                             "message": "Could not find property \"centerIn\"."
                         },
                         {
@@ -626,15 +642,23 @@
                             "column": 97,
                             "durationMicroseconds": 0,
                             "functionName": "type",
-                            "line": 92,
+                            "line": 93,
                             "message": ""
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 43,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 95,
+                            "message": "Cannot access value for name Theme"
                         },
                         {
                             "codegenResult": 2,
                             "column": 41,
                             "durationMicroseconds": 0,
                             "functionName": "radius",
-                            "line": 95,
+                            "line": 96,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -642,7 +666,7 @@
                             "column": 62,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 95,
+                            "line": 96,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -650,7 +674,7 @@
                             "column": 91,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 95,
+                            "line": 96,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -658,7 +682,7 @@
                             "column": 26,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 97,
+                            "line": 98,
                             "message": "Cannot access value for name Lang"
                         },
                         {
@@ -666,7 +690,7 @@
                             "column": 99,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 97,
+                            "line": 98,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -674,7 +698,7 @@
                             "column": 145,
                             "durationMicroseconds": 0,
                             "functionName": "pixelSize",
-                            "line": 97,
+                            "line": 98,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -682,7 +706,7 @@
                             "column": 26,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 98,
+                            "line": 99,
                             "message": "Cannot access value for name Lang"
                         },
                         {
@@ -690,7 +714,7 @@
                             "column": 98,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 98,
+                            "line": 99,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -698,7 +722,7 @@
                             "column": 30,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 100,
+                            "line": 101,
                             "message": "Cannot access value for name Lang"
                         },
                         {
@@ -706,22 +730,6 @@
                             "column": 80,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 100,
-                            "message": "Cannot access value for name Theme"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 30,
-                            "durationMicroseconds": 0,
-                            "functionName": "text",
-                            "line": 101,
-                            "message": "Cannot access value for name page"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 90,
-                            "durationMicroseconds": 0,
-                            "functionName": "color",
                             "line": 101,
                             "message": "Cannot access value for name Theme"
                         },
@@ -731,11 +739,11 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 102,
-                            "message": "Cannot access value for name Lang"
+                            "message": "Cannot access value for name page"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 52,
+                            "column": 90,
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 102,
@@ -747,11 +755,11 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 103,
-                            "message": "Cannot access value for name page"
+                            "message": "Cannot access value for name Lang"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 90,
+                            "column": 52,
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 103,
@@ -763,11 +771,11 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 104,
-                            "message": "Cannot access value for name Lang"
+                            "message": "Cannot access value for name page"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 52,
+                            "column": 90,
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 104,
@@ -779,11 +787,11 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 105,
-                            "message": "Cannot access value for name page"
+                            "message": "Cannot access value for name Lang"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 90,
+                            "column": 52,
                             "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 105,
@@ -795,6 +803,22 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 106,
+                            "message": "Cannot access value for name page"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 90,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 106,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 30,
+                            "durationMicroseconds": 0,
+                            "functionName": "text",
+                            "line": 107,
                             "message": "Cannot access value for name Lang"
                         },
                         {
@@ -802,7 +826,7 @@
                             "column": 57,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 106,
+                            "line": 107,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -810,7 +834,7 @@
                             "column": 30,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 107,
+                            "line": 108,
                             "message": "Cannot access value for name page"
                         },
                         {
@@ -818,7 +842,7 @@
                             "column": 90,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 107,
+                            "line": 108,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -826,7 +850,7 @@
                             "column": 86,
                             "durationMicroseconds": 0,
                             "functionName": "points",
-                            "line": 109,
+                            "line": 110,
                             "message": "Cannot access value for name page"
                         },
                         {
@@ -834,7 +858,7 @@
                             "column": 114,
                             "durationMicroseconds": 0,
                             "functionName": "lineColor",
-                            "line": 109,
+                            "line": 110,
                             "message": "Cannot access value for name Theme"
                         },
                         {
@@ -842,7 +866,7 @@
                             "column": 29,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 110,
+                            "line": 111,
                             "message": "Could not find property \"text\"."
                         },
                         {
@@ -850,7 +874,7 @@
                             "column": 81,
                             "durationMicroseconds": 0,
                             "functionName": "onClicked",
-                            "line": 110,
+                            "line": 111,
                             "message": "Could not find signal \"clicked\"."
                         }
                     ],

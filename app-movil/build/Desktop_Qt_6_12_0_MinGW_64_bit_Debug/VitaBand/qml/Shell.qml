@@ -11,6 +11,16 @@ Item {
     property int current: 0
     GradientBg { anchors.fill: parent }
 
+    // Con el tema Claro y la opción "Tinte según pestaña" activa, la pestaña ECG se tiñe de
+    // rojo suave (modo cardíaco del wireframe). En las demás pestañas vuelve al tema elegido.
+    function updateContextTheme() {
+        Theme.override = (Theme.contextual && Theme.userMode === "light" && current === 1) ? "cardiac" : ""
+    }
+    onCurrentChanged: updateContextTheme()
+    Connections { target: Theme; function onUserModeChanged() { shell.updateContextTheme() }
+                                 function onContextualChanged() { shell.updateContextTheme() } }
+    Component.onDestruction: Theme.override = ""
+
     // ---------- Barra superior ----------
     Item {
         id: top
@@ -30,7 +40,7 @@ Item {
                 color: Theme.surface; border.width: 1
                 border.color: ble.state === "connected" ? Theme.cyan : Theme.grayDark
                 RowLayout { id: chip; anchors.centerIn: parent; spacing: 8
-                    StatusDot { color: ble.state === "connected" ? Theme.cyan : (ble.state === "error" ? "#FF7B8A" : Theme.gray)
+                    StatusDot { color: ble.state === "connected" ? Theme.cyan : (ble.state === "error" ? Theme.danger : Theme.gray)
                                 pulsing: ble.state === "connected" || ble.state === "scanning" || ble.state === "connecting" }
                     Text { text: Lang.t(ble.state); color: Theme.white; font.pixelSize: Theme.fontSmall }
                 }
@@ -57,7 +67,7 @@ Item {
     Rectangle {
         id: tabs
         anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-        height: 68; color: Theme.black
+        height: 68; color: Theme.barBg
         Rectangle { width: parent.width; height: 1; color: Theme.grayDark }
         // La "píldora" cian que se desliza bajo la pestaña activa
         Rectangle {

@@ -63,10 +63,50 @@
                         },
                         {
                             "codegenResult": 2,
+                            "column": 38,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 51,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 23,
+                            "durationMicroseconds": 0,
+                            "functionName": "fill",
+                            "line": 51,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 112,
+                            "durationMicroseconds": 0,
+                            "functionName": "type",
+                            "line": 52,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 27,
+                            "durationMicroseconds": 0,
+                            "functionName": "target",
+                            "line": 54,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 34,
+                            "durationMicroseconds": 0,
+                            "functionName": "onModeChanged",
+                            "line": 54,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 2,
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "onCompleted",
-                            "line": 49,
+                            "line": 58,
                             "message": "Cannot access value for name Nav"
                         },
                         {
@@ -74,7 +114,7 @@
                             "column": 17,
                             "durationMicroseconds": 0,
                             "functionName": "target",
-                            "line": 59,
+                            "line": 68,
                             "message": "Cannot access value for name ble"
                         },
                         {
@@ -82,7 +122,7 @@
                             "column": 9,
                             "durationMicroseconds": 0,
                             "functionName": "onUnexpectedDisconnect",
-                            "line": 60,
+                            "line": 69,
                             "message": "Cannot access value for name Nav"
                         }
                     ],

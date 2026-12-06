@@ -559,6 +559,14 @@
                         },
                         {
                             "codegenResult": 2,
+                            "column": 43,
+                            "durationMicroseconds": 0,
+                            "functionName": "color",
+                            "line": 77,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
+                            "codegenResult": 2,
                             "column": 41,
                             "durationMicroseconds": 0,
                             "functionName": "radius",

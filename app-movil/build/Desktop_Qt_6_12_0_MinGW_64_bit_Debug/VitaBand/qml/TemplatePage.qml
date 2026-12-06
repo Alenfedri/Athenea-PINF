@@ -28,7 +28,7 @@ Item {
 
             // [PESTAÑAS] segmentadas, con indicador deslizante
             Rectangle { Layout.fillWidth: true; height: 46; radius: 23; color: Theme.surface; border.color: Theme.grayDark
-                Rectangle { width: parent.width / 3 - 6; height: 38; radius: 19; y: 4; x: page.tab * parent.width / 3 + 3; color: Theme.blue
+                Rectangle { width: parent.width / 3 - 6; height: 38; radius: 19; y: 4; x: page.tab * parent.width / 3 + 3; color: Theme.surface2
                             Behavior on x { NumberAnimation { duration: 250; easing.type: Easing.OutBack } } }
                 Row { anchors.fill: parent
                     Repeater { model: ["A", "B", "C"]
@@ -74,7 +74,7 @@ Item {
     // [VENTANA EMERGENTE]
     Popup { id: popup; modal: true; anchors.centerIn: parent; width: parent.width - 60; padding: 20
         enter: Transition { NumberAnimation { property: "scale"; from: 0.8; to: 1; duration: 220; easing.type: Easing.OutBack } }
-        Overlay.modal: Rectangle { color: "#CC050A14" }
+        Overlay.modal: Rectangle { color: Theme.overlay }
         background: Rectangle { radius: Theme.radius; color: Theme.surface; border.color: Theme.cyan }
         contentItem: ColumnLayout { spacing: 12
             Text { text: Lang.t("tplHello"); color: Theme.white; font.bold: true; font.pixelSize: Theme.fontTitle - 4 }

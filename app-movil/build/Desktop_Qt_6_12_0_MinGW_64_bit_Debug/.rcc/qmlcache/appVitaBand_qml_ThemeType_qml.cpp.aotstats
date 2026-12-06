@@ -6,20 +6,276 @@
                 {
                     "entries": [
                         {
-                            "codegenResult": 0,
+                            "codegenResult": 2,
+                            "column": 40,
+                            "durationMicroseconds": 0,
+                            "functionName": "userMode",
+                            "line": 26,
+                            "message": "Cannot load property mode from ThemeType::store with type QQmlSettings."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 40,
+                            "durationMicroseconds": 0,
+                            "functionName": "contextual",
+                            "line": 27,
+                            "message": "Cannot load property contextual from ThemeType::store with type QQmlSettings."
+                        },
+                        {
+                            "codegenResult": 2,
                             "column": 36,
                             "durationMicroseconds": 0,
-                            "functionName": "heart",
-                            "line": 27,
-                            "message": ""
+                            "functionName": "mode",
+                            "line": 29,
+                            "message": "Cannot load property mode from ThemeType::store with type QQmlSettings."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 5,
+                            "durationMicroseconds": 0,
+                            "functionName": "setMode",
+                            "line": 30,
+                            "message": "Functions without type annotations won't be compiled"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 5,
+                            "durationMicroseconds": 0,
+                            "functionName": "setContextual",
+                            "line": 31,
+                            "message": "Functions without type annotations won't be compiled"
                         },
                         {
                             "codegenResult": 0,
+                            "column": 37,
+                            "durationMicroseconds": 2000,
+                            "functionName": "palettes",
+                            "line": 34,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 30,
+                            "durationMicroseconds": 0,
+                            "functionName": "p",
+                            "line": 40,
+                            "message": "Cannot load property dark from ThemeType::palettes with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 33,
+                            "durationMicroseconds": 0,
+                            "functionName": "bg",
+                            "line": 43,
+                            "message": "Cannot load property bg from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 38,
+                            "durationMicroseconds": 0,
+                            "functionName": "surface",
+                            "line": 44,
+                            "message": "Cannot load property surface from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 39,
+                            "durationMicroseconds": 0,
+                            "functionName": "surface2",
+                            "line": 45,
+                            "message": "Cannot load property surface2 from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
+                            "functionName": "glow",
+                            "line": 46,
+                            "message": "Cannot load property glow from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
+                            "functionName": "blue",
+                            "line": 47,
+                            "message": "Cannot load property blue from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
+                            "functionName": "cyan",
+                            "line": 48,
+                            "message": "Cannot load property cyan from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
+                            "functionName": "gray",
+                            "line": 49,
+                            "message": "Cannot load property gray from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 39,
+                            "durationMicroseconds": 0,
+                            "functionName": "grayDark",
+                            "line": 50,
+                            "message": "Cannot load property grayDark from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
+                            "functionName": "text",
+                            "line": 51,
+                            "message": "Cannot load property text from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 39,
+                            "durationMicroseconds": 0,
+                            "functionName": "onAccent",
+                            "line": 52,
+                            "message": "Cannot load property onAccent from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
                             "column": 36,
                             "durationMicroseconds": 0,
+                            "functionName": "barBg",
+                            "line": 53,
+                            "message": "Cannot load property barBg from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 36,
+                            "durationMicroseconds": 0,
+                            "functionName": "ecgBg",
+                            "line": 54,
+                            "message": "Cannot load property ecgBg from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 38,
+                            "durationMicroseconds": 0,
+                            "functionName": "ecgGrid",
+                            "line": 55,
+                            "message": "Cannot load property ecgGrid from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 38,
+                            "durationMicroseconds": 0,
+                            "functionName": "ecgLine",
+                            "line": 56,
+                            "message": "Cannot load property ecgLine from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 37,
+                            "durationMicroseconds": 0,
+                            "functionName": "danger",
+                            "line": 57,
+                            "message": "Cannot load property danger from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 38,
+                            "durationMicroseconds": 0,
+                            "functionName": "overlay",
+                            "line": 58,
+                            "message": "Cannot load property overlay from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 36,
+                            "durationMicroseconds": 0,
+                            "functionName": "gradA",
+                            "line": 59,
+                            "message": "Cannot load property gradA from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 36,
+                            "durationMicroseconds": 0,
+                            "functionName": "gradB",
+                            "line": 60,
+                            "message": "Cannot load property gradB from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 36,
+                            "durationMicroseconds": 0,
+                            "functionName": "heart",
+                            "line": 61,
+                            "message": "Cannot load property heart from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
                             "functionName": "resp",
-                            "line": 28,
-                            "message": ""
+                            "line": 62,
+                            "message": "Cannot load property resp from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
+                            "functionName": "temp",
+                            "line": 63,
+                            "message": "Cannot load property temp from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 34,
+                            "durationMicroseconds": 0,
+                            "functionName": "act",
+                            "line": 64,
+                            "message": "Cannot load property act from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 36,
+                            "durationMicroseconds": 0,
+                            "functionName": "white",
+                            "line": 66,
+                            "message": "Cannot load property text from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 36,
+                            "durationMicroseconds": 0,
+                            "functionName": "black",
+                            "line": 67,
+                            "message": "Cannot load property barBg from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 35,
+                            "durationMicroseconds": 0,
+                            "functionName": "navy",
+                            "line": 68,
+                            "message": "Cannot load property glow from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 41,
+                            "durationMicroseconds": 0,
+                            "functionName": "glowOpacity",
+                            "line": 69,
+                            "message": "Cannot load property glowOpacity from ThemeType::p with type QVariant."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 42,
+                            "durationMicroseconds": 0,
+                            "functionName": "wavesOpacity",
+                            "line": 70,
+                            "message": "Cannot load property wavesOpacity from ThemeType::p with type QVariant."
                         }
                     ],
                     "filePath": "C:/Users/Propietario/Desktop/Athenea-PINF/app-movil/qml/ThemeType.qml"

@@ -33,9 +33,9 @@ Item {
                         delegate: Rectangle {
                             height: 38; width: chipTxt.implicitWidth + 28; radius: 19
                             property bool on: page.selected === modelData
-                            color: on ? Theme.blue : Theme.surface; border.width: 1; border.color: on ? Theme.cyan : Theme.grayDark
+                            color: on ? Theme.cyan : Theme.surface; border.width: 1; border.color: on ? Theme.cyan : Theme.grayDark
                             Behavior on color { ColorAnimation { duration: 180 } }
-                            Text { id: chipTxt; anchors.centerIn: parent; text: Lang.t(modelData); color: Theme.white; font.pixelSize: Theme.fontSmall + 1 }
+                            Text { id: chipTxt; anchors.centerIn: parent; text: Lang.t(modelData); color: on ? Theme.onAccent : Theme.white; font.pixelSize: Theme.fontSmall + 1 }
                             MouseArea { anchors.fill: parent; onClicked: page.selected = modelData }
                         }
                     }
@@ -53,9 +53,10 @@ Item {
                         property real angle: 0
                         NumberAnimation on angle { from: 0; to: 6.2832; duration: 3000; loops: Animation.Infinite; running: db.activityActive }
                         onAngleChanged: requestPaint()
+                        Connections { target: Theme; function onModeChanged() { ring.requestPaint() } }
                         onPaint: { var c = getContext("2d"); c.reset(); c.lineWidth = 8; c.lineCap = "round"
-                            c.strokeStyle = "#2A3850"; c.beginPath(); c.arc(110, 110, 98, 0, 6.2832); c.stroke()
-                            c.strokeStyle = "#22D3EE"; c.beginPath(); c.arc(110, 110, 98, angle, angle + 1.6); c.stroke() }
+                            c.strokeStyle = Theme.grayDark; c.beginPath(); c.arc(110, 110, 98, 0, 6.2832); c.stroke()
+                            c.strokeStyle = Theme.cyan; c.beginPath(); c.arc(110, 110, 98, angle, angle + 1.6); c.stroke() }
                     }
                     Column { anchors.centerIn: parent; spacing: 4
                         Text { text: Lang.t(db.activityType); color: Theme.cyan; font.pixelSize: Theme.fontBody; anchors.horizontalCenter: parent.horizontalCenter }
@@ -91,7 +92,7 @@ Item {
         enter: Transition { ParallelAnimation {
             NumberAnimation { property: "scale"; from: 0.85; to: 1; duration: 250; easing.type: Easing.OutBack }
             NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 200 } } }
-        Overlay.modal: Rectangle { color: "#CC050A14" }
+        Overlay.modal: Rectangle { color: Theme.overlay }
         background: Rectangle { radius: Theme.radius; color: Theme.surface; border.color: Theme.cyan; border.width: 1 }
         contentItem: ColumnLayout { spacing: 12
             Text { text: Lang.t("summary") + " · " + Lang.t(page.summary.type || "other"); color: Theme.white; font.bold: true; font.pixelSize: Theme.fontTitle - 4 }

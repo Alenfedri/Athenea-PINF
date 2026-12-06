@@ -44,6 +44,15 @@ ApplicationWindow {
     Component { id: settingsPage;   SettingsPage {} }
     Component { id: templatePage;   TemplatePage {} }
 
+    // Fundido al cambiar de tema: una capa del color nuevo aparece y se desvanece
+    // (para que el cambio no sea un parpadeo brusco). No bloquea los toques.
+    Rectangle {
+        id: themeFade
+        anchors.fill: parent; color: Theme.bg; opacity: 0; z: 90
+        NumberAnimation on opacity { id: fadeAnim; running: false; from: 1; to: 0; duration: 450; easing.type: Easing.OutCubic }
+    }
+    Connections { target: Theme; function onModeChanged() { fadeAnim.restart() } }
+
     Toast { id: toast }
 
     Component.onCompleted: {

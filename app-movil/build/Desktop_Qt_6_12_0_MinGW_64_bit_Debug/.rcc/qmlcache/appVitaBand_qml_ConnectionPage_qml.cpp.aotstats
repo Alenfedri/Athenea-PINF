@@ -231,7 +231,7 @@
                         },
                         {
                             "codegenResult": 2,
-                            "column": 140,
+                            "column": 143,
                             "durationMicroseconds": 0,
                             "functionName": "pulsing",
                             "line": 42,
@@ -359,7 +359,15 @@
                         },
                         {
                             "codegenResult": 2,
-                            "column": 173,
+                            "column": 127,
+                            "durationMicroseconds": 0,
+                            "functionName": "tint",
+                            "line": 54,
+                            "message": "Cannot access value for name Theme"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 176,
                             "durationMicroseconds": 0,
                             "functionName": "onClicked",
                             "line": 54,

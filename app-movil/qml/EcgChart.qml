@@ -19,13 +19,14 @@ Canvas {
             c.pos = (c.pos + 1) % c.size      // avanza el "cursor" y vuelve al inicio al llegar al final
         }
     }
+    Connections { target: Theme; function onModeChanged() { c.requestPaint() } }
     Timer { interval: 33; running: c.visible; repeat: true; onTriggered: c.requestPaint() }   // ~30 fotogramas/s
 
     onPaint: {
         var ctx = getContext("2d"); ctx.reset()
         var w = width, h = height
         // cuadrícula tipo papel de ECG
-        ctx.strokeStyle = "#14264A"; ctx.lineWidth = 1
+        ctx.strokeStyle = Theme.ecgGrid; ctx.lineWidth = 1
         for (var x = 0; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke() }
         for (var y = 0; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke() }
         // rango de la señal
@@ -39,7 +40,7 @@ Canvas {
         // línea con brillo
         ctx.lineJoin = "round"; ctx.lineCap = "round"
         for (var pass = 0; pass < 2; pass++) {
-            ctx.strokeStyle = pass === 0 ? "rgba(34,211,238,0.25)" : "#22D3EE"
+            ctx.strokeStyle = pass === 0 ? Qt.rgba(Theme.ecgLine.r, Theme.ecgLine.g, Theme.ecgLine.b, 0.25) : Theme.ecgLine
             ctx.lineWidth = pass === 0 ? 7 : 2.2
             ctx.beginPath(); var started = false
             for (var k = 0; k < size; k++) {
@@ -51,6 +52,6 @@ Canvas {
             ctx.stroke()
         }
         // cursor
-        if (active) { ctx.fillStyle = "#F4F8FF"; ctx.beginPath(); ctx.arc(X(pos), Y(buf[(pos + size - 1) % size] || mn), 4, 0, 6.3); ctx.fill() }
+        if (active) { ctx.fillStyle = Theme.white; ctx.beginPath(); ctx.arc(X(pos), Y(buf[(pos + size - 1) % size] || mn), 4, 0, 6.3); ctx.fill() }
     }
 }

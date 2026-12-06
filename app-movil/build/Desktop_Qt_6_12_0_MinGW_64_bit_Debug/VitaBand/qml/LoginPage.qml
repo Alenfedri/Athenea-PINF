@@ -36,7 +36,7 @@ Item {
         VField { id: pass; icon: "lock"; secret: true; placeholderText: Lang.t("password"); Layout.fillWidth: true; onAccepted: doLogin() }
 
         Text {                                          // mensaje de error con temblor
-            id: err; text: ""; color: "#FF7B8A"; font.pixelSize: Theme.fontSmall + 1
+            id: err; text: ""; color: Theme.danger; font.pixelSize: Theme.fontSmall + 1
             Layout.alignment: Qt.AlignHCenter; visible: text !== ""
             transform: Translate { id: shake }
             SequentialAnimation { id: shakeAnim

@@ -28,12 +28,12 @@
 			"add_dependencies",
 			"_qt_internal_qml_copy_files_to_build_dir",
 			"_qt_internal_write_deferred_qmlls_build_ini_file",
+			"_qt_internal_write_qmldir_part",
 			"_qt_internal_scan_qml_imports",
 			"_qt_internal_generate_deploy_qml_imports_script",
 			"cmake_language",
 			"_qt_internal_finalize_executable",
 			"qt6_finalize_target",
-			"_qt_internal_write_qmldir_part",
 			"add_compile_definitions",
 			"project",
 			"target_include_directories",
@@ -70,8 +70,8 @@
 			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Gui/Qt6GuiTargets.cmake",
 			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake",
 			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:1189:EVAL",
-			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:881:EVAL",
 			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:1246:EVAL",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:881:EVAL",
 			"build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake",
 			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6/QtPublicWindowsHelpers.cmake"
 		],
@@ -368,44 +368,8 @@
 				"parent" : 51
 			},
 			{
-				"command" : 19,
-				"file" : 19,
-				"line" : 1,
-				"parent" : 48
-			},
-			{
-				"command" : 18,
-				"file" : 0,
-				"line" : 915,
-				"parent" : 53
-			},
-			{
-				"command" : 17,
-				"file" : 0,
-				"line" : 832,
-				"parent" : 54
-			},
-			{
-				"command" : 16,
-				"file" : 0,
-				"line" : 832,
-				"parent" : 55
-			},
-			{
 				"command" : 15,
-				"file" : 5,
-				"line" : 5126,
-				"parent" : 56
-			},
-			{
-				"command" : 12,
-				"file" : 5,
-				"line" : 4911,
-				"parent" : 57
-			},
-			{
-				"command" : 20,
-				"file" : 20,
+				"file" : 19,
 				"line" : 2,
 				"parent" : 48
 			},
@@ -413,6 +377,42 @@
 				"command" : 12,
 				"file" : 5,
 				"line" : 312,
+				"parent" : 53
+			},
+			{
+				"command" : 20,
+				"file" : 20,
+				"line" : 1,
+				"parent" : 48
+			},
+			{
+				"command" : 19,
+				"file" : 0,
+				"line" : 915,
+				"parent" : 55
+			},
+			{
+				"command" : 18,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 56
+			},
+			{
+				"command" : 17,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 57
+			},
+			{
+				"command" : 16,
+				"file" : 5,
+				"line" : 5126,
+				"parent" : 58
+			},
+			{
+				"command" : 12,
+				"file" : 5,
+				"line" : 4911,
 				"parent" : 59
 			},
 			{
@@ -927,7 +927,7 @@
 				"command" : 33,
 				"file" : 0,
 				"line" : 906,
-				"parent" : 53
+				"parent" : 55
 			},
 			{
 				"command" : 25,
@@ -939,7 +939,7 @@
 				"command" : 34,
 				"file" : 0,
 				"line" : 849,
-				"parent" : 54
+				"parent" : 56
 			},
 			{
 				"command" : 25,
@@ -1354,27 +1354,27 @@
 			"id" : "appVitaBand_copy_qml::@6890427a1f51a3e7e1df"
 		},
 		{
-			"id" : "appVitaBand_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
-		},
-		{
 			"backtrace" : 50,
 			"id" : "generate_qmlls_build_ini_file::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 0,
+			"id" : "appVitaBand_autogen::@6890427a1f51a3e7e1df"
 		},
 		{
 			"backtrace" : 52,
 			"id" : "appVitaBand_copy_res::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 58,
-			"id" : "appVitaBand_qmlimportscan::@6890427a1f51a3e7e1df"
+			"id" : "appVitaBand_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 60,
+			"backtrace" : 54,
 			"id" : "generate_finalqtconf_appVitaBand::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 0,
-			"id" : "appVitaBand_autogen::@6890427a1f51a3e7e1df"
+			"backtrace" : 60,
+			"id" : "appVitaBand_qmlimportscan::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "appVitaBand::@6890427a1f51a3e7e1df",

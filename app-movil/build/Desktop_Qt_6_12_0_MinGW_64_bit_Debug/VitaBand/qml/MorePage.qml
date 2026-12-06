@@ -27,13 +27,13 @@ Item {
                         Icon { name: modelData.icon; color: Theme.cyan; size: 26 }
                         Text { text: Lang.t(modelData.key); color: Theme.white; font.pixelSize: Theme.fontBody; Layout.fillWidth: true }
                         // Globo con los registros pendientes, solo en "Sincronización"
-                        Rectangle { visible: modelData.page === "sync" && db.pendingCount > 0; radius: 11; height: 22; width: Math.max(22, bt.implicitWidth + 12); color: Theme.blue
-                            Text { id: bt; anchors.centerIn: parent; text: db.pendingCount; color: Theme.white; font.pixelSize: 11; font.bold: true } }
+                        Rectangle { visible: modelData.page === "sync" && db.pendingCount > 0; radius: 11; height: 22; width: Math.max(22, bt.implicitWidth + 12); color: Theme.cyan
+                            Text { id: bt; anchors.centerIn: parent; text: db.pendingCount; color: Theme.onAccent; font.pixelSize: 11; font.bold: true } }
                         Icon { name: "back"; rotation: 180; color: Theme.gray; size: 18 }
                     }
                 }
             }
-            VButton { text: Lang.t("logout"); iconName: "logout"; primary: false; tint: "#FF7B8A"; Layout.fillWidth: true; Layout.topMargin: 10
+            VButton { text: Lang.t("logout"); iconName: "logout"; primary: false; tint: Theme.danger; Layout.fillWidth: true; Layout.topMargin: 10
                       onClicked: { db.logout(); Nav.goRoot("login") } }
         }
     }

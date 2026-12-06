@@ -49,12 +49,12 @@ bool DatabaseManager::exec(const QString &sql, const QVariantList &args)
 {
     QSqlQuery q(m_db);
     q.prepare(sql);
-    for (const auto &a : args) q.addBindValue(a);   //los "?" del SQL se rellenan con args
+    for (const auto &a : args) q.addBindValue(a);   // los "?" del SQL se rellenan con args
     if (!q.exec()) { qWarning() << "SQL:" << q.lastError().text() << sql; return false; }
     return true;
 }
 
-// Las tablas de mierda. Solo se crean si aún no existen.
+// Los "cajones" (tablas). Solo se crean si aún no existen.
 void DatabaseManager::createTables()
 {
     exec("CREATE TABLE IF NOT EXISTS users ("
