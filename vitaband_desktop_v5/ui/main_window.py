@@ -760,6 +760,8 @@ class MainWindow(QMainWindow):
     def _alternar_latido(self, activo: bool) -> None:
         self.pitido.silenciado = not activo
         self._sync_latidos()
+        if activo:
+            self.pitido.confirmar()                              # pitido de confirmación: el usuario comprueba el audio
         self.btn_latido.setText("Sonido de latido: activado" if activo else "Sonido de latido: silenciado")
 
     @Slot(int)
@@ -931,10 +933,26 @@ class MainWindow(QMainWindow):
 
     @Slot()
     def _finalizar_sesion(self) -> None:
-        if self.vm.finalizar_sesion():
-            self.statusBar().showMessage("Sesión finalizada · midiendo tu recuperación (2 min). Quédate quieto y respira.", 8000)
-        else:
-            self.statusBar().showMessage("Aún no hay suficientes datos de pulso para medir la recuperación.", 5000)
+        """Cierre real: detiene guía y pitido, guarda la sesión en SQLite, refresca pestañas y muestra el resumen."""
+        plan_id = self.panel_plan._en_curso
+        r = self.vm.finalizar_y_guardar(self.combo_disc_directo.currentData() or None)
+        if r is None:
+            self.statusBar().showMessage("No hay una sesión activa con datos que guardar.", 5000)
+            return
+        self.panel_ejecucion.detener()                                # cuenta atrás del plan
+        self.btn_latido.setChecked(False)                            # sin pitido de pulso
+        if plan_id is not None:
+            self.panel_plan.marcar_completada(plan_id)
+        self.vm._ecg_buffer.clear()
+        self.curva_ecg.setData([], [])                               # curvas limpias; cronómetro a 00:00 por el VM
+        self.statusBar().showMessage("Sesión guardada · midiendo tu recuperación (2 min). Quédate quieto y respira.", 8000)
+        from ui.dialogo_resumen_sesion import DialogoResumenSesion
+        dlg = DialogoResumenSesion(r, self)
+        dlg.exec()
+        if dlg.ver_actividades:
+            self.pestanas.setCurrentWidget(self.vista_actividades)
+            self.vista_actividades.actualizar()
+            self.vista_actividades._seleccionar([r["id"]])
 
     @Slot(object)
     def _hrr_medido(self, h) -> None:

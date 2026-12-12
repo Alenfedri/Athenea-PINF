@@ -10,10 +10,10 @@ from PySide6.QtWidgets import QFrame, QLabel, QVBoxLayout, QWidget
 class Llama(QWidget):
     """Llama de ~64x64 px: degradado ámbar→naranja si hay racha, gris apagado si es 0."""
 
-    def __init__(self, encendida: bool = False, parent=None):
+    def __init__(self, encendida: bool = False, parent=None, lado: int = 30):
         super().__init__(parent)
         self.encendida = encendida
-        self.setFixedSize(64, 64)
+        self.setFixedSize(lado, lado)
 
     def set_encendida(self, v: bool) -> None:
         if v != self.encendida:
@@ -55,9 +55,12 @@ class WidgetRacha(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("widgetRacha")
+        self.setFixedWidth(150)                                   # compacto: ~130–160 px
         capa = QVBoxLayout(self)
+        capa.setContentsMargins(6, 6, 6, 6)
+        capa.setSpacing(0)
         capa.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.llama = Llama()
+        self.llama = Llama(lado=30)
         capa.addWidget(self.llama, 0, Qt.AlignmentFlag.AlignHCenter)
         self.lbl_numero = QLabel("0")
         self.lbl_numero.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -73,6 +76,6 @@ class WidgetRacha(QFrame):
         self.llama.set_encendida(dias > 0)
         color = "#FF9500" if dias > 0 else "#6B7280"
         self.lbl_numero.setText(str(dias))
-        self.lbl_numero.setStyleSheet(f"font-size:34px; font-weight:bold; color:{color};")
+        self.lbl_numero.setStyleSheet(f"font-size:17pt; font-weight:bold; color:{color};")
         self.lbl_texto.setText("Día de racha" if dias == 1 else "Días de racha")
-        self.lbl_texto.setStyleSheet("font-size:13px;")
+        self.lbl_texto.setStyleSheet("font-size:9pt;")

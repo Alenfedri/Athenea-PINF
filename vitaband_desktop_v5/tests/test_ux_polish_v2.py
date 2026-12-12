@@ -224,3 +224,27 @@ class TestCargarEnTiempoReal(unittest.TestCase):
         self.assertIn("Bloque 1/6", v.panel_ejecucion.lbl_bloque.text())
         self.assertTrue(v.panel_ejecucion.isVisible())
         v.close()
+
+
+class TestFinalizarSesion(unittest.TestCase):
+    def test_sin_sesion_no_guarda_y_con_sesion_guarda_y_resume(self):
+        from unittest import mock
+        vm, repo = _vm()
+        v = MainWindow(vm, "Ana"); v.show()
+        n0 = len(repo.actividades_rango(0, 2 ** 31))
+        v._finalizar_sesion()                                              # sin sesión: aviso, nada guardado
+        self.assertEqual(len(repo.actividades_rango(0, 2 ** 31)), n0)
+        vm.iniciar_demo("Esfuerzo Z3")
+        vm.sesion_directo.activa = True
+        t0 = int(vm._reloj()) - 120
+        vm._muestras_sesion = [{"ts": t0 + i, "bpm": 120.0 + i % 20, "rpm": 18.0, "temp": 34.0, "spo2": 97.0} for i in range(120)]
+        with mock.patch("ui.dialogo_resumen_sesion.DialogoResumenSesion.exec", return_value=0) as ex:
+            v._finalizar_sesion()
+            self.assertTrue(ex.called)
+        acts = repo.actividades_rango(0, 2 ** 31)
+        self.assertEqual(len(acts), n0 + 1)
+        r = vm.detalle_actividad(acts[0].id)
+        self.assertEqual(len(r.mediciones), 120)
+        self.assertFalse(vm.sesion_directo.activa)
+        self.assertEqual(vm._muestras_sesion, [])
+        v.close()

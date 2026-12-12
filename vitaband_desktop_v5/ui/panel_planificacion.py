@@ -264,6 +264,7 @@ class PanelPlanificacion(QWidget):
 
     # --- Calendario
     _en_curso: Optional[int] = None
+    _completadas: Optional[set] = None
 
     def _gestor(self) -> Optional[pl.GestorCalendarioPlanificado]:
         return None if self.vm.repositorio is None else pl.GestorCalendarioPlanificado(self.vm.repositorio)
@@ -329,6 +330,28 @@ class PanelPlanificacion(QWidget):
         self.sesion_iniciada.emit(s)
         self.iniciar_actividad_planificada(s)
 
+    def marcar_completada(self, sesion_id: int) -> None:
+        """Marca la sesión planificada como «Completada» (se recuerda en app_meta)."""
+        try:
+            c = self.vm.repositorio._conn
+            with c:
+                c.execute("CREATE TABLE IF NOT EXISTS app_meta (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)")
+                c.execute("INSERT OR REPLACE INTO app_meta (clave, valor) VALUES (?, '1')", (f"completada_{sesion_id}",))
+        except Exception:
+            pass
+        self._completadas = (self._completadas or set()) | {sesion_id}
+        self.actualizar()
+
+    def _es_completada(self, sesion_id: int) -> bool:
+        if self._completadas and sesion_id in self._completadas:
+            return True
+        try:
+            f = self.vm.repositorio._conn.execute("SELECT 1 FROM app_meta WHERE clave = ?",
+                                                     (f"completada_{sesion_id}",)).fetchone()
+            return f is not None
+        except Exception:
+            return False
+
     def limpiar_en_curso(self) -> None:
         if self._en_curso is not None:
             self._en_curso = None
@@ -385,7 +408,8 @@ class PanelPlanificacion(QWidget):
         d = self._fecha()
         self.lista.clear()
         for s in g.entre(d, d):
-            texto = (f"▶ En curso · " if s.id == self._en_curso else "") + f"{s.nombre} · {s.minutos:g} min" \
+            texto = (f"▶ En curso · " if s.id == self._en_curso else "✔ Completada · " if self._es_completada(s.id) else "") \
+                + f"{s.nombre} · {s.minutos:g} min" \
                 + (f" · TRIMP {s.trimp:g}" if s.trimp else "")
             self.lista.addItem(texto)
             item = self.lista.item(self.lista.count() - 1)

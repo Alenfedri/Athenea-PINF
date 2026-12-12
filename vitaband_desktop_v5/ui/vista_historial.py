@@ -103,8 +103,8 @@ class VistaHistorialPeriodico(QWidget):
         self.lbl_kcal.setStyleSheet("font-weight: bold; color: #8e1b1b;")
         capa.addWidget(self.lbl_kcal)
         self.widget_racha = WidgetRacha()                        # llama + «N Días de racha» (solo aquí)
-        capa.addWidget(self.widget_racha)
         self.constancia = PanelConstancia()                      # mapa de calor de 12 semanas
+        self.constancia.colocar_racha(self.widget_racha)         # a la derecha de la barra de objetivos
         self.constancia.objetivo_cambiado.connect(self._on_objetivo)
         capa.addWidget(self.constancia)
         self.panel_vo2 = PanelVo2()                              # VO2máx (Uth) y edad cardiovascular

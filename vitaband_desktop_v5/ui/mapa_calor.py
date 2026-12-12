@@ -98,7 +98,12 @@ class PanelConstancia(QWidget):
         der.addLayout(fila)
         der.addWidget(self.barra)
         der.addWidget(self.lbl_racha)
-        capa.addLayout(der, stretch=1)
+        capa.addLayout(der, stretch=1)                           # objetivos semanales: espacio principal
+        self._capa = capa
+
+    def colocar_racha(self, widget) -> None:
+        """Widget compacto de racha a la derecha de la barra de objetivos, a su misma altura."""
+        self._capa.addWidget(widget, 0, Qt.AlignmentFlag.AlignTop)
 
     def mostrar(self, datos: dict) -> None:
         self.mapa.mostrar(datos["dias"], datos["hoy"])

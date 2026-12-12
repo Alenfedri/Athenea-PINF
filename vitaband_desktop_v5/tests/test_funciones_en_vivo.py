@@ -74,22 +74,31 @@ class TestPitido(unittest.TestCase):
         g.volumen = -1
         self.assertEqual(g.volumen, 0.0)
 
-    def test_reproduce_con_un_sink_disponible(self):
-        g = fv.GeneradorPitidoCardiaco(0.5)
-        g._sink, g._buffer, g.disponible = MagicMock(), MagicMock(), True
-        self.assertTrue(g.pitar())
-        g._buffer.seek.assert_called_with(0)
-        g._sink.start.assert_called_once_with(g._buffer)
-        g.volumen = 0.25
-        g._sink.setVolume.assert_called_with(0.25)
+    def test_wav_fisico_valido_y_refractario(self):
+        import wave
+        from unittest.mock import patch
+        ruta = fv.asegurar_wav()
+        with wave.open(str(ruta)) as w:
+            self.assertEqual((w.getnchannels(), w.getsampwidth(), w.getframerate()), (1, 2, 44100))
+            self.assertAlmostEqual(w.getnframes() / 44100, 0.075, places=3)
+        t = [0.0]
+        g = fv.GeneradorPitidoCardiaco(0.5, reloj=lambda: t[0])
+        with patch.object(fv, "play_heartbeat_beep", return_value=True) as pl:
+            self.assertTrue(g.pitar())
+            t[0] = 0.1
+            self.assertFalse(g.pitar())                         # dentro de 250 ms: no suena
+            t[0] = 0.4
+            self.assertTrue(g.pitar())
+            self.assertTrue(g.confirmar())
+            self.assertEqual(pl.call_count, 3)
 
-    def test_si_el_sink_falla_se_desactiva_sin_romper(self):
-        g = fv.GeneradorPitidoCardiaco(0.5)
-        g._sink, g._buffer, g.disponible = MagicMock(), MagicMock(), True
-        g._sink.start.side_effect = RuntimeError("sin dispositivo")
-        self.assertFalse(g.pitar())
-        self.assertFalse(g.disponible)
-        self.assertFalse(g.pitar())
+    def test_play_heartbeat_beep_usa_winsound_async(self):
+        from unittest.mock import MagicMock, patch
+        ws = MagicMock(SND_FILENAME=2, SND_ASYNC=1)
+        with patch.object(fv, "winsound", ws):
+            self.assertTrue(fv.play_heartbeat_beep())
+        args = ws.PlaySound.call_args[0]
+        self.assertTrue(args[0].endswith("heartbeat_beep.wav") and args[1] == 3)
 
 
 def ecg_sintetico(rr_ms, fs=100, ruido=0.02, semilla=1):
@@ -494,3 +503,15 @@ class TestPilotoEnPantalla(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestActivarLatidosNoReinicia(unittest.TestCase):
+    def test_llamadas_repetidas_no_reinician_el_detector(self):
+        from tests.test_ux_polish_v2 import _vm
+        vm, _ = _vm()
+        vm.activar_latidos(True)
+        vm.detector_latido._n = 500
+        vm.activar_latidos(True)
+        self.assertEqual(vm.detector_latido._n, 500)
+        vm.activar_latidos(False)
+        self.assertEqual(vm.detector_latido._n, 0)

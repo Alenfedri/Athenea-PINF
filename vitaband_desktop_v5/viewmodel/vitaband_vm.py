@@ -215,6 +215,9 @@ class VitaBandViewModel(QObject):
         self._nivel_reposo = False
         self._captura_coh: Optional[dict] = None
         self.detector_latido = fv.DetectorLatido()
+        self._muestras_sesion: list[dict] = []        # 1 muestra por segundo de la sesión en curso
+        self._rr_idx: list[int] = []                  # índices de muestra de los picos R de la sesión
+        self._ultimo_seg: Optional[int] = None
         self.detectar_latidos = False                # solo se ejecuta si hay alguien escuchando (sonido / PiP)
         self.piloto = fv.PilotoZonaObjetivo()
         self._fc_max_cache: Optional[float] = None
@@ -281,7 +284,14 @@ class VitaBandViewModel(QObject):
                 return None
         ahora, bpm, rpm = self._reloj(), num(st.bpmTexto), num(st.rpmTexto)
         conectado = st.conexionEstado == ConexionEstado.CONECTADO
+        _estaba = self.sesion_directo.activa
         self.sesion_directo.actualizar(conectado, st.calidadContacto != CalidadContacto.SIN_SENAL, bpm, rpm, ahora)
+        if self.sesion_directo.activa and not _estaba:
+            self._muestras_sesion, self._rr_idx, self._ultimo_seg = [], [], None
+        if self.sesion_directo.activa and conectado and bpm and int(ahora) != self._ultimo_seg:
+            self._ultimo_seg = int(ahora)
+            self._muestras_sesion.append({"ts": int(ahora), "bpm": bpm, "rpm": rpm, "temp": num(st.tempTexto),
+                                          "spo2": num(st.spo2Texto)})
         self._inteligencia_en_vivo(ahora, bpm if conectado else None)
         self.monitor_ratio.actualizar(ahora, bpm if conectado else None, rpm if conectado else None)
         self.acoplamiento.agregar(ahora, bpm if conectado else None, rpm if conectado else None)
@@ -513,8 +523,11 @@ class VitaBandViewModel(QObject):
             self._ecg_buffer.append(ecg)
             if self._captura_ecg is not None:
                 self._captura_ecg.append((self._reloj(), ecg))
-            if self.detectar_latidos and self.detector_latido.agregar(ecg):
-                self.latido.emit()
+            if (self.detectar_latidos or self.sesion_directo.activa) and self.detector_latido.agregar(ecg):
+                if self.sesion_directo.activa:
+                    self._rr_idx.append(self.detector_latido._n - 2)      # un RR real por muestras, no por reloj
+                if self.detectar_latidos:
+                    self.latido.emit()
             self._acumular_ecg(ecg)
             if not self.modo_demo:                       # la demo nunca ensucia el historial
                 self._acumular_hrv(ecg, cod_actividad)
@@ -1027,6 +1040,45 @@ class VitaBandViewModel(QObject):
     def invalidar_zona_objetivo(self) -> None:
         self._zona_obj = (None, None, 0.0)
 
+    def finalizar_y_guardar(self, disciplina: Optional[str] = None) -> Optional[dict]:
+        """Cierre real: guarda la sesión (actividad + 1 muestra/s + vueltas) y devuelve sus métricas.
+        None si no hay sesión activa con datos (no se guardan registros vacíos). Con Modo Demo se marca is_demo."""
+        import statistics
+        m = list(self._muestras_sesion)
+        if self._repositorio is None or not self.sesion_directo.activa or len(m) < 2:
+            return None
+        inicio, fin = m[0]["ts"], m[-1]["ts"]
+        uid = f"live-{inicio}"
+        repo = self._repositorio
+        aid = repo.guardar_actividad(uid, inicio, fin, disciplina)
+        if aid is None:
+            return None
+        for x in m:
+            repo.guardar_medicion(x["bpm"], datetime.fromtimestamp(x["ts"]), f"{uid}-{x['ts']}", "ACTIVIDAD", x["rpm"],
+                                  x["temp"], aid, 2 if x["bpm"] >= 0.7 * 190 else 1, x["spo2"])
+        if disciplina:
+            repo.guardar_disciplina(aid, disciplina)
+        if self.modo_demo:
+            repo.marcar_demo(uid)
+        det = self.detalle_actividad(aid)
+        meds = det.mediciones if det else []
+        bpms = [x["bpm"] for x in m]
+        rr = [(b - a) * 1000.0 / 100 for a, b in zip(self._rr_idx, self._rr_idx[1:]) if 0.3 * 100 <= b - a <= 2.0 * 100]
+        media = lambda k: (statistics.fmean(v) if (v := [x[k] for x in m if x.get(k)]) else None)
+        rep = zonas_actividad.repartir_zonas(meds)
+        resumen = {"id": aid, "disciplina": disciplina or "Sin disciplina", "duracion_s": fin - inicio,
+                   "bpm_medio": statistics.fmean(bpms), "bpm_max": max(bpms), "bpm_min": min(bpms),
+                   "rmssd": hrv.rmssd(rr) if len(rr) >= 3 else None,
+                   "sdnn": statistics.pstdev(rr) if len(rr) >= 3 else None,
+                   "spo2": media("spo2"), "rpm": media("rpm"), "temp": media("temp"),
+                   "trimp": metricas.trimp(meds), "kcal": calc.kcal_actividad(meds, self.perfil()),
+                   "zonas": rep.segundos if rep else None, "vueltas": list(self.sesion_directo.laps), "demo": self.modo_demo}
+        self._muestras_sesion, self._rr_idx, self._ultimo_seg = [], [], None
+        self.finalizar_sesion()                                           # HRR + reinicia cronómetro y Susurrador
+        self.sesion_directo.reiniciar()
+        self.historial_actualizado.emit()
+        return resumen
+
     def finalizar_sesion(self) -> bool:
         """Cierra el esfuerzo: arranca la medición de HRR 1'/2' (se calcula y guarda a los ~2 min)."""
         ahora = self._reloj()
@@ -1142,7 +1194,10 @@ class VitaBandViewModel(QObject):
         return self._fc_max_cache
 
     def activar_latidos(self, activo: bool) -> None:
-        self.detectar_latidos = bool(activo)
+        activo = bool(activo)
+        if activo == self.detectar_latidos:
+            return                                   # render() lo llama en cada estado: no reiniciar el calentamiento
+        self.detectar_latidos = activo
         self.detector_latido.reiniciar()
 
     @property

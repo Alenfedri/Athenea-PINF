@@ -59,7 +59,7 @@ class DetectorLatido:
     """Detecta picos R muestra a muestra (causal, con una muestra de retardo). Asume R positiva, como la
     señal filtrada de la banda; devuelve True en la muestra en que confirma un latido."""
 
-    REFRACTARIO_S = 0.30
+    REFRACTARIO_S = 0.25
     CALENTAMIENTO_S = 2.0
 
     def __init__(self, fs: int = 100):
@@ -282,26 +282,87 @@ class AcoplamientoPulsoResp:
 
 # ------------------------------------------------------------------ Clases de fachada
 
-try:                                          # el audio es opcional: sin QtMultimedia o sin altavoz no hay error
-    from PySide6.QtCore import QBuffer, QByteArray, QIODeviceBase
-    from PySide6.QtMultimedia import QAudioFormat, QAudioSink, QMediaDevices
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+try:                                          # QtMultimedia es opcional: sin él solo queda winsound (Windows)
+    from PySide6.QtCore import QUrl
+    from PySide6.QtMultimedia import QSoundEffect
     HAY_QT_AUDIO = True
 except Exception:                             # pragma: no cover - depende del entorno
     HAY_QT_AUDIO = False
 
+try:
+    import winsound                           # solo existe en Windows
+except ImportError:                           # pragma: no cover
+    winsound = None
+
+RAIZ = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+WAV_PATH = RAIZ / "assets" / "heartbeat_beep.wav"
+MIN_ENTRE_PITIDOS_S = 0.25                    # tiempo refractario entre pitidos
+
+
+def generar_wav(ruta, volumen: float = 1.0) -> Path:
+    """Escribe el pitido: 880 Hz, 75 ms, PCM 16 bit mono 44,1 kHz, fade-in 5 ms y fade-out 15 ms (sin clics)."""
+    ruta = Path(ruta)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    n, a, r = int(TASA_HZ * 0.075), int(TASA_HZ * 0.005), int(TASA_HZ * 0.015)
+    amp = 27800 * max(0.0, min(1.0, volumen))
+    datos = []
+    for k in range(n):
+        env = k / a if k < a else (n - 1 - k) / r if k >= n - r else 1.0
+        datos.append(int(amp * env * math.sin(2 * math.pi * 880.0 * k / TASA_HZ)))
+    with wave.open(str(ruta), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(TASA_HZ)
+        w.writeframes(struct.pack(f"<{n}h", *datos))
+    return ruta
+
+
+def asegurar_wav(volumen: float = 1.0) -> Optional[Path]:
+    """Ruta del WAV para ese volumen (el de 100 % es assets/heartbeat_beep.wav); lo crea si falta."""
+    try:
+        if volumen >= 0.999:
+            if not WAV_PATH.exists() or WAV_PATH.stat().st_size < 100:
+                generar_wav(WAV_PATH)
+            return WAV_PATH
+        ruta = Path(tempfile.gettempdir()) / f"vitaband_beep_{int(round(volumen * 20)) * 5}.wav"
+        if not ruta.exists():
+            generar_wav(ruta, round(volumen * 20) / 20)
+        return ruta
+    except OSError:
+        return None
+
+
+def play_heartbeat_beep(volumen: float = 1.0) -> bool:
+    """Pitido no bloqueante con winsound (Windows, SND_FILENAME | SND_ASYNC). True si se envió al sistema."""
+    ruta = asegurar_wav(volumen)
+    if ruta is None or winsound is None:
+        return False
+    try:
+        winsound.PlaySound(str(ruta.resolve()), winsound.SND_FILENAME | winsound.SND_ASYNC)
+        return True
+    except Exception:
+        return False
+
 
 class GeneradorPitidoCardiaco:
-    """Pitido de latido en memoria (PCM) reproducido con QAudioSink + QBuffer; silencioso y seguro sin audio."""
+    """Pitido de latido: winsound en Windows; en otros sistemas, QSoundEffect persistente (``_beep_effect``)."""
 
-    def __init__(self, volumen: float = 0.7, silenciado: bool = False):
+    def __init__(self, volumen: float = 0.7, silenciado: bool = False, reloj=time.monotonic):
         self.pcm = pitido_pcm(1.0)
         self.silenciado = silenciado
         self.disparos = 0                     # pitidos pedidos (cuenten o no con altavoz)
-        self.disponible = False
-        self._sink = None
-        self._buffer = None
+        self.disponible = winsound is not None
         self._volumen = max(0.0, min(1.0, float(volumen)))
-        self._iniciar_audio()
+        self._beep_effect = None
+        self._reloj = reloj
+        self._ultimo = -1e9
+        asegurar_wav()                        # deja assets/heartbeat_beep.wav listo desde el arranque
 
     @property
     def volumen(self) -> float:
@@ -310,49 +371,49 @@ class GeneradorPitidoCardiaco:
     @volumen.setter
     def volumen(self, v: float) -> None:
         self._volumen = max(0.0, min(1.0, float(v)))
-        if self._sink is not None:
+        if self._beep_effect is not None:
             try:
-                self._sink.setVolume(self._volumen)
+                self._beep_effect.setVolume(self._volumen)
             except Exception:
-                self.disponible = False
+                pass
 
-    def _iniciar_audio(self) -> None:
+    def _sonar(self) -> bool:
+        if play_heartbeat_beep(self._volumen):
+            return True
         if not HAY_QT_AUDIO:
-            return
+            return False
         try:
-            salida = QMediaDevices.defaultAudioOutput()
-            if salida.isNull():
-                return
-            formato = QAudioFormat()
-            formato.setSampleRate(TASA_HZ)
-            formato.setChannelCount(1)
-            formato.setSampleFormat(QAudioFormat.SampleFormat.Int16)
-            if not salida.isFormatSupported(formato):
-                return
-            self._sink = QAudioSink(salida, formato)
-            self._sink.setVolume(self._volumen)
-            self._buffer = QBuffer()
-            self._buffer.setData(QByteArray(self.pcm))
-            self._buffer.open(QIODeviceBase.OpenModeFlag.ReadOnly)
+            if self._beep_effect is None:
+                ruta = asegurar_wav()
+                if ruta is None:
+                    return False
+                self._beep_effect = QSoundEffect()
+                self._beep_effect.setSource(QUrl.fromLocalFile(str(ruta.resolve())))
+                self._beep_effect.setVolume(self._volumen)
+            self._beep_effect.play()
             self.disponible = True
-        except Exception:
-            self._sink, self._buffer, self.disponible = None, None, False
-
-    def pitar(self) -> bool:
-        """Dispara un pitido. True solo si realmente se envió al altavoz."""
-        if self.silenciado or self._volumen <= 0:
-            return False
-        self.disparos += 1
-        if not self.disponible:
-            return False
-        try:
-            self._sink.stop()
-            self._buffer.seek(0)
-            self._sink.start(self._buffer)
             return True
         except Exception:
             self.disponible = False
             return False
+
+    def pitar(self) -> bool:
+        """Pitido por latido (refractario 250 ms). True solo si realmente se envió al altavoz."""
+        if self.silenciado or self._volumen <= 0:
+            return False
+        self.disparos += 1
+        ahora = self._reloj()
+        if ahora - self._ultimo < MIN_ENTRE_PITIDOS_S:
+            return False
+        self._ultimo = ahora
+        return self._sonar()
+
+    def confirmar(self) -> bool:
+        """Pitido único de confirmación al activar el sonido (no depende del silencio ni del refractario)."""
+        if self._volumen <= 0:
+            return False
+        self._ultimo = self._reloj()
+        return self._sonar()
 
 
 class ControladorFantasma:
