@@ -17,7 +17,7 @@ def ensure_dependencies() -> None:
     import subprocess
     requeridos = {"PySide6": "PySide6", "pyqtgraph": "pyqtgraph", "numpy": "numpy", "scipy": "scipy",
                   "paho.mqtt": "paho-mqtt", "qrcode": "qrcode", "edge_tts": "edge-tts",
-                  "sounddevice": "sounddevice", "faster_whisper": "faster-whisper"}
+                  "sounddevice": "sounddevice", "faster_whisper": "faster-whisper", "flask": "flask"}
 
     def hay(mod: str) -> bool:
         try:
