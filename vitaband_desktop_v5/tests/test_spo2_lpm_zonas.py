@@ -53,20 +53,12 @@ def test_acoplamiento_fase_respiratoria_y_pulso_correlacionados():
     assert max(abs(x) for x in bpm) < 6 and a.resultado().indice > 80
 
 
-def test_disciplinas_clima_y_configuracion():
-    from services import clima, configuracion as cfg, disciplinas as d
+def test_disciplinas_y_configuracion():
+    from services import configuracion as cfg, disciplinas as d
     assert "Cinta / Carrera" in d.DISCIPLINAS and "Carrera exterior" in d.DISCIPLINAS
     assert d.normalizar_disciplina("carrera") == "Carrera exterior"
-    assert clima.clima_interior("Cinta / Carrera").condicion == "Interior / Climatizado"
-    assert clima.clima_interior("Carrera exterior") is None
-    assert "28 °C" in clima.Clima(28, 60, "Calor").texto()
     p = os.path.join(tempfile.mkdtemp(), "c.json")
-    assert cfg.guardar({"paleta": "Alto contraste", "lat": 1.5}, p) and cfg.cargar(p)["paleta"] == "Alto contraste"
-    r = RepositorioHistorial(os.path.join(tempfile.mkdtemp(), "w.db"), usuario_id=1)
-    r.guardar_clima(1, 24.0, 55, "Despejado")
-    assert r.clima(1).texto().startswith("24 °C")
-    r.guardar_clima(1, None, None, "")
-    assert r.clima(1) is None
+    assert cfg.guardar({"paleta": "Cardíaco", "lat": 1.5}, p) and cfg.cargar(p)["paleta"] == "Cardíaco"
 
 
 def test_datos_ejemplo_fisiologicos_y_borrado_demo():

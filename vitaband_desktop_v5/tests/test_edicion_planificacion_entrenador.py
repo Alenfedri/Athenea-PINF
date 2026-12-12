@@ -314,7 +314,7 @@ class TestUi(unittest.TestCase):
         b._construir()
         b.tabla.item(0, 1).setText("abc")
         self.assertIsNone(b.entrenamiento)
-        self.assertFalse(b.btn_cargar.isEnabled())
+        self.assertTrue(b.btn_cargar.isEnabled())                 # activo: al pulsarlo avisa con un mensaje
 
     def test_calendario_agenda_y_cumplimiento(self):
         from PySide6.QtCore import QDate

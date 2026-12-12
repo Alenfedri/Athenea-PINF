@@ -264,12 +264,9 @@ def contexto_total(vm) -> str:
             l.append(f"Última sesión ECG ({datetime.fromtimestamp(act.inicio_ts):%d/%m/%Y %H:%M}, {act.duracion_s / 60:.0f} min): "
                      f"LPM medio {statistics.fmean(bpm):.0f}, máx {max(bpm):.0f}. {zonas}."
                      + (f" TRIMP {trimp:.0f}." if trimp else "") + (f" Desacoplamiento {desac:.1f} %." if desac is not None else ""))
-            cl = _seguro(lambda: repo.clima(act.id))
             dsc = discs.get(act.id)
-            if cl is not None or dsc:
-                l.append("Contexto de esa sesión: " + (f"disciplina {dsc}" if dsc else "")
-                         + (" · " if cl is not None and dsc else "") + (f"clima {cl.texto()}" if cl is not None else "")
-                         + ". Tenlo en cuenta (calor y humedad elevan el pulso; la cinta no tiene viento ni desnivel).")
+            if dsc:
+                l.append(f"Contexto de esa sesión: disciplina {dsc}. Tenlo en cuenta (la cinta no tiene viento ni desnivel).")
     try:
         from services import inteligencia_biometrica as ib
         l += ib.lineas_contexto(repo, ahora)

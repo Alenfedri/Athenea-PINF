@@ -22,6 +22,8 @@ def _mmss(s: float) -> str:
 class PanelEjecucion(QWidget):
     """Panel de «Tiempo real»: bloque actual, cuenta atrás y progreso; cambia la zona del Piloto Automático."""
 
+    terminado = Signal()                                # completado o detenido: Planificación quita «En curso»
+
     def __init__(self, vm, parent=None):
         super().__init__(parent)
         self.vm = vm
@@ -51,7 +53,9 @@ class PanelEjecucion(QWidget):
         self.btn_detener.clicked.connect(self.detener)
 
     def cargar(self, entrenamiento: pl.EntrenamientoEstructurado) -> None:
+        self.blockSignals(True)                          # recargar no debe quitar «En curso» a la actividad que arranca
         self.detener()
+        self.blockSignals(False)
         self.entrenamiento = entrenamiento
         self.ejecutor = pl.EjecutorBloques(entrenamiento)
         self.lbl_bloque.setText(f"{entrenamiento.nombre}: {entrenamiento.resumen()}")
@@ -75,6 +79,7 @@ class PanelEjecucion(QWidget):
         self.lbl_cuenta.setText("--:--")
         self.barra_bloque.setValue(0)
         self.barra_total.setValue(0)
+        self.terminado.emit()
 
     def tick(self) -> None:
         if self.ejecutor is None or not self.ejecutor.activo:
@@ -88,10 +93,14 @@ class PanelEjecucion(QWidget):
             self.barra_bloque.setValue(1000)
             self.barra_total.setValue(1000)
             self.btn_detener.setEnabled(False)
+            self.terminado.emit()
             return
         if e.cambio_de_bloque:
             self.vm.set_zona_objetivo(e.zona)
-        self.lbl_bloque.setText(f"{e.bloque.nombre} · {pl.NOMBRES_ZONA[e.zona]}")
+        from domain.zonas_actividad import rango_zona_texto
+        n = len(self.entrenamiento.bloques_planos())
+        self.lbl_bloque.setText(f"Bloque {e.indice + 1}/{n} · {self.entrenamiento.nombre} · {e.bloque.nombre} · "
+                                f"{rango_zona_texto(e.zona)}")
         self.lbl_cuenta.setText(_mmss(e.restante_bloque_s))
         self.barra_bloque.setValue(int(e.progreso_bloque * 1000))
         self.barra_total.setValue(int(e.progreso_total * 1000))
@@ -100,6 +109,7 @@ class PanelEjecucion(QWidget):
 class PanelPlanificacion(QWidget):
     entrenamiento_cargado = Signal(object)
     sesion_iniciada = Signal(object)                    # «Iniciar ahora»: SesionPlanificada
+    actividad_iniciada = Signal(object)                 # datos completos de la actividad (dict)
 
     def __init__(self, vm, parent=None):
         super().__init__(parent)
@@ -239,14 +249,22 @@ class PanelPlanificacion(QWidget):
         self.entrenamiento = e
         self.lbl_resumen.setText("Revisa los valores de la tabla." if e is None else
                                  f"{e.resumen()} — total {e.duracion_total_s // 60} min")
-        self.btn_cargar.setEnabled(e is not None)
+        self.btn_cargar.setEnabled(True)                 # siempre activo: si no hay nada que cargar, se avisa
 
     def cargar_en_tiempo_real(self):
+        from PySide6.QtWidgets import QMessageBox
         self._construir()
-        if self.entrenamiento is not None:
-            self.entrenamiento_cargado.emit(self.entrenamiento)
+        self._resumen()                                   # relee la tabla (expande grupos y repeticiones)
+        e = self.entrenamiento
+        if e is None or e.duracion_total_s <= 0:
+            QMessageBox.information(self, "Cargar en Tiempo Real",
+                                    "El constructor está vacío o suma 0 minutos.\nAñade al menos un bloque con minutos y zona.")
+            return
+        self.entrenamiento_cargado.emit(e)
 
     # --- Calendario
+    _en_curso: Optional[int] = None
+
     def _gestor(self) -> Optional[pl.GestorCalendarioPlanificado]:
         return None if self.vm.repositorio is None else pl.GestorCalendarioPlanificado(self.vm.repositorio)
 
@@ -302,12 +320,46 @@ class PanelPlanificacion(QWidget):
         s = next((x for x in g.entre(self._fecha(), self._fecha()) if x.id == sesion_id), None)
         if s is None:
             return
+        self._en_curso = sesion_id
         if s.fecha != hoy:
             g.mover(sesion_id, hoy)
         g.fijar_objetivo_hoy(sesion_id, hoy)
         self.calendario.setSelectedDate(QDate(hoy.year, hoy.month, hoy.day))
         self.actualizar()
         self.sesion_iniciada.emit(s)
+        self.iniciar_actividad_planificada(s)
+
+    def limpiar_en_curso(self) -> None:
+        if self._en_curso is not None:
+            self._en_curso = None
+            self.actualizar()
+
+    def datos_actividad(self, s) -> dict:
+        """Actividad planificada completa: título, disciplina, minutos, zona y entrenamiento (bloque único si no hay plan)."""
+        import re
+        from services import disciplinas as _d
+        partes = [p.strip() for p in s.nombre.split(" · ")]
+        disciplina = next((p for p in reversed(partes) if p in _d.DISCIPLINAS or p.casefold() in _d._ALIAS), None)
+        titulo = " · ".join(p for p in partes if p != disciplina) or s.nombre
+        if s.plan:
+            ent = pl.EntrenamientoEstructurado.desde_dict(s.plan)
+            fases = ent.bloques_planos()
+            zona = fases[0].zona if fases else 1
+        else:
+            m = re.search(r"\bZ([1-5])\b", s.nombre)
+            zona = int(m.group(1)) - 1 if m else 1                   # sin zona indicada: Z2 (base aeróbica)
+            ent = pl.EntrenamientoEstructurado(titulo, [pl.Bloque(titulo, max(1, int(round(s.minutos * 60))), zona)])
+        ent.nombre = titulo
+        return {"id": s.id, "titulo": titulo, "disciplina": disciplina and (_d.normalizar_disciplina(disciplina)),
+                "minutos": s.minutos, "zona": zona, "entrenamiento": ent, "fases": ent.bloques_planos()}
+
+    def iniciar_actividad_planificada(self, s) -> dict:
+        """Marca «En curso», fija el objetivo de hoy y avisa a la ventana principal con los datos completos."""
+        datos = self.datos_actividad(s)
+        self._en_curso = s.id
+        self.actualizar()
+        self.actividad_iniciada.emit(datos)
+        return datos
 
     def quitar_sesion(self):
         g, it = self._gestor(), self.lista.currentItem()
@@ -333,7 +385,8 @@ class PanelPlanificacion(QWidget):
         d = self._fecha()
         self.lista.clear()
         for s in g.entre(d, d):
-            texto = f"{s.nombre} · {s.minutos:g} min" + (f" · TRIMP {s.trimp:g}" if s.trimp else "")
+            texto = (f"▶ En curso · " if s.id == self._en_curso else "") + f"{s.nombre} · {s.minutos:g} min" \
+                + (f" · TRIMP {s.trimp:g}" if s.trimp else "")
             self.lista.addItem(texto)
             item = self.lista.item(self.lista.count() - 1)
             item.setData(0x0100, s.id)

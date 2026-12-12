@@ -36,6 +36,7 @@ from ui.formato import fecha_hora, texto_interrupciones
 from ui.confirmaciones import confirmar
 from ui.exportar_png import boton_png
 from ui.mapa_calor import PanelConstancia
+from ui.widget_racha import WidgetRacha
 from ui.tarjetas_semanales import PanelTarjetasSemanales
 from ui.grafica_serie import GraficaSerie
 from ui.scroll_utils import crear_scroll, redirigir_rueda
@@ -101,6 +102,8 @@ class VistaHistorialPeriodico(QWidget):
         self.lbl_kcal = QLabel()
         self.lbl_kcal.setStyleSheet("font-weight: bold; color: #8e1b1b;")
         capa.addWidget(self.lbl_kcal)
+        self.widget_racha = WidgetRacha()                        # llama + «N Días de racha» (solo aquí)
+        capa.addWidget(self.widget_racha)
         self.constancia = PanelConstancia()                      # mapa de calor de 12 semanas
         self.constancia.objetivo_cambiado.connect(self._on_objetivo)
         capa.addWidget(self.constancia)
@@ -210,6 +213,7 @@ class VistaHistorialPeriodico(QWidget):
         self.tarjetas.mostrar(self.vm.tarjetas_semanales(), self.vm.carga_entrenamiento().texto)
         c = self.vm.constancia()
         self.constancia.mostrar(c)
+        self.widget_racha.mostrar(self.vm.get_streak_stats()["dias"])
         self.lbl_kcal.setText(
             f"Calorías esta semana (7 días): {c['kcal_semana']:.0f} kcal (estimación de Keytel)"
             if c["perfil"].completo else

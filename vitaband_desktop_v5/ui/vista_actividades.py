@@ -228,9 +228,6 @@ class VistaActividades(QWidget):
         fila_disc.addWidget(self.btn_disciplina)
         fila_disc.addStretch()
         d.addLayout(fila_disc)
-        self.lbl_clima = QLabel("")
-        self.lbl_clima.setStyleSheet("font-weight: bold; color: #7DD3FC;")
-        d.addWidget(self.lbl_clima)
         self.lbl_prs = QLabel()
         self.lbl_prs.setWordWrap(True)
         self.lbl_prs.setStyleSheet("font-weight: bold; color: #D4AF37;")      # récords en Oro Champán
@@ -435,8 +432,7 @@ class VistaActividades(QWidget):
 
     def _texto_tipo(self, a) -> str:
         d = self._etiquetas.get(a.id)
-        base = a.tipo or ("—" if not d else "")
-        texto = f"{base} · {d}".strip(" ·") if d else base
+        texto = d if d else (a.tipo or "—")                      # la disciplina REEMPLAZA al nombre anterior
         return texto + (" 🏆" if self._prs.get(a.id) else "")
 
     @Slot()
@@ -450,10 +446,6 @@ class VistaActividades(QWidget):
                 combo.blockSignals(True)
                 combo.insertItem(i if i >= 0 else combo.count(), nombre, nombre)
                 combo.blockSignals(False)
-
-    def _mostrar_clima(self, actividad_id: int) -> None:
-        c = self.vm.clima_actividad(actividad_id)
-        self.lbl_clima.setText("" if c is None else "🌤 " + c.texto())
 
     def _guardar_disciplina(self) -> None:
         d = self._detalle
@@ -516,9 +508,8 @@ class VistaActividades(QWidget):
         veredicto = self.vm.veredicto_actividad(a.id)               # IA local: antes de leer la disciplina
         self.lbl_veredicto.setText(veredicto or "")
         self.caja_veredicto.setVisible(bool(veredicto))
-        tipo = f" ({a.tipo})" if a.tipo else ""
         d_ = self.vm.disciplinas().get(a.id, "")
-        tipo += f" · {d_}" if d_ else ""
+        tipo = f" ({d_ or a.tipo})" if (d_ or a.tipo) else ""
         self.lbl_titulo.setText(f"Actividad{tipo} · {fecha_hora(a.inicio_ts)} · {duracion(a.duracion_s)}")
         self.lbl_estadisticas.setText(self._texto_estadisticas(detalle) + self._texto_metricas(detalle))
         m = self.vm.metricas_actividad(detalle)
@@ -577,7 +568,6 @@ class VistaActividades(QWidget):
         self._asegurar_disciplina(actual)
         self.combo_disciplina.setCurrentIndex(max(self.combo_disciplina.findData(actual), 0))
         self.btn_disciplina.setEnabled(True)
-        self._mostrar_clima(a.id)
         prs = self.vm.records_personales().get(a.id, [])
         self.lbl_prs.setText("🏆 " + " · ".join(prs) if prs else "")
         self.tarjeta_prs.setVisible(bool(prs))

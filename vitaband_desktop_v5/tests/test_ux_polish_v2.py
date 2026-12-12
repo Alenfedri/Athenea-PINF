@@ -177,5 +177,50 @@ class TestPlanificacion(unittest.TestCase):
         v.close()
 
 
+    def test_iniciar_ahora_arranca_todo_en_tiempo_real(self):
+        vm, repo = _vm()
+        v = MainWindow(vm, "Ana")
+        v.show()
+        g = GestorCalendarioPlanificado(repo)
+        g.agendar(HOY, "Rodaje Z3 · Cinta / Carrera", 30)
+        v.pestanas.setCurrentIndex(v.pestanas.indexOf(v.panel_plan))
+        v.panel_plan.calendario.setSelectedDate(QDate(HOY.year, HOY.month, HOY.day))
+        v.panel_plan.actualizar()
+        v.panel_plan.lista.itemWidget(v.panel_plan.lista.item(0)).btn_iniciar_ahora.click()
+        self.assertEqual(v.pestanas.currentIndex(), 0)
+        self.assertEqual(v.combo_disc_directo.currentData(), "Cinta / Carrera")
+        self.assertTrue(vm.modo_demo)                                        # sin banda: simulador en marcha
+        self.assertTrue(v.panel_ejecucion.ejecutor.activo)
+        self.assertIn("Rodaje", v.panel_ejecucion.lbl_bloque.text())
+        self.assertIn("LPM", v.panel_ejecucion.lbl_bloque.text())
+        self.assertIn("En curso", v.panel_plan.lista.item(0).text())
+        v.panel_ejecucion.detener()
+        self.assertNotIn("En curso", v.panel_plan.lista.item(0).text())
+        v.close()
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCargarEnTiempoReal(unittest.TestCase):
+    def test_cargar_expande_grupos_y_vacio_avisa(self):
+        from unittest import mock
+        vm, repo = _vm()
+        v = MainWindow(vm, "Ana"); v.show()
+        v.pestanas.setCurrentIndex(v.pestanas.indexOf(v.panel_plan))
+        p = v.panel_plan
+        p._construir()
+        p.tabla.setRowCount(0)
+        with mock.patch("PySide6.QtWidgets.QMessageBox.information") as info:
+            p.btn_cargar.click()
+            self.assertTrue(info.called)                                       # tabla vacía: aviso, no silencio
+        p.anadir_bloque("A", 2, 1, 1, 3)
+        p.anadir_bloque("B", 2, 3, 1, 3)
+        v.pestanas.setCurrentIndex(3)
+        p.btn_cargar.click()
+        self.assertEqual(v.pestanas.currentIndex(), 0)
+        self.assertEqual(len(p.entrenamiento.bloques_planos()), 6)
+        self.assertIn("Bloque 1/6", v.panel_ejecucion.lbl_bloque.text())
+        self.assertTrue(v.panel_ejecucion.isVisible())
+        v.close()

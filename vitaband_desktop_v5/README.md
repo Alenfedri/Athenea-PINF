@@ -14,9 +14,9 @@ Alternativa manual: `pip install -r requirements.txt` y `python main.py`.
 3. **Limpiar:** *Cuenta y datos → Registros VitaBand → Borrar datos demo* elimina solo lo simulado; tus registros reales no se tocan.
 
 ## Pestañas
-- **Tiempo real:** ECG en vivo, LPM, RPM, SpO₂ (simulador), zonas, acoplamiento pulso-respiración, alertas.
-- **Historial periódico:** series por periodo, resúmenes, observaciones y ECG histórico.
-- **Actividades:** sesiones con zonas, TRIMP, RPE, disciplina, clima y exportación (PDF, PNG, CSV, TCX).
+- **Tiempo real:** ECG en vivo, LPM, RPM, SpO₂ (simulador), zonas con rango, acoplamiento pulso-respiración, vueltas (split y FC por tramo), guía por bloques con cuenta atrás y alertas.
+- **Historial periódico:** racha diaria (llama), series por periodo, resúmenes, observaciones y ECG histórico.
+- **Actividades:** sesiones con zonas, TRIMP, RPE, disciplina y exportación (PDF, PNG, CSV, TCX).
 - **Análisis avanzado:** HRV/RMSSD, carga (CTL/ATL/TSB), VO2máx, umbrales, Poincaré.
 - **Planificación:** entrenamientos estructurados y calendario.
 - **Modo Entrenador:** importa/exporta *Coach Packs* (`.vbcoach`) de varios deportistas.
@@ -30,11 +30,15 @@ Alternativa manual: `pip install -r requirements.txt` y `python main.py`.
 | Coach IA | [Ollama](https://ollama.com) en local; modelo `vitaband-coach` (se crea desde `qwen2.5` u otro modelo, con consentimiento) |
 | Voz neuronal del Coach | `edge-tts` + internet; sin red usa la voz de Windows |
 | Micrófono (Hablar) | `sounddevice`, `faster-whisper` (descarga el modelo la primera vez) y un micrófono |
-| Clima automático (opcional) | Internet (Open-Meteo) y ubicación en *Configuración* |
+
+## Apariencia y ayuda
+- *Configuración → Tema*: 4 temas (Oscuro por defecto, Claro, Cardíaco, Respiración) que se aplican al instante y se recuerdan.
+- Glosario emergente: pasa el ratón sobre LPM, SpO₂, HRV, TRIMP, zonas, etc. para ver su explicación.
+- *Planificación → Iniciar ahora* salta a Tiempo real y arranca la sesión (con el simulador si no hay banda).
 
 ## Estado y límites conocidos
-- Listo y probado con pruebas automáticas (~1.070) y datos simulados: Demo, historial, actividades, exportaciones, Coach Pack, planificación.
+- Listo y probado con pruebas automáticas (~1080) y datos simulados: Demo, historial, actividades, exportaciones, Coach Pack, planificación.
 - **No validado** con una banda real de uso prolongado, ni en equipos Windows distintos al de desarrollo; el `.bat` y el `.exe` (PyInstaller) no se han ejecutado en Windows por quien lo desarrolló en Linux.
-- Voz, micrófono, clima automático y la calidad conversacional del Coach con Ollama no se han probado de extremo a extremo con hardware real.
+- Voz, micrófono y la calidad conversacional del Coach con Ollama no se han probado de extremo a extremo con hardware real.
 - SpO₂: la banda ECG no la mide; solo aparece con el simulador, los datos de ejemplo o un sensor compatible.
 - Las métricas son **orientativas, no diagnóstico**; VitaBand no es un producto sanitario.

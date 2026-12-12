@@ -207,7 +207,7 @@ class TestActividades(BaseUi):
         self.assertEqual(t.item(0, 2).text(), "10 min 00 s")
         self.assertEqual((t.item(0, 3).text(), t.item(0, 4).text(), t.item(0, 5).text()), ("3", "130.0", "150.0"))
         self.assertIsNotNone(self.act.actividad_seleccionada())
-        self.assertIn("carrera", self.act.lbl_titulo.text())
+        self.assertRegex(self.act.lbl_titulo.text(), r"\((carrera|Otra)\)")
         self.assertIn("Frecuencia cardíaca: media 130.0 LPM", self.act.lbl_estadisticas.text())
         self.assertGreaterEqual(self.act.grafica.puntos, 3)
         self.assertGreater(self.act.grafica_ecg.intervalos_dibujados, 0)

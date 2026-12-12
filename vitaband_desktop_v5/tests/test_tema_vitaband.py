@@ -61,12 +61,12 @@ class TestAplicacion(unittest.TestCase):
 
     def test_aplicar_tema_global_carga_sin_errores(self):
         self.assertTrue(t.aplicar_tema_global(_app))
-        self.assertIn("#090E0C", _app.styleSheet())
+        self.assertIn("#07111E", _app.styleSheet())
 
     def test_configura_pyqtgraph(self):
         t.aplicar_tema_global(_app)
-        self.assertEqual(QColor(pg.getConfigOption("background")), QColor(t.TARJETA_PINO))
-        self.assertEqual(QColor(pg.getConfigOption("foreground")), QColor(t.TEXTO_SALVIA))
+        self.assertEqual(QColor(pg.getConfigOption("background")), QColor("#0D1B2A"))
+        self.assertEqual(QColor(pg.getConfigOption("foreground")), QColor("#94A3B8"))
         self.assertTrue(pg.getConfigOption("antialias"))
 
     def test_sin_qss_no_falla(self):
@@ -92,7 +92,7 @@ class TestAplicacion(unittest.TestCase):
         v = MainWindow(vm, "Ana")
         v.show()
         self.assertEqual(v.plot_widget.backgroundBrush().color(), QColor(t.TARJETA_PINO))
-        self.assertEqual(v.curva_ecg.opts["pen"].color(), QColor(t.ESMERALDA_ECG))
+        self.assertEqual(v.curva_ecg.opts["pen"].color(), QColor("#22D3EE"))
         v.grab()
         v.close()
         vm.cerrar()

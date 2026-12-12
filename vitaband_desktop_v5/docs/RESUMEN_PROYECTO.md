@@ -443,7 +443,7 @@ lo genera.** Quien la desarrolle tiene que adaptarla a este contrato, o acordar 
 ## 5. Estado actual y limitaciones
 
 **Terminado y probado por software.** Cuentas y verificación en dos pasos, historial, actividades,
-zoom del ECG, observaciones, importación de paquetes, CSV y borrados. Hay 1043 tests automáticos que
+zoom del ECG, observaciones, importación de paquetes, CSV y borrados. Hay 1080 tests automáticos que
 pasan (lógica, interfaz sin pantalla y un recorrido completo: paquete de demo, sincronización,
 consultas, observaciones, CSV, borrado de una medición y borrado de la cuenta).
 
@@ -492,3 +492,13 @@ Ajustes en `settings.json`: dirección del broker MQTT, `device_id`, intervalo d
 de conservación, carpeta e intervalo de intercambio e intervalo de observaciones.
 
 - Cierre y blindaje: Modo Demo (ECG 100 Hz sintético, sin tocar el historial), avisos limpios en sesiones parciales y duplicados del móvil ignorados por uid o por inicio+fin (banda pectoral ECG). Hay 1057 tests. Coach IA v5.0: /api/chat con system adaptativo (empatía > seguridad médica > charla > análisis), contexto solo en system, 10 turnos, acciones <ACTION>, modelos capaces primero. Animaciones centralizadas en `ui/animations.py`; scroll vertical y eje de horas único en Historial y Actividades; el Modo Demo solo se bloquea con banda real conectada. Arranque en otro PC: `VitaBand.bat` (venv automático), `construir_exe.bat` (PyInstaller), `README.md` y botón «Datos de ejemplo» (12 semanas sintéticas, `services/datos_ejemplo.py`).
+
+## Actualización de diciembre de 2026
+- **Temas:** 4 paletas (`services/temas.py`: Oscuro por defecto, Claro, Cardíaco, Respiración) con selector de tarjetas 2x2 en Configuración (`ui/selector_tema.py`); el QSS global y las gráficas se regeneran al instante y la elección se guarda en `configuracion_app.json`. La sección 3.10 describe la identidad Verde Pino original, que ahora es la base de la hoja de estilos, no el tema visible.
+- **Glosario:** `services/glossary.py` y tooltips en KPI, etiquetas y cabeceras de tabla; `QToolTip` con borde del color acento.
+- **Racha diaria:** `ui/widget_racha.py` solo en Historial periódico; `get_streak_stats` devuelve 0 si ayer y hoy no hay sesión.
+- **Vueltas:** `vueltas_sesion` gana `split_s`, `bpm_medio`, `bpm_max` (migración `ALTER TABLE ADD COLUMN`); el TCX genera un Lap por vuelta.
+- **Planificación:** «Iniciar ahora» y «Cargar en Tiempo Real» conectados de extremo a extremo (`load_planned_workout`, marca «En curso», Modo Demo automático sin banda).
+- **Disciplina:** al guardarla reemplaza el nombre (`actividades.tipo`) en vez de concatenarse.
+- **Retirado:** el Live Chat (`LiveChatController`), el botón superior «Analizar última sesión» del Coach, el bloque de registros en Historial y toda la funcionalidad de clima (la tabla `clima_sesion` de bases antiguas queda sin uso, sin `DROP`).
+- **Datos de ejemplo:** series completas de LPM, RPM, SpO₂, temperatura cutánea y nivel de actividad.

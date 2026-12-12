@@ -136,17 +136,6 @@ CREATE TABLE IF NOT EXISTS rr_ventanas (
     PRIMARY KEY (usuario_id, ts)
 );
 
--- Contexto meteorológico de cada actividad (manual o automático)
-CREATE TABLE IF NOT EXISTS clima_sesion (
-    usuario_id INTEGER NOT NULL,
-    sesion_id  INTEGER NOT NULL,
-    temp_c     REAL,
-    humedad    REAL,
-    condicion  TEXT NOT NULL DEFAULT '',
-    origen     TEXT NOT NULL DEFAULT 'manual',
-    PRIMARY KEY (usuario_id, sesion_id)
-);
-
 -- Disciplina deportiva de cada actividad
 CREATE TABLE IF NOT EXISTS disciplinas_sesion (
     usuario_id INTEGER NOT NULL,
@@ -518,6 +507,8 @@ class RepositorioHistorial:
             self._conn.execute(
                 "INSERT OR REPLACE INTO disciplinas_sesion (usuario_id, sesion_id, disciplina) VALUES (?, ?, ?)",
                 (self._usuario_id, sesion_id, str(disciplina)))
+            self._conn.execute("UPDATE actividades SET tipo = ? WHERE usuario_id = ? AND id = ?",     # nombre = disciplina limpia
+                               (str(disciplina), self._usuario_id, sesion_id))
 
     # --- Datos de ejemplo (is_demo = 1) ---
     def minutos_ecg(self) -> set:
@@ -542,12 +533,12 @@ class RepositorioHistorial:
                 "rr": n("rr_ventanas"), "ecg": n("ecg_bloques")}
 
     def borrar_demo(self) -> dict:
-        """Elimina solo lo marcado is_demo = 1 (sesiones y sus notas, disciplinas, clima, vueltas; series y HRV/R-R/ECG)."""
+        """Elimina solo lo marcado is_demo = 1 (sesiones y sus notas, disciplinas, vueltas; series y HRV/R-R/ECG)."""
         u = self._usuario_id
         res = self.contar_demo()
         with self._conn:
             ids = [f[0] for f in self._conn.execute("SELECT id FROM actividades WHERE usuario_id = ? AND is_demo = 1", (u,))]
-            for tabla in ("notas_sesion", "disciplinas_sesion", "clima_sesion", "vueltas_sesion"):
+            for tabla in ("notas_sesion", "disciplinas_sesion", "vueltas_sesion"):
                 col = "sesion_id"
                 try:
                     self._conn.executemany(f"DELETE FROM {tabla} WHERE usuario_id = ? AND {col} = ?", [(u, i) for i in ids])
@@ -568,25 +559,6 @@ class RepositorioHistorial:
                                    "AND is_demo = 0 AND ts < ?", (self._usuario_id, int(ts))).rowcount
             self._limpiar_observaciones_diarias()
         return n
-
-    def guardar_clima(self, sesion_id: int, temp_c: Optional[float], humedad: Optional[float],
-                      condicion: str = "", origen: str = "manual") -> None:
-        with self._conn:
-            if temp_c is None and humedad is None and not condicion:
-                self._conn.execute("DELETE FROM clima_sesion WHERE usuario_id = ? AND sesion_id = ?",
-                                   (self._usuario_id, sesion_id))
-                return
-            self._conn.execute(
-                "INSERT OR REPLACE INTO clima_sesion (usuario_id, sesion_id, temp_c, humedad, condicion, origen) "
-                "VALUES (?, ?, ?, ?, ?, ?)", (self._usuario_id, sesion_id, temp_c, humedad, condicion, origen))
-
-    def clima(self, sesion_id: int):
-        f = self._conn.execute("SELECT temp_c, humedad, condicion, origen FROM clima_sesion "
-                               "WHERE usuario_id = ? AND sesion_id = ?", (self._usuario_id, sesion_id)).fetchone()
-        if f is None:
-            return None
-        from services.clima import Clima
-        return Clima(f[0], f[1], f[2], f[3])
 
     def disciplinas(self) -> dict[int, str]:
         return {f[0]: f[1] for f in self._conn.execute(

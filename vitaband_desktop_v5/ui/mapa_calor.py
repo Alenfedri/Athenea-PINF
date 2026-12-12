@@ -107,5 +107,4 @@ class PanelConstancia(QWidget):
         self.spin_objetivo.blockSignals(False)
         self.barra.setMaximum(max(1, datos["objetivo"]))
         self.barra.setValue(int(min(datos["minutos_semana"], datos["objetivo"])))
-        self.lbl_racha.setText(f"Racha: {datos['racha_semanas']} semanas cumpliendo el objetivo · "
-                               f"{datos['racha_dias']} días seguidos con actividad")
+        self.lbl_racha.setText(f"Racha: {datos['racha_semanas']} semanas cumpliendo el objetivo")

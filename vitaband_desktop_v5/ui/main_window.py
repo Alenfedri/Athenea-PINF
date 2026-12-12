@@ -200,8 +200,9 @@ class MainWindow(QMainWindow):
         self.pestanas.addTab(self.panel_plan, "Planificación")
         self.pestanas.addTab(self.modo_entrenador, "Modo Entrenador")
         self._vistas_balance = (self._fijar_balance_historial, self._fijar_balance_avanzado)
-        self.panel_plan.entrenamiento_cargado.connect(self._cargar_entrenamiento)
+        self.panel_plan.entrenamiento_cargado.connect(lambda e: self.load_planned_workout(e))
         self.panel_plan.sesion_iniciada.connect(self._iniciar_sesion_planificada)
+        self.panel_plan.actividad_iniciada.connect(self.iniciar_actividad_planificada)
         self.cerrar_sesion_solicitada.connect(self.modo_entrenador.reiniciar)
         self.coach_ia = CoachIaWidget(self.vm)
         self.pestanas.addTab(self.coach_ia, "Coach IA")
@@ -233,6 +234,7 @@ class MainWindow(QMainWindow):
         self.btn_sincronizar.clicked.connect(self.vm.sincronizar)
         self.btn_eliminar_cuenta.clicked.connect(self._pedir_eliminar_cuenta)
         self.pestanas.currentChanged.connect(self._on_cambio_pestana)
+        self._aplicar_glosario()
         self.animador = AnimadorVitaBand(self)
         self.animador.instalar_pestanas()
         animations.decorate(self)
@@ -289,10 +291,32 @@ class MainWindow(QMainWindow):
             self.pestanas.setCurrentIndex(0)
         self.statusBar().showMessage(f"Objetivo de hoy: {sesion.nombre} · {sesion.minutos:g} min", 6000)
 
-    def _cargar_entrenamiento(self, entrenamiento) -> None:
+    def iniciar_actividad_planificada(self, act: dict) -> None:
+        """Transición completa a Tiempo real: disciplina, guía por bloques con cuenta atrás y captura en marcha."""
+        i = self.combo_disc_directo.findData(act.get("disciplina") or "")
+        if act.get("disciplina") and i >= 0:
+            self.combo_disc_directo.setCurrentIndex(i)               # dispara _cambio_contexto_directo
+        self._cargar_entrenamiento(act["entrenamiento"], aviso=False)  # cambia a la pestaña Tiempo real
+        if not (self.vm.ble_connected or self.vm.modo_demo):
+            self.chk_demo.setChecked(True)                           # sin banda: Simulador para ver curvas al instante
+        self.panel_ejecucion.iniciar()
+        animations.show_toast(self, f"▶ Actividad planificada iniciada: {act['titulo']}")
+
+    def load_planned_workout(self, blocks, title: str = "Entrenamiento") -> None:
+        """API pública de Tiempo real: carga bloques [(nombre, segundos, zona 0..4)] o un EntrenamientoEstructurado."""
+        from services.planificacion_entrenamiento import Bloque, EntrenamientoEstructurado
+        if not isinstance(blocks, EntrenamientoEstructurado):
+            blocks = EntrenamientoEstructurado(title, [b if isinstance(b, Bloque) else Bloque(*b) for b in blocks])
+        self._cargar_entrenamiento(blocks, aviso=True)
+
+    def _cargar_entrenamiento(self, entrenamiento, aviso: bool = True) -> None:
         self.panel_ejecucion.setVisible(True)
         self.panel_ejecucion.cargar(entrenamiento)
+        self.panel_ejecucion.lbl_bloque.setText(f"Bloque 1/{len(entrenamiento.bloques_planos())} · {entrenamiento.nombre} · "
+                                                f"{entrenamiento.resumen()}")
         self.pestanas.setCurrentIndex(0)
+        if aviso:
+            animations.show_toast(self, f"✅ Entrenamiento cargado: {entrenamiento.nombre}", "🏁")
 
     def _construir_tiempo_real(self) -> QWidget:
         pagina = QWidget()
@@ -379,19 +403,16 @@ class MainWindow(QMainWindow):
             self.combo_disc_directo.addItem(d, d)
         self.combo_disc_directo.setToolTip("Disciplina de esta sesión (se guarda en la actividad al finalizar). "
                                            "«Cinta / Carrera» es interior; «Carrera exterior» es al aire libre.")
-        self.lbl_clima_directo = QLabel("")                      # etiqueta informativa: el clima se detecta solo
-        self.lbl_clima_directo.setStyleSheet("color:#7DD3FC; font-size:12px;")
-        self.lbl_clima_directo.setToolTip("Clima detectado automáticamente al iniciar la sesión (Open-Meteo, 3 s de timeout).")
         self.combo_disc_directo.currentIndexChanged.connect(self._cambio_contexto_directo)
-        self.vm.clima_directo_listo.connect(lambda t: self.lbl_clima_directo.setText("🌤 " + t))
         for w in (self.btn_conectar, self.btn_desconectar, self.btn_lap, self.btn_finalizar, self.combo_disc_directo,
-                  self.lbl_clima_directo, self.lbl_vuelta, self.lbl_pausa):
+                  self.lbl_vuelta, self.lbl_pausa):
             fila_sesion.addWidget(w)
         fila_sesion.addStretch()
         fila_sesion.addWidget(self.lbl_sesion)
         layout.addLayout(fila_sesion)
 
         self.panel_ejecucion = PanelEjecucion(self.vm)          # entrenamiento estructurado en vivo
+        self.panel_ejecucion.terminado.connect(lambda: self.panel_plan.limpiar_en_curso())
         layout.addWidget(self.panel_ejecucion)
         self.panel_ejecucion.setVisible(False)                  # aparece al cargar un entrenamiento
 
@@ -609,7 +630,16 @@ class MainWindow(QMainWindow):
             animations.pulse_on_beat(self.lbl_bpm)
 
     @Slot(int)
+    def _aplicar_glosario(self) -> None:
+        """Tooltips de glosario (estilo juego de rol) en KPI, etiquetas y cabeceras técnicas de todas las vistas."""
+        from services.glossary import attach_glossary_tooltip as _tip, aplicar_glosario
+        for lbl, clave in ((self.lbl_bpm, "LPM"), (self.lbl_rpm, "RPM"), (self.lbl_spo2, "SpO2"), (self.lbl_temp, "TEMP"),
+                           (self.lbl_ratio, "ACOPLAMIENTO")):
+            _tip(lbl, clave)
+        aplicar_glosario(self)
+
     def _on_cambio_pestana(self, indice: int) -> None:
+        QTimer.singleShot(0, self._aplicar_glosario)              # las vistas perezosas se construyen al mostrarse
         self._sync_latidos()
         pagina = self.pestanas.widget(indice)
         if pagina in (self.vista_historial, self.vista_actividades):
@@ -784,10 +814,6 @@ class MainWindow(QMainWindow):
     def _cambio_contexto_directo(self) -> None:
         d = self.combo_disc_directo.currentData() or None
         self.vm.set_contexto_directo(d, "")
-        from services import clima as _cl
-        c = _cl.clima_interior(d)
-        if c is not None:                                         # interior: se deduce sin preguntar
-            self.lbl_clima_directo.setText("🏠 " + c.condicion)
 
     @Slot()
     def _abrir_configuracion(self) -> None:
@@ -802,6 +828,9 @@ class MainWindow(QMainWindow):
         from services import configuracion as cfg
         pal = cfg.PALETAS.get(datos.get("paleta"), cfg.PALETAS[cfg.DEFECTO["paleta"]])
         self.curva_ecg.setPen(pg.mkPen(pal["ecg"], width=2))
+        from PySide6.QtWidgets import QApplication
+        from ui.tema_vitaband import aplicar_tema_global
+        aplicar_tema_global(QApplication.instance(), datos.get("paleta"))     # QSS global + gráficas, al instante
 
     @Slot(bool)
     def _alternar_demo(self, activo: bool) -> None:

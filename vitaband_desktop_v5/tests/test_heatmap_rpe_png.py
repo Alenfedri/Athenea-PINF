@@ -140,7 +140,7 @@ class TestMapaEnHistorial(Base):
         self.sesion(HOY, 40)
         h.actualizar()
         self.assertEqual(p.barra.value(), 40)
-        self.assertIn("1 días seguidos", p.lbl_racha.text())
+        self.assertIn("semanas cumpliendo", p.lbl_racha.text())
 
     def test_objetivo_editable_se_guarda(self):
         h = self.v.vista_historial

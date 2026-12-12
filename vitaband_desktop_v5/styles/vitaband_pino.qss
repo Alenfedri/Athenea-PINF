@@ -2,7 +2,7 @@
 QWidget { background-color: #090E0C; color: #F2F6F4; selection-background-color: #14406E; selection-color: #F2F6F4; }
 QMainWindow, QDialog, QMessageBox { background-color: #090E0C; }
 QLabel { background: transparent; color: #F2F6F4; }
-QToolTip { background-color: #17221E; color: #F2F6F4; border: 1px solid #21312B; padding: 4px; }
+QToolTip { background-color: #0B1220; color: #F8FAFC; border: 2px solid #56B4E9; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
 QStatusBar { background-color: #111916; color: #8BA096; border-top: 1px solid #21312B; }
 
 QPushButton { background-color: #17221E; color: #F2F6F4; border: 1px solid #21312B; border-radius: 6px; padding: 5px 12px; }

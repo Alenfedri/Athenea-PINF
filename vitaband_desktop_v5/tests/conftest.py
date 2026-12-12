@@ -3,7 +3,6 @@ al finalizar el intérprete (también en versiones anteriores). Se sale con el c
 import os
 import sys
 
-os.environ.setdefault("VITABAND_OFFLINE", "1")          # los tests no llaman a internet (clima)
 
 _estado = {"code": 0}
 

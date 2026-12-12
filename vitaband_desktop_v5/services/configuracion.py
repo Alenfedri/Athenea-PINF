@@ -1,4 +1,4 @@
-"""Configuración de la app (tema de curvas, dispositivo de medida y ubicación para el clima). JSON junto a los datos."""
+"""Configuración de la app (tema visual y dispositivo de medida). JSON junto a los datos."""
 
 from __future__ import annotations
 
@@ -8,12 +8,9 @@ from typing import Any
 
 ARCHIVO = "configuracion_app.json"
 
-PALETAS = {                                   # curvas: ECG, pulso, respiración
-    "Azul (por defecto)": {"ecg": "#3B82F6", "bpm": "#E69F00", "rpm": "#56B4E9"},
-    "Alto contraste": {"ecg": "#F0E442", "bpm": "#D55E00", "rpm": "#56B4E9"},
-    "Apto para daltonismo (Okabe-Ito)": {"ecg": "#56B4E9", "bpm": "#E69F00", "rpm": "#CC79A7"},
-    "Daltonismo · azul/amarillo": {"ecg": "#0072B2", "bpm": "#F0E442", "rpm": "#CC79A7"},
-}
+from services.temas import TEMAS, TEMA_DEFECTO, paleta_curvas
+
+PALETAS = {n: paleta_curvas(n) for n in TEMAS}      # tema → colores de las curvas (ECG, pulso, respiración)
 
 # Catálogo escalable de dispositivos: añadir una fila basta para ofrecer otro modelo en Configuración
 DISPOSITIVOS = (
@@ -23,8 +20,7 @@ DISPOSITIVOS = (
     {"id": "simulador", "nombre": "Simulador fisiológico (Modo Demo)", "tipo": "SIM", "disponible": True},
 )
 
-DEFECTO: dict[str, Any] = {"paleta": "Azul (por defecto)", "dispositivo": "vitaband-ecg",
-                           "clima_auto": True, "lat": None, "lon": None}
+DEFECTO: dict[str, Any] = {"paleta": TEMA_DEFECTO, "dispositivo": "vitaband-ecg"}
 
 
 def cargar(ruta: str = ARCHIVO) -> dict[str, Any]:

@@ -132,7 +132,6 @@ class VitaBandViewModel(QObject):
 
     media_bpm_recibida = Signal(float)
     vuelta_marcada = Signal(int)
-    clima_directo_listo = Signal(str)          # texto informativo del clima de la sesión en curso
     latido = Signal()                           # un pico R detectado en el ECG en directo
     zona_objetivo_cambiada = Signal(object)     # índice 0..4 o None (piloto automático)
     susurro = Signal(str)                       # consejo del Susurrador en vivo (fuera de la zona objetivo > 4 min)
@@ -204,8 +203,6 @@ class VitaBandViewModel(QObject):
         self._bpm_hist: deque = deque(maxlen=1500)   # (ts, bpm) recientes para medir la recuperación (HRR)
         self._hrr_pend: Optional[dict] = None
         self._zona_obj: tuple = (None, None, 0.0)    # (fecha, zona objetivo de hoy, ts consulta) en caché
-        self._hilos_clima: list = []
-        self.clima_directo = None
         self.disciplina_directo = None
         self.condicion_directo = ""
         self.sesion_directo = calc.SesionDirecto()   # tiempo efectivo y auto-pausa por retirada de banda
@@ -284,10 +281,7 @@ class VitaBandViewModel(QObject):
                 return None
         ahora, bpm, rpm = self._reloj(), num(st.bpmTexto), num(st.rpmTexto)
         conectado = st.conexionEstado == ConexionEstado.CONECTADO
-        _estaba = self.sesion_directo.activa
         self.sesion_directo.actualizar(conectado, st.calidadContacto != CalidadContacto.SIN_SENAL, bpm, rpm, ahora)
-        if self.sesion_directo.activa and not _estaba:
-            self._pedir_clima()
         self._inteligencia_en_vivo(ahora, bpm if conectado else None)
         self.monitor_ratio.actualizar(ahora, bpm if conectado else None, rpm if conectado else None)
         self.acoplamiento.agregar(ahora, bpm if conectado else None, rpm if conectado else None)
@@ -1041,7 +1035,6 @@ class VitaBandViewModel(QObject):
             return False
         self._hrr_pend = {"t0": ahora}
         self._aplicar_contexto_directo()
-        self.clima_directo = None
         self.susurrador.reiniciar()
         self.sesion_directo.reiniciar()
         return True
@@ -1270,42 +1263,14 @@ class VitaBandViewModel(QObject):
             return []
         return vo2max.evolucion_mensual(self._repositorio, self.perfil(), self._hoy(), meses)
 
-    # --- Contexto de sesión: disciplina y clima (manual, automático o interior) ---
-    def guardar_clima(self, actividad_id: int, temp_c: Optional[float], humedad: Optional[float],
-                      condicion: str = "", origen: str = "manual") -> None:
-        self._repositorio_requerido().guardar_clima(actividad_id, temp_c, humedad, condicion, origen)
-        self.historial_actualizado.emit()
-
-    def clima_actividad(self, actividad_id: int):
-        return None if self._repositorio is None else self._repositorio.clima(actividad_id)
-
+    # --- Contexto de sesión: disciplina ---
     def set_contexto_directo(self, disciplina: Optional[str], condicion: str = "") -> None:
         """Disciplina y condición elegidas en Tiempo Real; se aplican a la actividad al finalizar la sesión."""
         self.disciplina_directo = disc.normalizar_disciplina(disciplina) if disciplina else None
         self.condicion_directo = condicion or ""
 
-    def _pedir_clima(self) -> None:
-        """Al iniciar la sesión: clima en un QThread (3 s de timeout), sin formularios ni bloqueos."""
-        from services import clima as cl, configuracion as cfg
-        self.clima_directo = None
-        if cl.ClimaTask is None:
-            return
-        try:
-            c = cfg.cargar()
-            t = cl.ClimaTask(getattr(self, "disciplina_directo", None), self._reloj(), c["lat"], c["lon"], bool(c["clima_auto"]), self)
-            t.listo.connect(self._on_clima_directo)
-            t.finished.connect(lambda t=t: self._hilos_clima.remove(t) if t in self._hilos_clima else None)
-            self._hilos_clima.append(t)
-            t.start()
-        except Exception:
-            logger.exception("Clima automático")
-
-    def _on_clima_directo(self, clima) -> None:
-        self.clima_directo = clima
-        self.clima_directo_listo.emit(clima.texto())
-
     def _aplicar_contexto_directo(self) -> None:
-        """Etiqueta la actividad más reciente (terminada hace < 6 h) con la disciplina/clima de Tiempo Real."""
+        """Etiqueta la actividad más reciente (terminada hace < 6 h) con la disciplina de Tiempo Real."""
         if self._repositorio is None:
             return
         try:
@@ -1316,10 +1281,6 @@ class VitaBandViewModel(QObject):
             a = acts[0]
             if self.disciplina_directo:
                 self._repositorio.guardar_disciplina(a.id, self.disciplina_directo)
-            from services import clima as cl
-            c = cl.clima_interior(self.disciplina_directo) or self.clima_directo or cl.clima_respaldo(self.disciplina_directo, ahora)
-            if self._repositorio.clima(a.id) is None:
-                self._repositorio.guardar_clima(a.id, c.temp_c, c.humedad, c.condicion, c.origen)
             self.historial_actualizado.emit()
         except Exception:
             logger.exception("No se pudo aplicar el contexto de la sesión")
@@ -1381,6 +1342,16 @@ class VitaBandViewModel(QObject):
                 "racha_dias": constancia.racha_dias(dias, hoy),
                 "kcal_semana": constancia.kcal_semana(dias, hoy)}
 
+    def get_streak_stats(self, hoy=None) -> dict:
+        """Racha diaria: días consecutivos con sesión hacia atrás desde hoy (o desde ayer si hoy aún no hay).
+        Si ayer tampoco hubo ninguna, la racha es 0."""
+        from datetime import date as _date, timedelta as _td
+        hoy = hoy or _date.today()
+        if self._repositorio is None:
+            return {"dias": 0}
+        dias = constancia.resumen_dias(self._repositorio, hoy - _td(days=400), hoy, self.perfil())
+        return {"dias": constancia.racha_dias(dias, hoy)}
+
     def guardar_objetivo_semanal(self, minutos: int) -> None:
         p = self.perfil()
         self._repositorio_requerido().guardar_perfil(p.edad, p.sexo, p.peso_kg, int(minutos))
@@ -1439,8 +1410,6 @@ class VitaBandViewModel(QObject):
 
     @Slot()
     def cerrar(self, volcar_ecg: bool = True) -> None:
-        for _t in list(getattr(self, "_hilos_clima", [])):
-            _t.wait(4000)
         """Libera recursos (temporizadores y base de datos) al salir o cerrar sesión.
 
         ``volcar_ecg=False`` descarta el ECG pendiente: se usa al eliminar la cuenta,

@@ -1,4 +1,4 @@
-"""Configuración: apariencia de las curvas, dispositivo de medida (multi-banda) y ubicación para el clima automático."""
+"""Configuración: tema visual (4 tarjetas) y dispositivo de medida (multi-banda) automático."""
 
 from __future__ import annotations
 
@@ -18,15 +18,10 @@ class DialogoConfiguracion(QDialog):
         self.datos = cfg.cargar()
         capa = QVBoxLayout(self)
 
-        g1 = QGroupBox("Apariencia de las curvas")
-        f1 = QFormLayout(g1)
-        self.combo_paleta = QComboBox()
-        self.combo_paleta.addItems(list(cfg.PALETAS))
-        self.combo_paleta.setCurrentText(self.datos["paleta"])
-        self.combo_paleta.setToolTip("Colores del ECG, el pulso y la respiración. «Alto contraste» y «daltonismo» mejoran la lectura.")
-        self.combo_paleta.currentTextChanged.connect(lambda t: self._set("paleta", t))
-        f1.addRow("Tema de colores", self.combo_paleta)
-        capa.addWidget(g1)
+        from ui.selector_tema import SelectorTema
+        self.selector_tema = SelectorTema(self.datos["paleta"])
+        self.selector_tema.tema_elegido.connect(lambda t: self._set("paleta", t))
+        capa.addWidget(self.selector_tema)
 
         g2 = QGroupBox("Dispositivo de medida")
         f2 = QFormLayout(g2)
@@ -49,21 +44,6 @@ class DialogoConfiguracion(QDialog):
         f2.addRow(btn_ejemplo)
         capa.addWidget(g2)
 
-        g3 = QGroupBox("Clima de las sesiones")
-        f3 = QFormLayout(g3)
-        self.chk_clima = QCheckBox("Rellenar el clima automáticamente (Open-Meteo, necesita internet)")
-        self.chk_clima.setChecked(bool(self.datos["clima_auto"]))
-        self.chk_clima.toggled.connect(lambda v: self._set("clima_auto", bool(v)))
-        self.spin_lat = QDoubleSpinBox(); self.spin_lat.setRange(-90, 90); self.spin_lat.setDecimals(3)
-        self.spin_lon = QDoubleSpinBox(); self.spin_lon.setRange(-180, 180); self.spin_lon.setDecimals(3)
-        self.spin_lat.setValue(self.datos["lat"] if self.datos["lat"] is not None else 36.53)
-        self.spin_lon.setValue(self.datos["lon"] if self.datos["lon"] is not None else -6.29)
-        self.spin_lat.valueChanged.connect(lambda v: self._set("lat", float(v)))
-        self.spin_lon.valueChanged.connect(lambda v: self._set("lon", float(v)))
-        f3.addRow(self.chk_clima)
-        f3.addRow("Latitud (opcional: si no, se detecta por IP)", self.spin_lat)
-        f3.addRow("Longitud (opcional)", self.spin_lon)
-        capa.addWidget(g3)
         capa.addWidget(QLabel("Los cambios se guardan automáticamente."))
         botones = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         botones.rejected.connect(self.close)
