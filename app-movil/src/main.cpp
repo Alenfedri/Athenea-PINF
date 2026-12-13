@@ -1,8 +1,8 @@
 // =============================================================================
 //  main.cpp  -  "El interruptor general" de la aplicación
 // -----------------------------------------------------------------------------
-//  Aquí se enciende todo: se crean los dos "motores" (Bluetooth y base de
-//  datos), se conectan entre sí y se le entregan a las pantallas (QML).
+//  Aquí se enciende todo: se crean los motores (Bluetooth, base de datos y
+//  sincronización REST), se conectan entre sí y se le entregan a las pantallas (QML).
 // =============================================================================
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
@@ -12,6 +12,7 @@
 #include <QDebug>
 #include "BleManager.h"
 #include "DatabaseManager.h"
+#include "Sync_client.h"
 
 int main(int argc, char *argv[])
 {
@@ -23,6 +24,7 @@ int main(int argc, char *argv[])
     BleManager ble;                              // motor 1: Bluetooth
     DatabaseManager db;                          // motor 2: base de datos
     if (!db.open()) return -1;
+    Sync_client syncClient(&db);                 // motor 3: sincronización REST con el PC
 
     // CABLEADO: cada segundo el Bluetooth envía una "foto" de los valores y la
     // base de datos la recibe para guardarla. (RF-12, RF-26, RF-37)
@@ -30,9 +32,10 @@ int main(int argc, char *argv[])
     QObject::connect(&ble, &BleManager::ecgSnapshot, &db, &DatabaseManager::onEcgSnapshot);
 
     QQmlApplicationEngine engine;
-    // Les ponemos nombre para que las pantallas los usen: "ble" y "db".
+    // Les ponemos nombre para que las pantallas los usen: "ble", "db" y "syncClient".
     engine.rootContext()->setContextProperty("ble", &ble);
     engine.rootContext()->setContextProperty("db", &db);
+    engine.rootContext()->setContextProperty("syncClient", &syncClient);
 
     // "Theme" (colores), "Lang" (idiomas) y "Nav" (navegación) se crean aquí una sola vez
     // y se ponen a disposición de todas las pantallas con ese mismo nombre.
