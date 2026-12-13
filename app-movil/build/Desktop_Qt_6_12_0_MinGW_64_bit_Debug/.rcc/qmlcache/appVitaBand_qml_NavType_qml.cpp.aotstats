@@ -62,7 +62,7 @@
                             "message": "Functions without type annotations won't be compiled"
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/NavType.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/movil/qml/NavType.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

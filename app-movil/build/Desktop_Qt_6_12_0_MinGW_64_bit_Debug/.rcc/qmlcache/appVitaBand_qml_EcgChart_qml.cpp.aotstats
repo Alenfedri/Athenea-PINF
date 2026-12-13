@@ -72,7 +72,7 @@
                         {
                             "codegenResult": 2,
                             "column": 14,
-                            "durationMicroseconds": 44000,
+                            "durationMicroseconds": 46000,
                             "functionName": "onPaint",
                             "line": 43,
                             "message": "Instruction \"generate_StoreLocal\" not implemented"
@@ -142,7 +142,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/EcgChart.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/movil/qml/EcgChart.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

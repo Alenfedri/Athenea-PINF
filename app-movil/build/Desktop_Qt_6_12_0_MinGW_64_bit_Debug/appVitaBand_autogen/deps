@@ -25,13 +25,17 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtBluetooth/qtbluetoothglobal.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QByteArray \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QDebug \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/QFlags \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/QIODevice \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QList \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QMap \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QMetaType \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/QSharedDataPointer \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QSharedPointer \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QString \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QTimer \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/QUrl \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QUuid \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QVariant \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/QVariantList \
@@ -40,11 +44,13 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q17memory.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q20bit.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q20functional.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/q20iterator.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q20memory.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q20type_traits.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q20utility.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q23type_traits.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/q23utility.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/q26numeric.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qabstracteventdispatcher.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qalgorithms.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qalloc.h \
@@ -63,6 +69,7 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qbytearrayalgorithms.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qbytearraylist.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qbytearrayview.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/qcalendar.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qchar.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qcompare.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qcompare_impl.h \
@@ -74,8 +81,10 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qcontainerinfo.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qcontainertools_impl.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qcontiguouscache.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/qcryptographichash.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qdarwinhelpers.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qdatastream.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/qdatetime.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qdeadlinetimer.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qdebug.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qendian.h \
@@ -91,11 +100,13 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qglobalstatic.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qhash.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qhashfunctions.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/qiodevice.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qiodevicebase.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qiterable.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qiterator.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qlatin1stringview.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qlist.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/qlocale.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qlogging.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qmalloc.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qmap.h \
@@ -121,6 +132,7 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qshareddata_impl.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qsharedpointer.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qsharedpointer_impl.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/qspan.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qstdlibdetection.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qstring.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qstringalgorithms.h \
@@ -158,6 +170,7 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qtversionchecks.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qtypeinfo.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qtypes.h \
+	C:/Qt/6.12.0/mingw_64/include/QtCore/qurl.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qutf8stringview.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/quuid.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qvariant.h \
@@ -167,6 +180,27 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qversiontagging.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qxptype_traits.h \
 	C:/Qt/6.12.0/mingw_64/include/QtCore/qyieldcpu.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/QNetworkAccessManager \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/QNetworkReply \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/QNetworkRequest \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/QSslConfiguration \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qabstractsocket.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qhostaddress.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qhttpheaders.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qnetworkreply.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qnetworkrequest.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qssl.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslcertificate.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslconfiguration.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslerror.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslsocket.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtcpsocket.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtnetwork-config.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtnetworkexports.h \
+	C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtnetworkglobal.h \
 	C:/Qt/6.12.0/mingw_64/include/QtSql/QSqlDatabase \
 	C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h \
 	C:/Qt/6.12.0/mingw_64/include/QtSql/qtsql-config.h \
@@ -937,94 +971,31 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6TaskTree/Qt6TaskTreeTargets.cmake \
 	C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6TaskTree/Qt6TaskTreeTargetsPrecheck.cmake \
 	C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6TaskTree/Qt6TaskTreeVersionlessAliasTargets.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompiler.cmake.in \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXInformation.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCommonLanguageInclude.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCompilerIdDetection.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCXXCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerABI.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerId.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerSupport.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineRCCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineSystem.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindBinUtils.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeGenericSystem.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeInitializeConfigs.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeLanguageInformation.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeMinGWFindMake.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeParseImplicitIncludeInfo.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeParseImplicitLinkInfo.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeParseLibraryArchitecture.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeRCCompiler.cmake.in \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeRCInformation.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeSystem.cmake.in \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeSystemSpecificInformation.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeSystemSpecificInitialize.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeTestCXXCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeTestCompilerCommon.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeTestRCCompiler.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CheckCXXCompilerFlag.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CheckCXXSourceCompiles.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CheckIncludeFileCXX.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CheckLibraryExists.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/ADSP-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/ARMCC-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/ARMClang-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/AppleClang-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Borland-DetermineCompiler.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Clang-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Clang-DetermineCompilerInternal.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Cray-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/CrayClang-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Embarcadero-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Fujitsu-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/GHS-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/GNU-CXX.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/GNU-FindBinUtils.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/GNU.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/HP-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/IAR-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Intel-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/MSVC-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/NVHPC-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/NVIDIA-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/OrangeC-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/PGI-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/PathScale-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/SCO-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/TI-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/TIClang-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Tasking-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/Watcom-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/XL-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageMessage.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindThreads.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindVulkan.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/GNUInstallDirs.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CMakeDetermineLinkerId.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CheckCompilerFlag.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CheckFlagCommonConfig.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Internal/FeatureTesting.cmake \
-	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-Determine-CXX.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX-ABI.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-GNU.cmake \
@@ -1125,6 +1096,7 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/uses_allocator_args.h \
 	C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/utility.h \
 	C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/vector.tcc \
+	C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cassert \
 	C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cctype \
 	C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cerrno \
 	C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/chrono \
@@ -1254,18 +1226,20 @@ appVitaBand_autogen/timestamp: \
 	C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
 	C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
 	C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
-	C:/Users/Propietario/Desktop/VitaBand/CMakeLists.txt \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qml_imports/appVitaBand_conf.cmake \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/maintenance_tool_provider.cmake \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/package-manager.cmake \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/3.30.5/CMakeRCCompiler.cmake \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/3.30.5/CMakeSystem.cmake \
-	C:/Users/Propietario/Desktop/VitaBand/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/moc_predefs.h \
-	C:/Users/Propietario/Desktop/VitaBand/src/BleManager.cpp \
-	C:/Users/Propietario/Desktop/VitaBand/src/BleManager.h \
-	C:/Users/Propietario/Desktop/VitaBand/src/DatabaseManager.cpp \
-	C:/Users/Propietario/Desktop/VitaBand/src/DatabaseManager.h \
-	C:/Users/Propietario/Desktop/VitaBand/src/main.cpp \
+	C:/Users/Propietario/Desktop/VitaBand/movil/CMakeLists.txt \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qt/qml_imports/appVitaBand_conf.cmake \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/maintenance_tool_provider.cmake \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/package-manager.cmake \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/3.30.5/CMakeRCCompiler.cmake \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/CMakeFiles/3.30.5/CMakeSystem.cmake \
+	C:/Users/Propietario/Desktop/VitaBand/movil/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/appVitaBand_autogen/moc_predefs.h \
+	C:/Users/Propietario/Desktop/VitaBand/movil/src/BleManager.cpp \
+	C:/Users/Propietario/Desktop/VitaBand/movil/src/BleManager.h \
+	C:/Users/Propietario/Desktop/VitaBand/movil/src/DatabaseManager.cpp \
+	C:/Users/Propietario/Desktop/VitaBand/movil/src/DatabaseManager.h \
+	C:/Users/Propietario/Desktop/VitaBand/movil/src/Sync_client.cpp \
+	C:/Users/Propietario/Desktop/VitaBand/movil/src/Sync_client.h \
+	C:/Users/Propietario/Desktop/VitaBand/movil/src/main.cpp \
 	C:/Qt/Tools/CMake_64/bin/cmake.exe

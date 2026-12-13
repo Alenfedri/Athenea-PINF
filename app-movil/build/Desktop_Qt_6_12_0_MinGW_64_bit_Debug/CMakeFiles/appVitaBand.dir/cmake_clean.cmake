@@ -146,6 +146,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/appVitaBand.dir/src/BleManager.cpp.obj.d"
   "CMakeFiles/appVitaBand.dir/src/DatabaseManager.cpp.obj"
   "CMakeFiles/appVitaBand.dir/src/DatabaseManager.cpp.obj.d"
+  "CMakeFiles/appVitaBand.dir/src/Sync_client.cpp.obj"
+  "CMakeFiles/appVitaBand.dir/src/Sync_client.cpp.obj.d"
   "CMakeFiles/appVitaBand.dir/src/main.cpp.obj"
   "CMakeFiles/appVitaBand.dir/src/main.cpp.obj.d"
   "VitaBand/appVitaBand.qmltypes"

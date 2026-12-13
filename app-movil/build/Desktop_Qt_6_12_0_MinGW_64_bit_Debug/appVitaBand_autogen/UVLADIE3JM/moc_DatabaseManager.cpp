@@ -88,6 +88,7 @@ template <> constexpr inline auto DatabaseManager::qt_create_metaobjectdata<qt_m
         "observations",
         "activityDistribution",
         "exportPending",
+        "targetDir",
         "markSynced",
         "deleteMeasurements",
         "deleteEverything",
@@ -95,6 +96,7 @@ template <> constexpr inline auto DatabaseManager::qt_create_metaobjectdata<qt_m
         "days",
         "loggedIn",
         "userName",
+        "userEmail",
         "activityActive",
         "activityType",
         "activitySeconds",
@@ -198,35 +200,41 @@ template <> constexpr inline auto DatabaseManager::qt_create_metaobjectdata<qt_m
             { QMetaType::LongLong, 30 }, { QMetaType::LongLong, 31 },
         }}),
         // Method 'exportPending'
-        QtMocHelpers::MethodData<QString()>(49, 2, QMC::AccessPublic, QMetaType::QString),
+        QtMocHelpers::MethodData<QString(const QString &)>(49, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::QString, 50 },
+        }}),
+        // Method 'exportPending'
+        QtMocHelpers::MethodData<QString()>(49, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::QString),
         // Method 'markSynced'
-        QtMocHelpers::MethodData<void()>(50, 2, QMC::AccessPublic, QMetaType::Void),
-        // Method 'deleteMeasurements'
         QtMocHelpers::MethodData<void()>(51, 2, QMC::AccessPublic, QMetaType::Void),
-        // Method 'deleteEverything'
+        // Method 'deleteMeasurements'
         QtMocHelpers::MethodData<void()>(52, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'deleteEverything'
+        QtMocHelpers::MethodData<void()>(53, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'purgeOld'
-        QtMocHelpers::MethodData<void(int)>(53, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 54 },
+        QtMocHelpers::MethodData<void(int)>(54, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 55 },
         }}),
         // Method 'purgeOld'
-        QtMocHelpers::MethodData<void()>(53, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(54, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'loggedIn'
-        QtMocHelpers::PropertyData<bool>(55, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<bool>(56, QMetaType::Bool, QMC::DefaultPropertyFlags, 0),
         // property 'userName'
-        QtMocHelpers::PropertyData<QString>(56, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
+        QtMocHelpers::PropertyData<QString>(57, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
+        // property 'userEmail'
+        QtMocHelpers::PropertyData<QString>(58, QMetaType::QString, QMC::DefaultPropertyFlags, 0),
         // property 'activityActive'
-        QtMocHelpers::PropertyData<bool>(57, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<bool>(59, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
         // property 'activityType'
-        QtMocHelpers::PropertyData<QString>(58, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(60, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'activitySeconds'
-        QtMocHelpers::PropertyData<int>(59, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<int>(61, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
         // property 'pendingCount'
-        QtMocHelpers::PropertyData<int>(60, QMetaType::Int, QMC::DefaultPropertyFlags, 3),
+        QtMocHelpers::PropertyData<int>(62, QMetaType::Int, QMC::DefaultPropertyFlags, 3),
         // property 'lastSync'
-        QtMocHelpers::PropertyData<qint64>(61, QMetaType::LongLong, QMC::DefaultPropertyFlags, 3),
+        QtMocHelpers::PropertyData<qint64>(63, QMetaType::LongLong, QMC::DefaultPropertyFlags, 3),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -294,13 +302,15 @@ void DatabaseManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int 
             if (_a[0]) *reinterpret_cast<QStringList*>(_a[0]) = std::move(_r); }  break;
         case 26: { QVariantList _r = _t->activityDistribution((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])));
             if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 27: { QString _r = _t->exportPending();
+        case 27: { QString _r = _t->exportPending((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 28: _t->markSynced(); break;
-        case 29: _t->deleteMeasurements(); break;
-        case 30: _t->deleteEverything(); break;
-        case 31: _t->purgeOld((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 32: _t->purgeOld(); break;
+        case 28: { QString _r = _t->exportPending();
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 29: _t->markSynced(); break;
+        case 30: _t->deleteMeasurements(); break;
+        case 31: _t->deleteEverything(); break;
+        case 32: _t->purgeOld((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 33: _t->purgeOld(); break;
         default: ;
         }
     }
@@ -319,11 +329,12 @@ void DatabaseManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int 
         switch (_id) {
         case 0: *reinterpret_cast<bool*>(_v) = _t->loggedIn(); break;
         case 1: *reinterpret_cast<QString*>(_v) = _t->userName(); break;
-        case 2: *reinterpret_cast<bool*>(_v) = _t->activityActive(); break;
-        case 3: *reinterpret_cast<QString*>(_v) = _t->activityType(); break;
-        case 4: *reinterpret_cast<int*>(_v) = _t->activitySeconds(); break;
-        case 5: *reinterpret_cast<int*>(_v) = _t->pendingCount(); break;
-        case 6: *reinterpret_cast<qint64*>(_v) = _t->lastSync(); break;
+        case 2: *reinterpret_cast<QString*>(_v) = _t->userEmail(); break;
+        case 3: *reinterpret_cast<bool*>(_v) = _t->activityActive(); break;
+        case 4: *reinterpret_cast<QString*>(_v) = _t->activityType(); break;
+        case 5: *reinterpret_cast<int*>(_v) = _t->activitySeconds(); break;
+        case 6: *reinterpret_cast<int*>(_v) = _t->pendingCount(); break;
+        case 7: *reinterpret_cast<qint64*>(_v) = _t->lastSync(); break;
         default: break;
         }
     }
@@ -348,20 +359,20 @@ int DatabaseManager::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 33)
+        if (_id < 34)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 33;
+        _id -= 34;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 33)
+        if (_id < 34)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 33;
+        _id -= 34;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 7;
+        _id -= 8;
     }
     return _id;
 }

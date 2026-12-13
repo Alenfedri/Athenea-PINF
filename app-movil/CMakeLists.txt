@@ -2,7 +2,7 @@
 #  CMakeLists.txt - "La receta de compilación"
 #  Le dice a Qt qué archivos forman la app. Si añades una pantalla nueva
 #  (un .qml), añádela a la lista QML_FILES de abajo.
-#  Requiere Qt 6.5 o superior (con los módulos Quick, Bluetooth, Sql y Svg).
+#  Requiere Qt 6.5 o superior (con los módulos Quick, Bluetooth, Sql, Network y Svg).
 # =============================================================================
 cmake_minimum_required(VERSION 3.21)
 project(VitaBand VERSION 1.0 LANGUAGES CXX)
@@ -10,13 +10,14 @@ project(VitaBand VERSION 1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Quick QuickControls2 Bluetooth Sql Svg)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Quick QuickControls2 Bluetooth Sql Network Svg)
 qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(appVitaBand
     src/main.cpp
     src/BleManager.h        src/BleManager.cpp
     src/DatabaseManager.h   src/DatabaseManager.cpp
+    src/Sync_client.h       src/Sync_client.cpp
 )
 
 qt_add_qml_module(appVitaBand
@@ -43,7 +44,7 @@ qt_add_qml_module(appVitaBand
 )
 
 target_link_libraries(appVitaBand PRIVATE
-    Qt6::Core Qt6::Gui Qt6::Quick Qt6::QuickControls2 Qt6::Bluetooth Qt6::Sql Qt6::Svg)
+    Qt6::Core Qt6::Gui Qt6::Quick Qt6::QuickControls2 Qt6::Bluetooth Qt6::Sql Qt6::Network Qt6::Svg)
 
 # Android: permisos de Bluetooth. En el AndroidManifest.xml (Qt Creator lo genera) añade:
 #   <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>

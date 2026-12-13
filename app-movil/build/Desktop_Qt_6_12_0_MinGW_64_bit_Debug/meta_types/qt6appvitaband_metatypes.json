@@ -602,7 +602,7 @@
                             }
                         ],
                         "index": 6,
-                        "lineNumber": 41,
+                        "lineNumber": 44,
                         "name": "registerUser",
                         "returnType": "QString"
                     },
@@ -619,21 +619,21 @@
                             }
                         ],
                         "index": 7,
-                        "lineNumber": 43,
+                        "lineNumber": 46,
                         "name": "login",
                         "returnType": "bool"
                     },
                     {
                         "access": "public",
                         "index": 8,
-                        "lineNumber": 44,
+                        "lineNumber": 47,
                         "name": "logout",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 9,
-                        "lineNumber": 45,
+                        "lineNumber": 48,
                         "name": "deleteAccount",
                         "returnType": "bool"
                     },
@@ -646,21 +646,21 @@
                             }
                         ],
                         "index": 10,
-                        "lineNumber": 48,
+                        "lineNumber": 51,
                         "name": "startActivity",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 11,
-                        "lineNumber": 49,
+                        "lineNumber": 52,
                         "name": "finishActivity",
                         "returnType": "QVariantMap"
                     },
                     {
                         "access": "public",
                         "index": 12,
-                        "lineNumber": 50,
+                        "lineNumber": 53,
                         "name": "activities",
                         "returnType": "QVariantList"
                     },
@@ -685,7 +685,7 @@
                             }
                         ],
                         "index": 13,
-                        "lineNumber": 53,
+                        "lineNumber": 56,
                         "name": "history",
                         "returnType": "QVariantList"
                     },
@@ -707,7 +707,7 @@
                         ],
                         "index": 14,
                         "isCloned": true,
-                        "lineNumber": 53,
+                        "lineNumber": 56,
                         "name": "history",
                         "returnType": "QVariantList"
                     },
@@ -736,7 +736,7 @@
                             }
                         ],
                         "index": 15,
-                        "lineNumber": 54,
+                        "lineNumber": 57,
                         "name": "filteredHistory",
                         "returnType": "QVariantList"
                     },
@@ -762,7 +762,7 @@
                         ],
                         "index": 16,
                         "isCloned": true,
-                        "lineNumber": 54,
+                        "lineNumber": 57,
                         "name": "filteredHistory",
                         "returnType": "QVariantList"
                     },
@@ -791,7 +791,7 @@
                             }
                         ],
                         "index": 17,
-                        "lineNumber": 56,
+                        "lineNumber": 59,
                         "name": "saveEcgRecord",
                         "returnType": "bool"
                     },
@@ -804,7 +804,7 @@
                             }
                         ],
                         "index": 18,
-                        "lineNumber": 57,
+                        "lineNumber": 60,
                         "name": "ecgRecords",
                         "returnType": "QVariantList"
                     },
@@ -812,7 +812,7 @@
                         "access": "public",
                         "index": 19,
                         "isCloned": true,
-                        "lineNumber": 57,
+                        "lineNumber": 60,
                         "name": "ecgRecords",
                         "returnType": "QVariantList"
                     },
@@ -833,7 +833,7 @@
                             }
                         ],
                         "index": 20,
-                        "lineNumber": 58,
+                        "lineNumber": 61,
                         "name": "fieldStats",
                         "returnType": "QVariantMap"
                     },
@@ -858,7 +858,7 @@
                             }
                         ],
                         "index": 21,
-                        "lineNumber": 59,
+                        "lineNumber": 62,
                         "name": "series",
                         "returnType": "QVariantList"
                     },
@@ -880,7 +880,7 @@
                         ],
                         "index": 22,
                         "isCloned": true,
-                        "lineNumber": 59,
+                        "lineNumber": 62,
                         "name": "series",
                         "returnType": "QVariantList"
                     },
@@ -897,7 +897,7 @@
                             }
                         ],
                         "index": 23,
-                        "lineNumber": 60,
+                        "lineNumber": 63,
                         "name": "activitySeries",
                         "returnType": "QVariantList"
                     },
@@ -914,7 +914,7 @@
                             }
                         ],
                         "index": 24,
-                        "lineNumber": 61,
+                        "lineNumber": 64,
                         "name": "stats",
                         "returnType": "QVariantMap"
                     },
@@ -931,7 +931,7 @@
                             }
                         ],
                         "index": 25,
-                        "lineNumber": 62,
+                        "lineNumber": 65,
                         "name": "observations",
                         "returnType": "QStringList"
                     },
@@ -948,35 +948,49 @@
                             }
                         ],
                         "index": 26,
-                        "lineNumber": 63,
+                        "lineNumber": 66,
                         "name": "activityDistribution",
                         "returnType": "QVariantList"
                     },
                     {
                         "access": "public",
+                        "arguments": [
+                            {
+                                "name": "targetDir",
+                                "type": "QString"
+                            }
+                        ],
                         "index": 27,
-                        "lineNumber": 66,
+                        "lineNumber": 70,
                         "name": "exportPending",
                         "returnType": "QString"
                     },
                     {
                         "access": "public",
                         "index": 28,
-                        "lineNumber": 67,
+                        "isCloned": true,
+                        "lineNumber": 70,
+                        "name": "exportPending",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "index": 29,
+                        "lineNumber": 71,
                         "name": "markSynced",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 29,
-                        "lineNumber": 70,
+                        "index": 30,
+                        "lineNumber": 74,
                         "name": "deleteMeasurements",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 30,
-                        "lineNumber": 71,
+                        "index": 31,
+                        "lineNumber": 75,
                         "name": "deleteEverything",
                         "returnType": "void"
                     },
@@ -988,16 +1002,16 @@
                                 "type": "int"
                             }
                         ],
-                        "index": 31,
-                        "lineNumber": 72,
+                        "index": 32,
+                        "lineNumber": 76,
                         "name": "purgeOld",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 32,
+                        "index": 33,
                         "isCloned": true,
-                        "lineNumber": 72,
+                        "lineNumber": 76,
                         "name": "purgeOld",
                         "returnType": "void"
                     }
@@ -1044,6 +1058,23 @@
                         "final": false,
                         "index": 2,
                         "lineNumber": 21,
+                        "name": "userEmail",
+                        "notify": "sessionChanged",
+                        "override": false,
+                        "read": "userEmail",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "lineNumber": 22,
                         "name": "activityActive",
                         "notify": "activityChanged",
                         "override": false,
@@ -1059,8 +1090,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 3,
-                        "lineNumber": 22,
+                        "index": 4,
+                        "lineNumber": 23,
                         "name": "activityType",
                         "notify": "activityChanged",
                         "override": false,
@@ -1076,8 +1107,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 4,
-                        "lineNumber": 23,
+                        "index": 5,
+                        "lineNumber": 24,
                         "name": "activitySeconds",
                         "notify": "activityTick",
                         "override": false,
@@ -1093,8 +1124,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 5,
-                        "lineNumber": 24,
+                        "index": 6,
+                        "lineNumber": 25,
                         "name": "pendingCount",
                         "notify": "dataChanged",
                         "override": false,
@@ -1110,8 +1141,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 6,
-                        "lineNumber": 25,
+                        "index": 7,
+                        "lineNumber": 26,
                         "name": "lastSync",
                         "notify": "dataChanged",
                         "override": false,
@@ -1129,28 +1160,28 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 79,
+                        "lineNumber": 83,
                         "name": "sessionChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 80,
+                        "lineNumber": 84,
                         "name": "activityChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 2,
-                        "lineNumber": 81,
+                        "lineNumber": 85,
                         "name": "activityTick",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 3,
-                        "lineNumber": 82,
+                        "lineNumber": 86,
                         "name": "dataChanged",
                         "returnType": "void"
                     }
@@ -1177,7 +1208,7 @@
                             }
                         ],
                         "index": 4,
-                        "lineNumber": 75,
+                        "lineNumber": 79,
                         "name": "onSnapshot",
                         "returnType": "void"
                     },
@@ -1206,7 +1237,7 @@
                             }
                         ],
                         "index": 5,
-                        "lineNumber": 76,
+                        "lineNumber": 80,
                         "name": "onEcgSnapshot",
                         "returnType": "void"
                     }
@@ -1220,6 +1251,142 @@
             }
         ],
         "inputFile": "DatabaseManager.h",
+        "outputRevision": 69
+    },
+    {
+        "classes": [
+            {
+                "className": "SyncClient",
+                "lineNumber": 10,
+                "methods": [
+                    {
+                        "access": "public",
+                        "index": 5,
+                        "lineNumber": 26,
+                        "name": "syncNow",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "lineNumber": 13,
+                        "name": "serverUrl",
+                        "notify": "serverUrlChanged",
+                        "override": false,
+                        "read": "serverUrl",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setServerUrl"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "lineNumber": 14,
+                        "name": "syncing",
+                        "notify": "syncingChanged",
+                        "override": false,
+                        "read": "syncing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "lineNumber": 15,
+                        "name": "lastMessage",
+                        "notify": "lastMessageChanged",
+                        "override": false,
+                        "read": "lastMessage",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false
+                    }
+                ],
+                "qualifiedClassName": "SyncClient",
+                "signals": [
+                    {
+                        "access": "public",
+                        "index": 0,
+                        "lineNumber": 29,
+                        "name": "serverUrlChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 1,
+                        "lineNumber": 30,
+                        "name": "syncingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 2,
+                        "lineNumber": 31,
+                        "name": "lastMessageChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ok",
+                                "type": "bool"
+                            },
+                            {
+                                "name": "message",
+                                "type": "QString"
+                            }
+                        ],
+                        "index": 3,
+                        "lineNumber": 32,
+                        "name": "syncFinished",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "reply",
+                                "type": "QNetworkReply*"
+                            }
+                        ],
+                        "index": 4,
+                        "lineNumber": 35,
+                        "name": "onReplyFinished",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "Sync_client.h",
         "outputRevision": 69
     }
 ]

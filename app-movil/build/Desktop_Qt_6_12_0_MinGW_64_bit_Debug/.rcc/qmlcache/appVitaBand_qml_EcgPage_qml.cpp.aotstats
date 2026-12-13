@@ -1230,7 +1230,7 @@
                             "message": "Could not find signal \"clicked\"."
                         }
                     ],
-                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/qml/EcgPage.qml"
+                    "filePath": "C:/Users/Propietario/Desktop/VitaBand/movil/qml/EcgPage.qml"
                 }
             ],
             "moduleId": "VitaBand(appVitaBand)"

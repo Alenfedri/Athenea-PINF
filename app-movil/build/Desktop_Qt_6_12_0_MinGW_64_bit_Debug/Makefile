@@ -56,10 +56,10 @@ RM = C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand
+CMAKE_SOURCE_DIR = C:\Users\Propietario\Desktop\VitaBand\movil
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
+CMAKE_BINARY_DIR = C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -86,9 +86,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\\CMakeFiles\progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\\CMakeFiles\progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -1324,6 +1324,30 @@ src/DatabaseManager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\appVitaBand.dir\build.make CMakeFiles/appVitaBand.dir/src/DatabaseManager.cpp.s
 .PHONY : src/DatabaseManager.cpp.s
 
+src/Sync_client.obj: src/Sync_client.cpp.obj
+.PHONY : src/Sync_client.obj
+
+# target to build an object file
+src/Sync_client.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\appVitaBand.dir\build.make CMakeFiles/appVitaBand.dir/src/Sync_client.cpp.obj
+.PHONY : src/Sync_client.cpp.obj
+
+src/Sync_client.i: src/Sync_client.cpp.i
+.PHONY : src/Sync_client.i
+
+# target to preprocess a source file
+src/Sync_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\appVitaBand.dir\build.make CMakeFiles/appVitaBand.dir/src/Sync_client.cpp.i
+.PHONY : src/Sync_client.cpp.i
+
+src/Sync_client.s: src/Sync_client.cpp.s
+.PHONY : src/Sync_client.s
+
+# target to generate assembly for a file
+src/Sync_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\appVitaBand.dir\build.make CMakeFiles/appVitaBand.dir/src/Sync_client.cpp.s
+.PHONY : src/Sync_client.cpp.s
+
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
 
@@ -1494,6 +1518,9 @@ help:
 	@echo ... src/DatabaseManager.obj
 	@echo ... src/DatabaseManager.i
 	@echo ... src/DatabaseManager.s
+	@echo ... src/Sync_client.obj
+	@echo ... src/Sync_client.i
+	@echo ... src/Sync_client.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

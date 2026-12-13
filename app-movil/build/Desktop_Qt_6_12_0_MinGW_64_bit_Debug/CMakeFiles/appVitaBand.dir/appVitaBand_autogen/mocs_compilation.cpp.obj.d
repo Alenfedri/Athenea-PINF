@@ -1,7 +1,7 @@
 CMakeFiles/appVitaBand.dir/appVitaBand_autogen/mocs_compilation.cpp.obj: \
- C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\mocs_compilation.cpp \
- C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_BleManager.cpp \
- C:/Users/Propietario/Desktop/VitaBand/src/BleManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\mocs_compilation.cpp \
+ C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_BleManager.cpp \
+ C:/Users/Propietario/Desktop/VitaBand/movil/src/BleManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobject.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobjectdefs.h \
@@ -397,12 +397,52 @@ CMakeFiles/appVitaBand.dir/appVitaBand_autogen/mocs_compilation.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qtmochelpers.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qtmocconstants.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/q20algorithm.h \
- C:\Users\Propietario\Desktop\VitaBand\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_DatabaseManager.cpp \
- C:/Users/Propietario/Desktop/VitaBand/src/DatabaseManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_DatabaseManager.cpp \
+ C:/Users/Propietario/Desktop/VitaBand/movil/src/DatabaseManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/QSqlDatabase \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qsqldatabase.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qtsqlglobal.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qtsql-config.h \
  C:/Qt/6.12.0/mingw_64/include/QtSql/qtsqlexports.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qmetaobject.h \
- C:/Qt/6.12.0/mingw_64/include/QtCore/QVariantMap
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QVariantMap \
+ C:\Users\Propietario\Desktop\VitaBand\movil\build\Desktop_Qt_6_12_0_MinGW_64_bit_Debug\appVitaBand_autogen\UVLADIE3JM/moc_Sync_client.cpp \
+ C:/Users/Propietario/Desktop/VitaBand/movil/src/Sync_client.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/QNetworkAccessManager \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtnetwork-config.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtnetworkexports.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qnetworkrequest.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qhttpheaders.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/qdatetime.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/qcalendar.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/qlocale.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/qspan.h \
+ C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cassert \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/q20iterator.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QSharedDataPointer \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QUrl \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/qurl.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/q26numeric.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/QSslConfiguration \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslconfiguration.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslsocket.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qtcpsocket.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qabstractsocket.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/qiodevice.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qhostaddress.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslerror.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslcertificate.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/qcryptographichash.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qssl.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QFlags \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/QNetworkReply \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/qnetworkreply.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QIODevice \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/QNetworkRequest \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/QNetworkAccessManager \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QString \
+ C:/Qt/6.12.0/mingw_64/include/QtNetwork/QSslError

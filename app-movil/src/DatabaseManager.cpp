@@ -7,6 +7,7 @@
 #include <QSqlError>
 #include <QStandardPaths>
 #include <QDir>
+#include <QFileInfo>
 #include <QDateTime>
 #include <QCryptographicHash>
 #include <QUuid>
@@ -18,8 +19,20 @@
 #include <QSettings>
 #include <QDebug>
 #include <QtMath>
+#include <QHash>
+#include <QSet>
 
 static qint64 nowMs() { return QDateTime::currentMSecsSinceEpoch(); }
+
+static qint64 msToSec(qint64 ms)
+{
+    return ms > 0 ? (ms / 1000) : 0;
+}
+
+static int clampInt16(int v)
+{
+    return qBound(-32767, v, 32767);
+}
 
 DatabaseManager::DatabaseManager(QObject *parent) : QObject(parent)
 {
@@ -45,6 +58,123 @@ bool DatabaseManager::open()
     return true;
 }
 
+
+//
+// Comunicación API REST con el ordenador
+//
+QByteArray DatabaseManager::buildSyncPayload()
+{
+    if (!loggedIn()) return {};
+
+    const QString ownerEmail = m_userEmail.trimmed().toLower();
+    if (ownerEmail.isEmpty() || !ownerEmail.contains('@')) return {};
+
+    QHash<qint64, QString> actIdToUid;
+    QJsonArray actividadesArr;
+    QSet<QString> incluidasActUids;
+
+    QSqlQuery qActAll(m_db);
+    qActAll.prepare("SELECT id, uid, type, start_ts, end_ts, synced FROM activities "
+                    "WHERE user_id = ? AND end_ts IS NOT NULL AND end_ts >= start_ts ORDER BY start_ts ASC");
+    qActAll.addBindValue(m_userId);
+    qActAll.exec();
+    while (qActAll.next()) {
+        const qint64 actId = qActAll.value(0).toLongLong();
+        QString actUid = qActAll.value(1).toString().trimmed();
+        if (actUid.isEmpty()) actUid = QString("act-%1").arg(actId);
+        actIdToUid[actId] = actUid;
+
+        const qint64 startSec = qActAll.value(3).toLongLong() > 0 ? (qActAll.value(3).toLongLong() / 1000) : 0;
+        const qint64 endSec   = qActAll.value(4).toLongLong() > 0 ? (qActAll.value(4).toLongLong() / 1000) : 0;
+        const int actSynced   = qActAll.value(5).toInt();
+        const QString tipo    = qActAll.value(2).toString().trimmed().left(40);
+
+        if (actSynced == 0 && startSec > 0 && endSec >= startSec && !incluidasActUids.contains(actUid)) {
+            incluidasActUids.insert(actUid);
+            QJsonObject aObj{{"uid", actUid}, {"inicio", startSec}, {"fin", endSec}};
+            if (!tipo.isEmpty()) aObj["tipo"] = tipo;
+            actividadesArr << aObj;
+        }
+    }
+
+    QJsonArray medicionesArr;
+    QJsonArray ecgArr;
+
+    QSqlQuery qMed(m_db);
+    qMed.prepare("SELECT uuid, ts, hr, rr, temp, activity, kind, activity_id, has_ecg, ecg_data "
+                 "FROM measurements WHERE user_id = ? AND synced = 0 ORDER BY ts ASC");
+    qMed.addBindValue(m_userId);
+    qMed.exec();
+
+    while (qMed.next()) {
+        const QString uid = qMed.value(0).toString().trimmed();
+        const qint64 tsSec = qMed.value(1).toLongLong() > 0 ? (qMed.value(1).toLongLong() / 1000) : 0;
+        const double hr = qMed.value(2).toDouble();
+        if (uid.isEmpty() || tsSec <= 0 || hr < 20.0 || hr > 250.0) continue;
+
+        QJsonObject mObj{{"uid", uid}, {"ts", tsSec}, {"bpm", hr}};
+
+        const double rr = qMed.value(3).toDouble();
+        if (!qMed.value(3).isNull() && rr >= 0.0 && rr <= 100.0) mObj["rpm"] = rr;
+
+        const double temp = qMed.value(4).toDouble();
+        if (!qMed.value(4).isNull() && temp >= 20.0 && temp <= 45.0) mObj["temp"] = temp;
+
+        const int actLevel = qMed.value(5).toInt();
+        if (!qMed.value(5).isNull() && (actLevel == 0 || actLevel == 1 || actLevel == 2 || actLevel == 255)) {
+            mObj["actividad"] = actLevel;
+        }
+
+        const QString kind = qMed.value(6).toString().trimmed().toLower();
+        const qint64 actId = qMed.value(7).toLongLong();
+        const QString resolvedActUid = actIdToUid.value(actId);
+
+        if (kind == "activity" && !resolvedActUid.isEmpty()) {
+            mObj["etiqueta"] = "ACTIVIDAD";
+            mObj["actividad_uid"] = resolvedActUid;
+        } else {
+            mObj["etiqueta"] = "PERIODICO";
+        }
+
+        medicionesArr << mObj;
+
+        const bool hasEcg = qMed.value(8).toInt() == 1;
+        const QVariantList samples = hasEcg ? parseEcg(qMed.value(9).toString()) : QVariantList();
+        if (hasEcg && !samples.isEmpty()) {
+            QJsonArray minsArr, maxsArr;
+            const int n = qMin(static_cast<int>(samples.size()), 3600);
+            for (int i = 0; i < n; ++i) {
+                const int val = qBound(-32767, samples.at(i).toInt(), 32767);
+                minsArr.append(val);
+                maxsArr.append(val);
+            }
+            if (!minsArr.isEmpty()) {
+                ecgArr << QJsonObject{
+                    {"ts_inicio", tsSec},
+                    {"paso_s", 1},
+                    {"minimos", minsArr},
+                    {"maximos", maxsArr}
+                };
+            }
+        }
+    }
+
+    if (actividadesArr.isEmpty() && medicionesArr.isEmpty() && ecgArr.isEmpty()) {
+        return {};
+    }
+
+    QJsonObject root{
+        {"version", 1},
+        {"usuario", ownerEmail},
+        {"generado", QDateTime::currentDateTimeUtc().toString(Qt::ISODate)},
+        {"actividades", actividadesArr},
+        {"mediciones", medicionesArr},
+        {"ecg", ecgArr}
+    };
+
+    return QJsonDocument(root).toJson(QJsonDocument::Compact);
+}
+
 bool DatabaseManager::exec(const QString &sql, const QVariantList &args)
 {
     QSqlQuery q(m_db);
@@ -65,6 +195,7 @@ void DatabaseManager::createTables()
          " created_at INTEGER)");
     exec("CREATE TABLE IF NOT EXISTS activities ("
          " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+         " uid TEXT,"
          " user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,"
          " type TEXT, start_ts INTEGER, end_ts INTEGER,"
          " avg_hr REAL, max_hr REAL, min_hr REAL, avg_rr REAL, avg_temp REAL,"
@@ -80,7 +211,19 @@ void DatabaseManager::createTables()
          " has_ecg INTEGER DEFAULT 0,"             // 1 si lleva trazado ECG adjunto
          " ecg_data TEXT,"                         // muestras ECG serializadas
          " synced INTEGER DEFAULT 0)");            // 0 = pendiente, 1 = ya enviado (RF-21, 28)
-    // Migración segura para bases de datos existentes creadas sin columnas ECG.
+
+    // Migración segura para bases de datos existentes creadas sin columnas nuevas.
+    QSqlQuery actInfo(m_db);
+    bool hasActUidCol = false;
+    if (actInfo.exec("PRAGMA table_info(activities)")) {
+        while (actInfo.next()) {
+            if (actInfo.value(1).toString() == "uid") hasActUidCol = true;
+        }
+    }
+    if (!hasActUidCol) exec("ALTER TABLE activities ADD COLUMN uid TEXT");
+    exec("UPDATE activities SET uid = 'act-' || id WHERE uid IS NULL OR trim(uid) = ''");
+    exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_activities_uid ON activities(uid)");
+
     QSqlQuery info(m_db);
     bool hasEcgCol = false, hasEcgDataCol = false;
     if (info.exec("PRAGMA table_info(measurements)")) {
@@ -119,19 +262,21 @@ QString DatabaseManager::registerUser(const QString &name, const QString &surnam
 
     const QString salt = QUuid::createUuid().toString(QUuid::WithoutBraces);
     exec("INSERT INTO users(username,name,surname,email,salt,pass_hash,created_at) VALUES(?,?,?,?,?,?,?)",
-         {username.trimmed(), name.trimmed(), surname.trimmed(), email.trimmed(), salt, hash(salt, password), nowMs()});
+         {username.trimmed(), name.trimmed(), surname.trimmed(), email.trimmed().toLower(),
+          salt, hash(salt, password), nowMs()});
     return login(username, password) ? QString() : "invalid";   // tras registrarse, entra directamente
 }
 
 bool DatabaseManager::login(const QString &username, const QString &password)
 {
     QSqlQuery q(m_db);
-    q.prepare("SELECT id,name,salt,pass_hash FROM users WHERE username = ?");
+    q.prepare("SELECT id,name,email,salt,pass_hash FROM users WHERE username = ?");
     q.addBindValue(username.trimmed());
     if (!q.exec() || !q.next()) return false;
-    if (hash(q.value(2).toString(), password) != q.value(3).toString()) return false;
+    if (hash(q.value(3).toString(), password) != q.value(4).toString()) return false;
     m_userId = q.value(0).toInt();
     m_displayName = q.value(1).toString();
+    m_userEmail = q.value(2).toString().trimmed().toLower();
     purgeOld(30);       // al entrar, limpia mediciones periódicas de más de 30 días (RF-40)
     emit sessionChanged(); emit dataChanged();
     return true;
@@ -140,7 +285,7 @@ bool DatabaseManager::login(const QString &username, const QString &password)
 void DatabaseManager::logout()
 {
     if (activityActive()) finishActivity();
-    m_userId = 0; m_displayName.clear();
+    m_userId = 0; m_displayName.clear(); m_userEmail.clear();
     emit sessionChanged();
 }
 
@@ -236,9 +381,10 @@ void DatabaseManager::startActivity(const QString &type)
     if (!loggedIn() || activityActive()) return;
     m_activityStart = nowMs();
     m_activityType = type;
+    const QString actUid = "act-" + QUuid::createUuid().toString(QUuid::WithoutBraces).left(16);
     QSqlQuery q(m_db);
-    q.prepare("INSERT INTO activities(user_id,type,start_ts) VALUES(?,?,?)");
-    q.addBindValue(m_userId); q.addBindValue(type); q.addBindValue(m_activityStart);
+    q.prepare("INSERT INTO activities(uid,user_id,type,start_ts,synced) VALUES(?,?,?,?,0)");
+    q.addBindValue(actUid); q.addBindValue(m_userId); q.addBindValue(type); q.addBindValue(m_activityStart);
     q.exec();
     m_activityId = q.lastInsertId().toLongLong();
     m_clock.start();
@@ -257,7 +403,7 @@ QVariantMap DatabaseManager::finishActivity()
     if (q.next()) {
         out = {{"type", m_activityType}, {"start", m_activityStart}, {"end", end}, {"seconds", int((end - m_activityStart) / 1000)},
                {"avgHr", q.value(0)}, {"maxHr", q.value(1)}, {"minHr", q.value(2)}, {"avgRr", q.value(3)}, {"avgTemp", q.value(4)}};
-        exec("UPDATE activities SET end_ts=?,avg_hr=?,max_hr=?,min_hr=?,avg_rr=?,avg_temp=? WHERE id=?",
+        exec("UPDATE activities SET end_ts=?,avg_hr=?,max_hr=?,min_hr=?,avg_rr=?,avg_temp=?,synced=0 WHERE id=?",
              {end, q.value(0), q.value(1), q.value(2), q.value(3), q.value(4), m_activityId});
     }
     out["id"] = m_activityId;
@@ -308,7 +454,7 @@ QVariantList DatabaseManager::history(qint64 fromMs, qint64 toMs, const QString 
 }
 
 QVariantList DatabaseManager::filteredHistory(qint64 fromMs, qint64 toMs, const QString &paramType,
-                                            const QString &timeActivityFilter, int limit)
+                                              const QString &timeActivityFilter, int limit)
 {
     QVariantList list;
     if (!loggedIn()) return list;
@@ -389,7 +535,7 @@ QVariantMap DatabaseManager::fieldStats(qint64 fromMs, qint64 toMs, const QStrin
     if (!ok.contains(field) || !loggedIn()) return {};
     QSqlQuery q(m_db);
     q.prepare("SELECT COUNT(*),AVG(" + field + "),MIN(" + field + "),MAX(" + field + ") "
-              "FROM measurements WHERE user_id=? AND ts BETWEEN ? AND ? AND " + field + " >= 0");
+                                                                                     "FROM measurements WHERE user_id=? AND ts BETWEEN ? AND ? AND " + field + " >= 0");
     q.addBindValue(m_userId); q.addBindValue(fromMs); q.addBindValue(toMs);
     q.exec();
     if (q.next())
@@ -448,8 +594,8 @@ QVariantMap DatabaseManager::stats(qint64 fromMs, qint64 toMs)
     q.exec();
     QVariantMap m;
     if (q.next()) m = {{"count", q.value(0)}, {"hrAvg", q.value(1)}, {"hrMin", q.value(2)}, {"hrMax", q.value(3)},
-                       {"rrAvg", q.value(4)}, {"rrMin", q.value(5)}, {"rrMax", q.value(6)},
-                       {"tAvg", q.value(7)}, {"tMin", q.value(8)}, {"tMax", q.value(9)}};
+             {"rrAvg", q.value(4)}, {"rrMin", q.value(5)}, {"rrMax", q.value(6)},
+             {"tAvg", q.value(7)}, {"tMin", q.value(8)}, {"tMax", q.value(9)}};
     return m;
 }
 
@@ -488,43 +634,190 @@ QStringList DatabaseManager::observations(qint64 fromMs, qint64 toMs)
 }
 
 // ---------------------------------------------------------------------------
-//  Sincronización: se crea un archivo JSON con lo pendiente. La app de PC
-//  (que no forma parte de este proyecto) leerá este formato.
+//  Sincronización móvil -> escritorio (Contrato v1: escritura .tmp -> .json)
 // ---------------------------------------------------------------------------
-QString DatabaseManager::exportPending()
+QString DatabaseManager::exportPending(const QString &targetDir)
 {
-    QJsonArray arr;
-    QSqlQuery q(m_db);
-    q.prepare("SELECT uuid,ts,hr,rr,temp,activity,kind,activity_id,has_ecg,ecg_data FROM measurements WHERE user_id=? AND synced=0 ORDER BY ts");
-    q.addBindValue(m_userId);
-    q.exec();
-    while (q.next()) {
-        const bool hasEcg = q.value(8).toInt() == 1;
-        QJsonObject obj{{"uuid", q.value(0).toString()}, {"ts", q.value(1).toLongLong()}, {"hr", q.value(2).toDouble()},
-                        {"rr", q.value(3).toDouble()}, {"temp", q.value(4).toDouble()}, {"activity", q.value(5).toInt()},
-                        {"kind", q.value(6).toString()}, {"activityId", q.value(7).toLongLong()},
-                        {"hasEcg", hasEcg}};
-        if (hasEcg) {
-            QJsonArray ecgArr;
-            const auto samples = parseEcg(q.value(9).toString());
-            for (const auto &s : samples) ecgArr.append(s.toInt());
-            obj["ecgSamples"] = ecgArr;
+    if (!loggedIn()) return QString();
+
+    const QString ownerEmail = m_userEmail.trimmed().toLower();
+    if (ownerEmail.isEmpty() || !ownerEmail.contains('@')) return QString();
+
+    // Mapa activity_id -> uid estable para enlazar mediciones sin romper referencias.
+    QHash<qint64, QString> actIdToUid;
+    QJsonArray actividadesArr;
+    QSet<QString> incluidasActUids;
+
+    QSqlQuery qActAll(m_db);
+    qActAll.prepare("SELECT id, uid, type, start_ts, end_ts, synced FROM activities "
+                    "WHERE user_id = ? AND end_ts IS NOT NULL AND end_ts >= start_ts ORDER BY start_ts ASC");
+    qActAll.addBindValue(m_userId);
+    qActAll.exec();
+    while (qActAll.next()) {
+        const qint64 actId = qActAll.value(0).toLongLong();
+        QString actUid = qActAll.value(1).toString().trimmed();
+        if (actUid.isEmpty()) actUid = QString("act-%1").arg(actId);
+        actIdToUid[actId] = actUid;
+
+        const qint64 startSec = msToSec(qActAll.value(3).toLongLong());
+        const qint64 endSec = msToSec(qActAll.value(4).toLongLong());
+        const int actSynced = qActAll.value(5).toInt();
+        const QString tipo = qActAll.value(2).toString().trimmed().left(40);
+
+        if (actSynced == 0 && startSec > 0 && endSec >= startSec && !incluidasActUids.contains(actUid)) {
+            incluidasActUids.insert(actUid);
+            QJsonObject aObj{
+                {"uid", actUid},
+                {"inicio", startSec},
+                {"fin", endSec}
+            };
+            if (!tipo.isEmpty()) aObj["tipo"] = tipo;
+            actividadesArr << aObj;
         }
-        arr << obj;
     }
-    QJsonObject root{{"version", 1}, {"user", m_displayName}, {"exportedAt", nowMs()}, {"measurements", arr}};
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/exports";
+
+    QJsonArray medicionesArr;
+    QJsonArray ecgArr;
+
+    QSqlQuery qMed(m_db);
+    qMed.prepare("SELECT uuid, ts, hr, rr, temp, activity, kind, activity_id, has_ecg, ecg_data "
+                 "FROM measurements WHERE user_id = ? AND synced = 0 ORDER BY ts ASC");
+    qMed.addBindValue(m_userId);
+    qMed.exec();
+
+    while (qMed.next()) {
+        const QString uid = qMed.value(0).toString().trimmed();
+        const qint64 tsSec = msToSec(qMed.value(1).toLongLong());
+        const double hr = qMed.value(2).toDouble();
+        if (uid.isEmpty() || tsSec <= 0 || hr < 20.0 || hr > 250.0) continue;
+
+        QJsonObject mObj{
+            {"uid", uid},
+            {"ts", tsSec},
+            {"bpm", hr}
+        };
+
+        const double rr = qMed.value(3).toDouble();
+        if (!qMed.value(3).isNull() && rr >= 0.0 && rr <= 100.0) {
+            mObj["rpm"] = rr;
+        }
+
+        const double temp = qMed.value(4).toDouble();
+        if (!qMed.value(4).isNull() && temp >= 20.0 && temp <= 45.0) {
+            mObj["temp"] = temp;
+        }
+
+        const int actLevel = qMed.value(5).toInt();
+        if (!qMed.value(5).isNull() && (actLevel == 0 || actLevel == 1 || actLevel == 2 || actLevel == 255)) {
+            mObj["actividad"] = actLevel;
+        }
+
+        const QString kind = qMed.value(6).toString().trimmed().toLower();
+        const qint64 actId = qMed.value(7).toLongLong();
+        const QString resolvedActUid = actIdToUid.value(actId);
+
+        // Regla del contrato: si lleva actividad asociada y corresponde a actividad,
+        // etiqueta = "ACTIVIDAD" con actividad_uid; si es periódica sin actividad,
+        // etiqueta = "PERIODICO" y NO lleva actividad_uid.
+        if (kind == "activity" && !resolvedActUid.isEmpty()) {
+            mObj["etiqueta"] = "ACTIVIDAD";
+            mObj["actividad_uid"] = resolvedActUid;
+            if (!incluidasActUids.contains(resolvedActUid)) {
+                QSqlQuery qSingleAct(m_db);
+                qSingleAct.prepare("SELECT type, start_ts, end_ts FROM activities WHERE id = ? AND user_id = ?");
+                qSingleAct.addBindValue(actId);
+                qSingleAct.addBindValue(m_userId);
+                if (qSingleAct.exec() && qSingleAct.next()) {
+                    const qint64 sSec = msToSec(qSingleAct.value(1).toLongLong());
+                    const qint64 eSec = msToSec(qSingleAct.value(2).toLongLong());
+                    if (sSec > 0 && eSec >= sSec) {
+                        incluidasActUids.insert(resolvedActUid);
+                        QJsonObject aObj{
+                            {"uid", resolvedActUid},
+                            {"inicio", sSec},
+                            {"fin", eSec}
+                        };
+                        const QString t = qSingleAct.value(0).toString().trimmed().left(40);
+                        if (!t.isEmpty()) aObj["tipo"] = t;
+                        actividadesArr << aObj;
+                    }
+                }
+            }
+        } else {
+            mObj["etiqueta"] = "PERIODICO";
+        }
+
+        medicionesArr << mObj;
+
+        // Envolvente ECG por segundo (paso_s = 1, minimos <= maximos, int16)
+        const bool hasEcg = qMed.value(8).toInt() == 1;
+        const QVariantList samples = hasEcg ? parseEcg(qMed.value(9).toString()) : QVariantList();
+        if (hasEcg && !samples.isEmpty()) {
+            QJsonArray minsArr;
+            QJsonArray maxsArr;
+            const int n = qMin(static_cast<int>(samples.size()), 3600);
+            for (int i = 0; i < n; ++i) {
+                const int val = clampInt16(samples.at(i).toInt());
+                minsArr.append(val);
+                maxsArr.append(val);
+            }
+            if (!minsArr.isEmpty()) {
+                ecgArr << QJsonObject{
+                    {"ts_inicio", tsSec},
+                    {"paso_s", 1},
+                    {"minimos", minsArr},
+                    {"maximos", maxsArr}
+                };
+            }
+        }
+    }
+
+    QJsonObject root{
+        {"version", 1},
+        {"usuario", ownerEmail},
+        {"generado", QDateTime::currentDateTimeUtc().toString(Qt::ISODate)},
+        {"actividades", actividadesArr},
+        {"mediciones", medicionesArr},
+        {"ecg", ecgArr}
+    };
+
+    const QString dir = targetDir.trimmed().isEmpty()
+                            ? (QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/exports")
+                            : targetDir.trimmed();
     QDir().mkpath(dir);
-    const QString path = dir + "/sync_" + QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss") + ".json";
-    QFile f(path);
-    if (!f.open(QIODevice::WriteOnly)) return QString();
-    f.write(QJsonDocument(root).toJson(QJsonDocument::Compact));
-    return path;
+
+    const QString baseName = "sync_" + QDateTime::currentDateTimeUtc().toString("yyyyMMdd_HHmmss") + ".json";
+    const QString finalPath = dir + "/" + baseName;
+    const QString tmpPath = finalPath + ".tmp";
+
+    QFile tmpFile(tmpPath);
+    if (!tmpFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        return QString();
+    }
+    const QByteArray payload = QJsonDocument(root).toJson(QJsonDocument::Compact);
+    if (tmpFile.write(payload) != payload.size()) {
+        tmpFile.close();
+        tmpFile.remove();
+        return QString();
+    }
+    tmpFile.flush();
+    tmpFile.close();
+
+    if (QFile::exists(finalPath)) {
+        QFile::remove(finalPath);
+    }
+    if (!QFile::rename(tmpPath, finalPath)) {
+        tmpFile.remove();
+        return QString();
+    }
+
+    return finalPath;
 }
 
 void DatabaseManager::markSynced()
 {
     exec("UPDATE measurements SET synced=1 WHERE user_id=? AND synced=0", {m_userId});
+    exec("UPDATE activities SET synced=1 WHERE user_id=? AND synced=0", {m_userId});
     m_lastSync = nowMs();
     QSettings().setValue("lastSync", m_lastSync);
     emit dataChanged();

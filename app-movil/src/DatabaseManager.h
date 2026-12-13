@@ -18,6 +18,7 @@ class DatabaseManager : public QObject
     Q_OBJECT
     Q_PROPERTY(bool loggedIn READ loggedIn NOTIFY sessionChanged)
     Q_PROPERTY(QString userName READ userName NOTIFY sessionChanged)
+    Q_PROPERTY(QString userEmail READ userEmail NOTIFY sessionChanged)
     Q_PROPERTY(bool activityActive READ activityActive NOTIFY activityChanged)
     Q_PROPERTY(QString activityType READ activityType NOTIFY activityChanged)
     Q_PROPERTY(int activitySeconds READ activitySeconds NOTIFY activityTick)
@@ -30,11 +31,13 @@ public:
 
     bool loggedIn() const { return m_userId > 0; }
     QString userName() const { return m_displayName; }
+    QString userEmail() const { return m_userEmail; }
     bool activityActive() const { return m_activityId > 0; }
     QString activityType() const { return m_activityType; }
     int activitySeconds() const;
     int pendingCount() const;
     qint64 lastSync() const { return m_lastSync; }
+    QByteArray buildSyncPayload();
 
     // ---- Cuenta de usuario (RF-01, 02, 41) ----
     // Devuelve "" si todo fue bien, o un código de error ("exists", "invalid"...)
@@ -62,8 +65,9 @@ public:
     Q_INVOKABLE QStringList observations(qint64 fromMs, qint64 toMs);    // textos orientativos, NO diagnósticos
     Q_INVOKABLE QVariantList activityDistribution(qint64 fromMs, qint64 toMs);
 
-    // ---- Sincronización con el PC (RF-18..21, 28) ----
-    Q_INVOKABLE QString exportPending();       // crea un archivo JSON con lo pendiente
+    // ---- Sincronización móvil -> escritorio (RF-18..21, 28) ----
+    // Si targetDir está vacío, usa AppDataLocation/exports. Escribe en .tmp y renombra a .json.
+    Q_INVOKABLE QString exportPending(const QString &targetDir = QString());
     Q_INVOKABLE void markSynced();             // marca lo pendiente como enviado
 
     // ---- Borrado y mantenimiento (RF-38, 40, 46) ----
@@ -93,6 +97,7 @@ private:
     QSqlDatabase m_db;
     int m_userId = 0;
     QString m_displayName;
+    QString m_userEmail;
     qint64 m_activityId = 0, m_activityStart = 0, m_lastSync = 0;
     QString m_activityType;
     int m_tick = 0;

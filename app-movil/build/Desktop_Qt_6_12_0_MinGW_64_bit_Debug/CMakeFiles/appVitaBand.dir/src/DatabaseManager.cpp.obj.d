@@ -1,6 +1,6 @@
 CMakeFiles/appVitaBand.dir/src/DatabaseManager.cpp.obj: \
- C:\Users\Propietario\Desktop\VitaBand\src\DatabaseManager.cpp \
- C:\Users\Propietario\Desktop\VitaBand\src\DatabaseManager.h \
+ C:\Users\Propietario\Desktop\VitaBand\movil\src\DatabaseManager.cpp \
+ C:\Users\Propietario\Desktop\VitaBand\movil\src\DatabaseManager.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QObject \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobject.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qobjectdefs.h \
@@ -414,6 +414,7 @@ CMakeFiles/appVitaBand.dir/src/DatabaseManager.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qfile.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qfileinfo.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qtimezone.h \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QFileInfo \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QDateTime \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QCryptographicHash \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qcryptographichash.h \
@@ -437,4 +438,6 @@ CMakeFiles/appVitaBand.dir/src/DatabaseManager.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QSettings \
  C:/Qt/6.12.0/mingw_64/include/QtCore/qsettings.h \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QDebug \
- C:/Qt/6.12.0/mingw_64/include/QtCore/QtMath
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QtMath \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QHash \
+ C:/Qt/6.12.0/mingw_64/include/QtCore/QSet
