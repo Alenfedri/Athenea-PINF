@@ -37,8 +37,8 @@
 ```text
 ┌───────────────────────────┐       ┌──────────────────┐       ┌─────────────────────────┐
 │ Hardware Real (ESP32-C6)  │       │                  │       │                         │
-│            ó              │ ────► │   Broker MQTT    │ ◄───► │    Aplicación Móvil     │
-│  Script Mock en Python    │       │  (Topics JSON)   │       │ (UI + Lógica + Histor.) │
+│            ó              │ ────► │       BLE        │ ◄───► │    Aplicación Móvil     │
+│  Script Mock en Python    │       │                  │       │ (UI + Lógica + Histor.) │
 └───────────────────────────┘       └──────────────────┘       └─────────────────────────┘
 ```
 
