@@ -1,8 +1,8 @@
-# 🫀 VitaBand — Arquitectura MQTT y Aplicación Móvil (v2)
+# 🫀 VitaBand — Arquitectura API REST y Aplicación Móvil (v2)
 
 ![Universidad de Cádiz](https://img.shields.io/badge/UCA-Escuela_Superior_de_Ingenier%C3%ADa-005A8B?style=flat-square)
 ![Hardware](https://img.shields.io/badge/Hardware-XIAO_ESP32--C6_(PCB_v2)-2EA44F?style=flat-square)
-![Protocolo](https://img.shields.io/badge/Transporte-BLE_5_%E2%86%94_MQTT-FF6F00?style=flat-square)
+![Protocolo](https://img.shields.io/badge/Transporte-BLE_5_%E2%86%94_REST-FF6F00?style=flat-square)
 ![Frecuencia ECG](https://img.shields.io/badge/Muestreo_ECG-100_Hz-blueviolet?style=flat-square)
 ![Estado](https://img.shields.io/badge/Estado-Prototipo_Acad%C3%A9mico-lightgrey?style=flat-square)
 
@@ -18,7 +18,7 @@
   - [2.1. Hardware, Pinout y Alimentación](#21-hardware-pinout-y-alimentación)
   - [2.2. Sensores y Procesamiento Embarcado (Firmware)](#22-sensores-y-procesamiento-embarcado-firmware)
   - [2.3. Máquinas de Estados, Histéresis y Matrices de Interpretación](#23-máquinas-de-estados-histéresis-y-matrices-de-interpretación)
-  - [2.4. Protocolo BLE Original (Referencia para Pasarela BLE↔MQTT y Mock)](#24-protocolo-ble-original-referencia-para-pasarela-blemqtt-y-mock)
+  - [2.4. Protocolo BLE Original (Referencia para Pasarela BLE↔REST y Mock)](#24-protocolo-ble-original-referencia-para-pasarela-blerest-y-mock)
   - [2.5. Casos Borde y Limitaciones Experimentales Conocidas](#25-casos-borde-y-limitaciones-experimentales-conocidas)
 - [3. Requisitos Funcionales y de Calidad (App Móvil)](#3-requisitos-funcionales-y-de-calidad-app-móvil)
   
@@ -118,7 +118,7 @@ Cada magnitud se clasifica en tres niveles discretos: `0` (Bajo), `1` (Medio / N
 
 ---
 
-### 2.4. Protocolo BLE Original (Referencia para Pasarela BLE↔MQTT y Mock)
+### 2.4. Protocolo BLE Original (Referencia para Pasarela BLE↔REST y Mock)
 
 * **Nombre del dispositivo:** `"VitaBand"`
 
