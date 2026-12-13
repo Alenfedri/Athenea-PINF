@@ -105,8 +105,9 @@ def get_app_data_dir() -> Path:
 class ServidorRestSync:
     """Servidor HTTP local en segundo plano para recibir paquetes REST desde el móvil."""
 
-    def __init__(self, ruta_bd: str, usuario_email: str, host: str = "0.0.0.0", port: int = 8000):
+    def __init__(self, ruta_bd: str, usuario_id: int, usuario_email: str, host: str = "0.0.0.0", port: int = 8000):
         self._ruta_bd = ruta_bd
+        self._usuario_id = usuario_id
         self._usuario_email = usuario_email.strip().lower()
         self._host = host
         self._port = port
@@ -119,6 +120,7 @@ class ServidorRestSync:
     def _configurar_rutas(self) -> None:
         app = self._app
         ruta_bd = self._ruta_bd
+        usuario_id = self._usuario_id
         usuario_esperado = self._usuario_email
         lock = self._lock
 
@@ -142,7 +144,7 @@ class ServidorRestSync:
                     }), 403
 
                 with lock:
-                    repo = RepositorioHistorial(ruta_bd)
+                    repo = RepositorioHistorial(ruta_bd, usuario_id=usuario_id)
                     try:
                         resultado = repo.importar_paquete(paquete)
                     finally:
@@ -228,7 +230,13 @@ def main() -> int:
             # 2. Sesión: API REST, ViewModel y ventana atados a este usuario (RF-03)
             sesion = auth.requerir_sesion()
             correo_usuario = getattr(sesion, "email", "") or getattr(sesion, "correo", "") or ""
-            servidor_rest = ServidorRestSync(ruta_bd, correo_usuario, host="0.0.0.0", port=8000)
+            servidor_rest = ServidorRestSync(
+                ruta_bd,
+                usuario_id=sesion.usuario_id,
+                usuario_email=sesion.email,
+                host="0.0.0.0",
+                port=8000,
+            )
             servidor_rest.iniciar()
 
             activa = SesionActiva(app, config, sesion, ruta_bd, ajustes, auth=auth)
