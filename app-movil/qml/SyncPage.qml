@@ -21,7 +21,55 @@ Item {
 
     GradientBg { anchors.fill: parent }
     PageHeader { id: hdr; title: Lang.t("sync"); anchors { top: parent.top; left: parent.left; right: parent.right } }
+    Popup {
+        id: helpPopup
+        modal: true
+        focus: true
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(page.width - Theme.margin * 2, 340)
+        padding: 18
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
 
+        enter: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 160 } }
+        exit: Transition { NumberAnimation { property: "opacity"; from: 1; to: 0; duration: 120 } }
+
+        background: Rectangle {
+            radius: 16
+            color: Theme.grayDark
+            border.color: Theme.cyan
+            border.width: 1
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 10
+
+            Text {
+                text: "¿Cómo conectar el móvil con el ordenador?"
+                color: Theme.white
+                font.bold: true
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+            Text {
+                text: "Para realizar la conexión entre el móvil y el PC, introduce la dirección IP del ordenador en el campo de texto «Servidor del ordenador» de esta pantalla, junto con el puerto. Por ejemplo: http://192.168.1.50:8000"
+                color: Theme.white
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+            Text {
+                text: "Después pulsa «Probar» para comprobar que la conexión funciona."
+                color: Theme.gray
+                font.pixelSize: Theme.fontSmall
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+            VButton {
+                text: "Entendido"
+                Layout.fillWidth: true
+                onClicked: helpPopup.close()
+            }
+        }
+    }
     Flickable {
         anchors { top: hdr.bottom; left: parent.left; right: parent.right; bottom: parent.bottom }
         contentHeight: mainCol.implicitHeight + Theme.margin * 2
@@ -87,10 +135,39 @@ Item {
                     width: parent.width
                     spacing: 10
 
-                    Text {
-                        text: "Servidor del ordenador (IP y puerto)"
-                        color: Theme.gray
-                        font.pixelSize: Theme.fontSmall
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+
+                        Text {
+                            text: "Servidor del ordenador (IP y puerto)"
+                            color: Theme.gray
+                            font.pixelSize: Theme.fontSmall
+                            Layout.fillWidth: true
+                        }
+
+                        // Botón de ayuda "?"
+                        Rectangle {
+                            width: 24; height: 24; radius: 12
+                            color: "transparent"
+                            border.color: Theme.cyan
+                            border.width: 1.5
+                            Accessible.role: Accessible.Button
+                            Accessible.name: "Ayuda"
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: "?"
+                                color: Theme.cyan
+                                font.bold: true
+                                font.pixelSize: Theme.fontSmall + 2
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                anchors.margins: -8          // amplía la zona de pulsación (~40 px) para que sea fácil acertar con el dedo
+                                onClicked: helpPopup.open()
+                            }
+                        }
                     }
 
                     RowLayout {

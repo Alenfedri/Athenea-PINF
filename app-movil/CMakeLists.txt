@@ -20,6 +20,9 @@ qt_add_executable(appVitaBand
     src/Sync_client.h       src/Sync_client.cpp
 )
 
+set_target_properties(appVitaBand PROPERTIES
+   QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
+
 qt_add_qml_module(appVitaBand
     URI VitaBand
     VERSION 1.0

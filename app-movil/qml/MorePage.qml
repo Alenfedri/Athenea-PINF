@@ -1,5 +1,5 @@
 // MorePage.qml - Pestaña "Más": menú que lleva a las pantallas secundarias.
-//   Conexión · Sincronización · Estadísticas · Ajustes · Plantilla · Cerrar sesión
+//   Conexión · Sincronización · Estadísticas · Ajustes · Cerrar sesión
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -10,8 +10,7 @@ Item {
         { icon: "bluetooth", key: "connection", page: "connection" },
         { icon: "sync",      key: "sync",       page: "sync" },
         { icon: "chart",     key: "stats",      page: "stats" },
-        { icon: "settings",  key: "settings",   page: "settings" },
-        { icon: "plus",      key: "template",   page: "template" }
+        { icon: "settings",  key: "settings",   page: "settings" }
     ]
     Flickable {
         anchors.fill: parent; contentHeight: col.height + 30; clip: true

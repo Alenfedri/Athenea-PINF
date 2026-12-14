@@ -250,9 +250,10 @@ QString DatabaseManager::registerUser(const QString &name, const QString &surnam
                                       const QString &email, const QString &password, const QString &confirm)
 {
     static const QRegularExpression mailRe(R"(^[^@\s]+@[^@\s]+\.[^@\s]+$)");
+    static constexpr int kMinPasswordLength = 10;      // longitud mínima obligatoria de la contraseña
     if (name.trimmed().isEmpty() || surname.trimmed().isEmpty() || username.trimmed().size() < 3) return "invalid";
     if (!mailRe.match(email).hasMatch()) return "email";
-    if (password.size() < 6) return "weak";
+    if (password.size() < kMinPasswordLength) return "weak";
     if (password != confirm) return "mismatch";
 
     QSqlQuery q(m_db);
