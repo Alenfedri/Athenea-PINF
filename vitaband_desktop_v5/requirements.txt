@@ -7,3 +7,6 @@ qrcode>=7.4
 edge-tts>=6.1
 sounddevice>=0.4
 faster-whisper>=1.0
+pytest>=8.0
+pytest-qt>=4.4
+selenium>=4.0
