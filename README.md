@@ -84,7 +84,6 @@ Otras opciones de esta pantalla:
 > [!NOTE]
 > La primera vez, Android pide permiso de **Bluetooth** (y de **ubicación** en versiones antiguas). Si lo deniegas, la app no podrá buscar la banda; actívalo en los ajustes del sistema.
 
-> ⚠️ **Por confirmar:** este apartado describe la conexión por Bluetooth y el simulador. Si tu versión recibe los datos por un servidor MQTT (pasarela), indica aquí cómo configurarlo.
 
 ### 3.3. Pestaña «Inicio»: constantes vitales
 
