@@ -1,0 +1,27 @@
+# Entornos y caché
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Datos locales (la app crea su SQLite sola al arrancar)
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+datos/
+configuracion_app.json
+crash.log
+intercambio/
+# Audio temporal (voz del Coach, grabaciones)
+*.mp3
+*.wav
+# Compilación
+build/
+dist/
+*.egg-info/
+# IDE y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
