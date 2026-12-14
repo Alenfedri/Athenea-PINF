@@ -2,7 +2,7 @@
 
 ![Universidad de Cádiz](https://img.shields.io/badge/UCA-Escuela_Superior_de_Ingenier%C3%ADa-005A8B?style=flat-square)
 ![Hardware](https://img.shields.io/badge/Hardware-XIAO_ESP32--C6_(PCB_v2)-2EA44F?style=flat-square)
-![Protocolo](https://img.shields.io/badge/Transporte-BLE_5_%E2%86%94_REST-FF6F00?style=flat-square)
+![Comunicaciones](https://img.shields.io/badge/Comunicaciones-BLE_5_%2B_API_REST-FF6F00?style=flat-square)
 ![Frecuencia ECG](https://img.shields.io/badge/Muestreo_ECG-100_Hz-blueviolet?style=flat-square)
 ![Estado](https://img.shields.io/badge/Estado-Prototipo_Acad%C3%A9mico-lightgrey?style=flat-square)
 
@@ -32,15 +32,27 @@
   * Persiste datos únicamente en `TinyDB` local por fecha, sin exportación ni analítica avanzada.
   * Renderiza la onda ECG borrando y reiniciando un lienzo estático (`Canvas` de `400 px`).
   * Emplea etiquetas clínicas inadecuadas en la interfaz de usuario.
-* **Arquitectura de desarrollo desacoplada:** El equipo de **4 estudiantes de 3º de Ingeniería Informática** trabaja en paralelo sobre una arquitectura desacoplada en tres bloques:
+* **Arquitectura de comunicaciones:** El equipo de **4 estudiantes de 3º de Ingeniería Informática** trabaja sobre una arquitectura en la que el móvil actúa como intermediario entre la pulsera y el ordenador:
+  * **VitaBand ↔ móvil:** comunicación inalámbrica mediante **Bluetooth Low Energy (BLE)**. La pulsera publica las mediciones y el móvil recibe los datos. El móvil también puede enviar comandos a la pulsera mediante la característica BLE de control.
+  * **Móvil → ordenador:** la aplicación móvil envía los datos recibidos y procesados al ordenador mediante una **API REST**, utilizando peticiones HTTP.
+  * **No existe comunicación directa entre VitaBand y el ordenador:** el móvil es el puente entre ambos sistemas.
 
 ```text
-┌───────────────────────────┐       ┌──────────────────┐       ┌─────────────────────────┐
-│ Hardware Real (ESP32-C6)  │       │                  │       │                         │
-│            ó              │ ────► │       BLE        │ ◄───► │    Aplicación Móvil     │
-│  Script Mock en Python    │       │                  │       │ (UI + Lógica + Histor.) │
-└───────────────────────────┘       └──────────────────┘       └─────────────────────────┘
+┌──────────────────────────┐       BLE        ┌──────────────────────────┐
+│        VitaBand          │ ◄──────────────► │      Aplicación Móvil    │
+│      ESP32-C6 / PCB v2   │                  │  UI + lógica + historial │
+└──────────────────────────┘                  └────────────┬─────────────┘
+                                                          │
+                                                  API REST (HTTP)
+                                                          │
+                                                          ▼
+                                               ┌──────────────────────────┐
+                                               │        Ordenador         │
+                                               │    Servidor / Backend    │
+                                               └──────────────────────────┘
 ```
+
+**Flujo principal de datos:** sensores → VitaBand → BLE → aplicación móvil → API REST → ordenador. La comunicación BLE permite el intercambio entre la pulsera y el móvil; la API REST se utiliza para transmitir los datos desde el móvil al ordenador.
 
 ---
 
@@ -118,9 +130,11 @@ Cada magnitud se clasifica en tres niveles discretos: `0` (Bajo), `1` (Medio / N
 
 ---
 
-### 2.4. Protocolo BLE Original (Referencia para Pasarela BLE↔REST y Mock)
+### 2.4. Protocolo BLE de Comunicación entre VitaBand y la Aplicación Móvil
 
 * **Nombre del dispositivo:** `"VitaBand"`
+
+Este perfil GATT define exclusivamente la comunicación **entre VitaBand y la aplicación móvil**. El ordenador no se conecta a este servicio BLE: recibe los datos desde la aplicación móvil a través de la API REST descrita en la sección 3.
 
 #### Perfil GATT
 
@@ -155,10 +169,23 @@ Cada magnitud se clasifica en tres niveles discretos: `0` (Bajo), `1` (Medio / N
 
 ---
 
-## 3. Requisitos Funcionales y de Calidad (App Móvil)
+## 3. Comunicación entre la Aplicación Móvil y el Ordenador
 
-- [ ] **1. Visualización ECG en tiempo real:** Gráfica fluida con ventana deslizante de **4 a 8 segundos a 100 Hz**, incorporando un selector para alternar entre señal **filtrada** y **cruda** (publicando el comando de control por MQTT hacia el simulador o pasarela).
+La aplicación móvil recibe las mediciones de VitaBand mediante BLE y las transmite al ordenador mediante una **API REST**. Por tanto, la aplicación implementa dos canales de comunicación independientes:
+
+| Origen | Destino | Tecnología | Función |
+| :--- | :--- | :--- | :--- |
+| VitaBand | Aplicación móvil | **BLE** (`NOTIFY`) | Envío de las tramas con las mediciones |
+| Aplicación móvil | VitaBand | **BLE** (`WRITE`) | Envío de comandos de control, como la selección de ECG filtrada o cruda |
+| Aplicación móvil | Ordenador | **API REST** (HTTP) | Envío de los datos recibidos para su almacenamiento o procesamiento en el ordenador |
+
+La API REST es el canal de comunicación entre el móvil y el ordenador. No sustituye a BLE ni establece una conexión directa entre el ordenador y VitaBand.
+
+## 4. Requisitos Funcionales y de Calidad (App Móvil)
+
+- [ ] **1. Visualización ECG en tiempo real:** Gráfica fluida con ventana deslizante de **4 a 8 segundos a 100 Hz**, incorporando un selector para alternar entre señal **filtrada** y **cruda**. Al cambiar la selección, la aplicación enviará el comando correspondiente a VitaBand mediante la característica BLE de control (`WRITE`).
 - [ ] **2. Panel de constantes vitales:** Lectura numérica clara de **BPM**, **RPM**, **Temperatura (`°C`)**, estado de **actividad física** (`Baja` / `Media` / `Intensa`) y **avisos experimentales**.
 - [ ] **3. Gestión limpia de calibración y código `255`:** Indicador de estado explícito durante los `6 s` iniciales de calibración respiratoria (evitando mostrar valores erróneos antes de tiempo) y traducción amigable del código `255` (p. ej., *"En transición / Sin clasificar"* y *"Sin avisos"*, nunca errores ni campos vacíos/rotos).
-- [ ] **4. Historial persistente y consulta:** Almacenamiento estructurado local/remoto y consulta tanto gráfica como tabular por fecha de las medias periódicas de frecuencia cardíaca (y evolución por sesión), superando las limitaciones de `TinyDB`.
-- [ ] **5. Cumplimiento estricto de rigor académico:** Eliminación total de terminología clínica (*"diagnóstico médico"*, *"taquicardia"*, *"depresión vital"*, *"colapso"*) en favor de etiquetas técnicas experimentales neutras.
+- [ ] **4. Envío de datos al ordenador mediante API REST:** Transmisión de los datos recibidos por BLE desde VitaBand al ordenador mediante peticiones HTTP a la API REST. La aplicación debe gestionar los errores de conexión y las respuestas del servidor.
+- [ ] **5. Historial persistente y consulta:** Almacenamiento estructurado local/remoto y consulta tanto gráfica como tabular por fecha de las medias periódicas de frecuencia cardíaca (y evolución por sesión), superando las limitaciones de `TinyDB`.
+- [ ] **6. Cumplimiento estricto de rigor académico:** Eliminación total de terminología clínica (*"diagnóstico médico"*, *"taquicardia"*, *"depresión vital"*, *"colapso"*) en favor de etiquetas técnicas experimentales neutras.
